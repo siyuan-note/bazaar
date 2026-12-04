@@ -12,8 +12,6 @@ on:
       - templates.txt
       - widgets.txt
       - deprecated.json
-  schedule:
-    - cron: '17 * * * *'
 
 concurrency:
   group: stage
@@ -35,7 +33,7 @@ jobs:
       QINIU_AK: ${{ secrets.QINIU_AK }}
       QINIU_SK: ${{ secrets.QINIU_SK }}
       RHYTHM_TOKEN: ${{ secrets.RHYTHM_TOKEN }}
-      # push：增量（仅 API 检查本次 *.txt 新增路径；deprecated.json 变化只重建索引）；schedule / workflow_dispatch：全量
+      # push：增量（仅 API 检查本次 *.txt 新增路径；deprecated.json 变化只重建索引）；workflow_dispatch：全量
       STAGE_MODE: ${{ github.event_name == 'push' && 'incremental' || 'full' }}
       STAGE_BEFORE_SHA: ${{ github.event.before || '' }}
     steps:
