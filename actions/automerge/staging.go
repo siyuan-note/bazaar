@@ -37,16 +37,37 @@ const (
 )
 
 // loadStagedRepos 读取五个 stage/*.json，返回每个类型已入库的仓库（键为小写）。
-func loadStagedRepos(root string) (map[rules.PackageType]map[string]string, error) {
-	staged := make(map[rules.PackageType]map[string]string, len(rules.AllPackageTypes()))
+func loadStagedRepos(root string) (map[rules.PackageType]map[string]util.StagedRepoEntry, error) {
+	staged := make(map[rules.PackageType]map[string]util.StagedRepoEntry, len(rules.AllPackageTypes()))
 	for _, typ := range rules.AllPackageTypes() {
-		entries, err := util.StagedRepoPaths(root, typ)
+		entries, err := util.StagedRepoEntries(root, typ)
 		if err != nil {
 			return nil, fmt.Errorf("read stage %s: %w", typ.StageJSONFile(), err)
 		}
 		staged[typ] = entries
 	}
 	return staged, nil
+}
+
+// occupiedPackageNames 用「当前列表 + 索引」重建已占用的 package.name（键为小写）。
+//
+// 不能直接用索引里的全部 name：已下架、索引尚未重建的条目仍留在 stage/*.json 里，
+// 它们的名字不属于任何在架包。算进占用集会让新包的合法名字被判为「已被占用」，
+// 从而误转人工。
+func occupiedPackageNames(lists *listSnapshot, staged map[rules.PackageType]map[string]util.StagedRepoEntry) map[string]struct{} {
+	occupied := make(map[string]struct{})
+	if lists == nil || staged == nil {
+		return occupied
+	}
+	for typ, entries := range staged {
+		for _, entry := range entries {
+			if entry.PackageName == "" || !lists.hasRepo(typ, entry.RepoPath) {
+				continue
+			}
+			occupied[strings.ToLower(entry.PackageName)] = struct{}{}
+		}
+	}
+	return occupied
 }
 
 // loadDeprecatedSet 读取 deprecated.json，返回「类型/owner-repo」（小写）集合。
@@ -66,7 +87,7 @@ func loadDeprecatedSet(root string) (map[string]struct{}, error) {
 
 // pendingStagedRepos 返回「已在列表中、但索引里还没有」的仓库（owner/repo）。
 // 正常情况下为空；非空表示 Stage 尚未跑完或某个仓库持续 Stage 失败。
-func pendingStagedRepos(lists *listSnapshot, staged map[rules.PackageType]map[string]string) []string {
+func pendingStagedRepos(lists *listSnapshot, staged map[rules.PackageType]map[string]util.StagedRepoEntry) []string {
 	if lists == nil || staged == nil {
 		return nil
 	}
@@ -106,7 +127,7 @@ func recentlyStaged(ctx context.Context, root, repoPath string, listFile string,
 //
 // 只在确实存在待入库仓库、且其中至少一个是在 window 内加入时返回 true。
 // 长期 Stage 失败的仓库加入时间已远早于窗口，不会阻塞新的自动合并。
-func stagingInFlight(ctx context.Context, root string, lists *listSnapshot, staged map[rules.PackageType]map[string]string, now time.Time) ([]string, error) {
+func stagingInFlight(ctx context.Context, root string, lists *listSnapshot, staged map[rules.PackageType]map[string]util.StagedRepoEntry, now time.Time) ([]string, error) {
 	pending := pendingStagedRepos(lists, staged)
 	if len(pending) == 0 {
 		return nil, nil

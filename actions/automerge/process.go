@@ -49,23 +49,16 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 			logger.Errorf("PR #%d: load package lists failed: %s", number, err)
 			return false
 		}
-		occupied, err := util.LoadOccupiedNames(s.root)
-		if err != nil {
-			logger.Errorf("PR #%d: load occupied names failed: %s", number, err)
-			return false
-		}
-		for name := range s.added {
-			occupied[name] = struct{}{}
-		}
-
+		// 占用集与 Stage 窗口都只在 add 时需要：delist 不依赖 package.name。
+		occupied := make(map[string]struct{})
 		opts := decideOptions{}
 		if intent.Kind == util.MergeIntentAddKind {
-			// 只在 add 时计算 Stage 窗口：delist 不依赖 package.name 占用集。
 			staged, err := loadStagedRepos(s.root)
 			if err != nil {
 				logger.Errorf("PR #%d: load staged repos failed: %s", number, err)
 				return false
 			}
+			occupied = occupiedPackageNames(lists, staged)
 			recent, err := stagingInFlight(githubContext, s.root, lists, staged, time.Now())
 			if err != nil {
 				logger.Errorf("PR #%d: detect staging window failed: %s", number, err)
@@ -75,6 +68,10 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 				opts.stagingPending = true
 				logger.Infof("PR #%d: staging window open, pending repos: %v", number, recent)
 			}
+		}
+		// 本轮前面已合并但 Stage 尚未覆盖的名字也要算占用，否则同一批里的同名包会互相放行。
+		for name := range s.added {
+			occupied[name] = struct{}{}
 		}
 		deprecated, err := loadDeprecatedSet(s.root)
 		if err != nil {
