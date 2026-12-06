@@ -289,7 +289,10 @@ jobs:
             echo "Removed Check label from #$PR_NUMBER"
             exit 0
           fi
-          if names=$(gh api --silent "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/labels" --jq '.[].name'); then
+          # 删除失败最常见的原因是标签已不在（publish 的标签同步会顺手清掉残留的 Check，
+          # 此时 DELETE 返回 404），所以要复核一次再决定是否算失败。
+          # 复核用 --jq 取名字，不能再加 --silent：gh 不允许 --silent 与 --jq 同时出现。
+          if names=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/labels" --jq '.[].name'); then
             if grep -Fxq 'Check' <<<"$names"; then
               echo "failed to remove Check label from #$PR_NUMBER: $err" >&2
               exit 1

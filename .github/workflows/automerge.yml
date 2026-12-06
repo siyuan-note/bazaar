@@ -50,11 +50,16 @@ permissions:
 
 jobs:
   automerge:
-    # 定时与手动触发也跑；workflow_run 只在 PR Check 成功时跑（分析失败的运行不会有意图文件）。
+    # 定时与手动触发也跑。workflow_run 不按结论文过：自动合并的依据只有意图产物与实时状态
+    # （见文件头判定依据），没有产物的运行会在程序里自然跳过。PR Check 的收尾任务
+    # （如移除 Check 标签）失败会把整个 run 标成 failure，但 check / publish 已成功、意图已上传；
+    # 此时若看结论就会把符合形态的 PR 拖到下一轮定时。
     # 仓库变量 AUTOMERGE_ENABLED 未设为 true 时，程序会直接退出，可作全局刹车。
     if: |
       github.repository == 'siyuan-note/bazaar' &&
-      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+      (github.event_name != 'workflow_run' ||
+       github.event.workflow_run.conclusion == 'success' ||
+       github.event.workflow_run.conclusion == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
