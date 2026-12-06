@@ -150,12 +150,16 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 	return false
 }
 
-// finish 在推送成功后收尾：审计评论、感谢评论、关闭 PR。
+// finish 在推送成功后收尾：审计评论、感谢评论、自动合并标记、关闭 PR。
 // Stage 由调用方在整批结束后统一唤醒（见 dispatchStage），避免每合并一个就排一轮增量。
 func (s *session) finish(pr *github.PullRequest, intent *util.MergeIntent, sha string, verdict reason) {
 	number := pr.GetNumber()
 	s.audit(pr, intent, sha, verdict, false)
 	s.thank(pr, sha)
+	// 自动合并的 PR 是 closed 但不是 merged，列表里与人工关闭无法区分；打标后才能筛出来复核。
+	if err := addAutoMergeLabel(githubContext, s.client, s.owner, s.repo, number); err != nil {
+		logger.Errorf("PR #%d: add %s label failed: %s", number, autoMergeLabel, err)
+	}
 
 	state := "closed"
 	if _, _, err := s.client.PullRequests.Edit(githubContext, s.owner, s.repo, number, &github.PullRequest{State: &state}); err != nil {

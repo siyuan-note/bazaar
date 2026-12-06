@@ -13,9 +13,9 @@ package main
 import (
 	"fmt"
 	"maps"
-	"net/http"
 
 	"github.com/google/go-github/v89/github"
+	"github.com/siyuan-note/bazaar/actions/util"
 	"github.com/siyuan-note/bazaar/rules"
 )
 
@@ -264,30 +264,15 @@ func labelDescription(name string) string {
 	}
 }
 
-// ensureRepoLabel 确保仓库存在该标签；不存在则按默认颜色与说明创建。
+// ensureRepoLabel 确保仓库存在该标签；不存在则按本流程的默认颜色与说明创建。
 func ensureRepoLabel(owner, repo, name string) error {
-	_, resp, err := githubRepoClient.Issues.GetLabel(githubContext, owner, repo, name)
-	if err == nil {
-		return nil
-	}
-	if resp == nil || resp.StatusCode != http.StatusNotFound {
-		return err
-	}
-	color := labelColor(name)
-	desc := labelDescription(name)
-	_, _, err = githubRepoClient.Issues.CreateLabel(githubContext, owner, repo, &github.Label{
-		Name:        new(name),
-		Color:       new(color),
-		Description: new(desc),
-	})
+	created, err := util.EnsureRepoLabel(githubContext, githubRepoClient, owner, repo, name, labelColor(name), labelDescription(name))
 	if err != nil {
-		// 并发创建时可能已存在
-		if _, _, getErr := githubRepoClient.Issues.GetLabel(githubContext, owner, repo, name); getErr == nil {
-			return nil
-		}
 		return err
 	}
-	logger.Infof("created repo label %q", name)
+	if created {
+		logger.Infof("created repo label %q", name)
+	}
 	return nil
 }
 

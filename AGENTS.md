@@ -55,6 +55,7 @@ Stage 侧有一条自愈不变式：增量与定时 heal 都把「列表」与�
 - 全局刹车：仓库 Variables 的 `AUTOMERGE_ENABLED`，非 `true` 时直接退出（默认关闭，首次上线前需显式开启）
 - 单个 PR 刹车：打 `manual-review` 或 `ci-skip`，或转为 draft
 - 每轮最多合并 5 个 PR，同一作者最多 3 个
+- 自动合并的 PR 会被打上 `Auto-merge` 标签：不经过 GitHub 的 merge，这类 PR 最终是 closed 而非 merged，标签是唯一的筛选依据
 - 合并内容可以在 PR 的审计评论里核对（判定原因、head SHA、写入的 commit SHA）
 - 撤销：对自动合并提交 `git revert`，或提交相反方向的 PR（新增对应下架，下架对应重新上架）
 
