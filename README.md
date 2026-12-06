@@ -40,7 +40,9 @@ If you have developed a plugin, theme, icon, template or widget and want to list
 
    The PR Check workflow runs automatically to verify that the new package meets bazaar rules (e.g. release, required files, metadata fields). Maintainers will also review. Please make changes as requested.
 
-   If your account already has packages listed in the bazaar and the PR only adds one of your own packages or delists your own packages, it will be merged automatically once checks pass — no manual review. Maintainer changes, first-time listings, and anything outside your own entries still require review.
+   If your account already has packages listed in the bazaar and the PR only adds one of your own packages or delists your own packages, it will be merged automatically with no manual review. Maintainer changes, first-time listings, and anything outside your own entries still require review.
+
+   Automatic merges are retried about every 30 minutes, so the merge can lag a few minutes behind the check. If the bazaar index is still being rebuilt, it waits for the index to catch up first (normally minutes; if some package keeps failing to index, up to about 6 hours). A PR may also be sent to maintainers instead — for example when the package name is already taken, or when delisting a package marked as deprecated — and you will get a comment explaining why. Either way there is no need to reopen the PR.
 
    If the PR Check workflow fails, update your changes using the check output. Do not open a new pull request. After you fix the package repo (e.g. update the Latest Release / `package.zip`), a scheduled job runs about every 20 minutes and re-checks open PRs that are not yet `ci-passed` by activity (Release changes are prioritized; idle PRs are checked less often) and updates the check comment. Maintainers can also add the `Check` label or run the workflow manually for an immediate re-check.
 
