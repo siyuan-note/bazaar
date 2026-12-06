@@ -44,7 +44,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 1
-          persist-credentials: false
+          # 必须保留 checkout 写入的 git 凭据：下面的 push 靠它认证。
+          # 公开仓库的 pull 匿名可用，因此缺凭据时只有 push 会失败。
+          persist-credentials: true
 
       - name: Setup Golang
         uses: actions/setup-go@v7
