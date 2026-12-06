@@ -7,8 +7,8 @@ name: Reorder Lists
 # 行序不影响任何语义：PR Check 的 diff、Stage 的增量判断都按集合比较，stage/*.json 的
 # 顺序由 Updated 决定，与 TXT 行序无关。
 #
-# 提交信息不需要 `[skip stage]` 之类的标记：本工作流用 GITHUB_TOKEN 推送，
-# 而 GITHUB_TOKEN 触发的 push 本身不会产生新的 workflow run，Stage 根本不会为此启动。
+# 重排不会引起 Stage 运行：本工作流用 GITHUB_TOKEN 推送，而 GITHUB_TOKEN 触发的 push
+# 本身不会产生新的 workflow run。
 on:
   push:
     branches:

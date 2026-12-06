@@ -122,8 +122,8 @@ func main() {
 	}
 
 	jobs, mode := resolveStageJobs(githubContext, BAZAAR_ROOT_PATH, reposByType)
-	if mode == stageModeIncremental && len(jobs) == 0 {
-		logger.Infof("incremental stage: no package list or deprecation registry changes; nothing to do")
+	if mode != stageModeFull && len(jobs) == 0 {
+		logger.Infof("%s stage: no package list or deprecation registry changes; nothing to do", mode)
 		logger.Infof("Stage completed")
 		return
 	}

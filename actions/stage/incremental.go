@@ -27,6 +27,9 @@ import (
 const (
 	stageModeFull        = "full"
 	stageModeIncremental = "incremental"
+	// stageModeHeal 只检查「列表里有、stage/*.json 里没有」的仓库。
+	// 用作定时兜底：索引健康时不产生任何仓库 API 调用，且不依赖调用方提供 baseline。
+	stageModeHeal = "heal"
 )
 
 // packageStageJob 某一包类型本轮要执行的 staging。
@@ -42,10 +45,12 @@ type stageJobs map[rules.PackageType]packageStageJob
 
 func stageModeFromEnv() string {
 	mode := strings.TrimSpace(strings.ToLower(os.Getenv("STAGE_MODE")))
-	if mode == stageModeIncremental {
-		return stageModeIncremental
+	switch mode {
+	case stageModeIncremental, stageModeHeal:
+		return mode
+	default:
+		return stageModeFull
 	}
-	return stageModeFull
 }
 
 func stageBeforeSHAFromEnv() string {
@@ -144,7 +149,17 @@ func buildFullStageJobs(reposByType map[rules.PackageType][]string) stageJobs {
 // 增量失败（before 无效、git 不可读、解析失败）时回退全量。
 func resolveStageJobs(ctx context.Context, repoRoot string, reposByType map[rules.PackageType][]string) (stageJobs, string) {
 	mode := stageModeFromEnv()
-	if mode != stageModeIncremental {
+	switch mode {
+	case stageModeHeal:
+		jobs, err := buildHealStageJobs(repoRoot, reposByType)
+		if err != nil {
+			logger.Errorf("build heal stage jobs failed: %s; falling back to full", err)
+			return buildFullStageJobs(reposByType), stageModeFull
+		}
+		logger.Infof("stage mode: heal, types=%d, repos to check=%d", len(jobs), countCheckRepos(jobs))
+		return jobs, stageModeHeal
+	case stageModeIncremental:
+	default:
 		logger.Infof("stage mode: full")
 		return buildFullStageJobs(reposByType), stageModeFull
 	}
@@ -166,6 +181,43 @@ func resolveStageJobs(ctx context.Context, repoRoot string, reposByType map[rule
 	}
 	logger.Infof("stage mode: incremental (before=%s), types=%d, repos to check=%d", beforeSHA, len(jobs), countCheckRepos(jobs))
 	return jobs, stageModeIncremental
+}
+
+// pendingCheckRepos 返回列表中尚未出现在 stage/<type>.json 的仓库（保序、去重）。
+//
+// 这是「列表 ⊆ 索引」不变式的检测端：正常情况下为空；非空表示某轮增量 Stage 没跑完，
+// 或该仓库持续 Stage 失败。增量与 heal 两种模式都靠它收敛。
+func pendingCheckRepos(repoRoot string, packageType rules.PackageType, repos []string) (Set, error) {
+	staged, err := util.StagedRepoPaths(repoRoot, packageType)
+	if err != nil {
+		return nil, fmt.Errorf("read stage %s: %w", packageType.StageJSONFile(), err)
+	}
+	pending := make(Set)
+	for _, repo := range repos {
+		if _, ok := staged[strings.ToLower(repo)]; ok {
+			continue
+		}
+		pending[repo] = struct{}{}
+	}
+	return pending, nil
+}
+
+// buildHealStageJobs 只针对待入库仓库生成 jobs；没有待入库仓库时返回空 map。
+func buildHealStageJobs(repoRoot string, reposByType map[rules.PackageType][]string) (stageJobs, error) {
+	jobs := make(stageJobs)
+	for _, packageType := range rules.AllPackageTypes() {
+		repos := reposByType[packageType]
+		check, err := pendingCheckRepos(repoRoot, packageType, repos)
+		if err != nil {
+			return nil, err
+		}
+		if len(check) == 0 {
+			continue
+		}
+		jobs[packageType] = packageStageJob{repos: repos, checkRepos: check}
+		logger.Infof("heal [%s]: listed=%d pending=%d", packageType.Plural(), len(repos), len(check))
+	}
+	return jobs, nil
 }
 
 func buildIncrementalStageJobs(ctx context.Context, repoRoot, beforeSHA string, reposByType map[rules.PackageType][]string) (stageJobs, error) {
@@ -190,31 +242,24 @@ func buildIncrementalStageJobs(ctx context.Context, repoRoot, beforeSHA string, 
 		}
 		// 自愈：把「列表里有、索引里没有」的仓库一并纳入本轮检查。
 		//
-		// 增量的范围来自 before_sha，而 before_sha 由调用方给出。自动合并每次推送都会
+		// 增量范围来自 before_sha，而 before_sha 由调用方给出。自动合并每次推送都会
 		// dispatch 一轮 Stage，若其中某轮排队时被更晚的 dispatch 顶掉（concurrency 只保留
 		// 一个 pending），被顶掉那轮的新增就再也不会出现在后续轮的 diff 里。
 		// 用「列表 ⊆ 索引」这条不变式兜住：只要还有仓库没入库，就本轮补上。
-		staged, err := util.StagedRepoPaths(repoRoot, packageType)
+		pending, err := pendingCheckRepos(repoRoot, packageType, afterRepos)
 		if err != nil {
-			return nil, fmt.Errorf("read stage %s: %w", packageType.StageJSONFile(), err)
+			return nil, err
 		}
-		pending := 0
-		for _, r := range afterRepos {
-			if _, ok := staged[strings.ToLower(r)]; ok {
-				continue
-			}
-			if _, already := check[r]; already {
-				continue
-			}
+		added := len(check)
+		for r := range pending {
 			check[r] = struct{}{}
-			pending++
 		}
 		// 列表有变化（含纯下架）时必须重建该类型索引，即使没有任何仓库需要打 API。
 		if !listsChanged && len(check) == 0 {
 			continue
 		}
 		jobs[packageType] = packageStageJob{repos: afterRepos, checkRepos: check}
-		logger.Infof("incremental [%s]: listed=%d added=%d pending=%d", packageType.Plural(), len(afterRepos), len(check)-pending, pending)
+		logger.Infof("incremental [%s]: listed=%d added=%d pending=%d", packageType.Plural(), len(afterRepos), added, len(check)-added)
 	}
 	registryChanged, err := gitPathChanged(ctx, repoRoot, beforeSHA, util.DeprecatedRegistryRelPath)
 	if err != nil {

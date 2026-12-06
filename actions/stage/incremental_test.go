@@ -340,6 +340,68 @@ func TestBuildIncrementalStageJobsSelfHealsPendingRepos(t *testing.T) {
 	}
 }
 
+func TestBuildHealStageJobs(t *testing.T) {
+	root := t.TempDir()
+	for _, packageType := range rules.AllPackageTypes() {
+		body := "keep/" + packageType.String() + "\n"
+		if packageType == rules.TypePlugin {
+			body = "keep/plugin\ngap/plugin\n"
+		}
+		if err := os.WriteFile(filepath.Join(root, packageType.ReposListFile()), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	writeStageFixture(t, root, map[rules.PackageType]string{
+		rules.TypePlugin:   "keep/plugin",
+		rules.TypeTheme:    "keep/theme",
+		rules.TypeIcon:     "keep/icon",
+		rules.TypeTemplate: "keep/template",
+		rules.TypeWidget:   "keep/widget",
+	})
+	reposByType, err := util.LoadReposByPackageType(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	jobs, err := buildHealStageJobs(root, reposByType)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(jobs) != 1 {
+		t.Fatalf("only the pending type should run, got %#v", jobs)
+	}
+	job, ok := jobs[rules.TypePlugin]
+	if !ok {
+		t.Fatal("want plugins job")
+	}
+	if !shouldCheck("gap/plugin", job.checkRepos) || shouldCheck("keep/plugin", job.checkRepos) {
+		t.Fatalf("heal checkRepos=%v", job.checkRepos)
+	}
+}
+
+func TestResolveStageJobsHeal(t *testing.T) {
+	root := t.TempDir()
+	reposByType := map[rules.PackageType][]string{rules.TypePlugin: {"alice/plugin"}}
+	if err := os.WriteFile(filepath.Join(root, "plugins.txt"), []byte("alice/plugin\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("STAGE_MODE", stageModeHeal)
+	// 索引里没有该仓库：heal 应产出一个只检查它的 job，且不需要 before_sha。
+	writeStageFixture(t, root, map[rules.PackageType]string{})
+	jobs, mode := resolveStageJobs(context.Background(), root, reposByType)
+	if mode != stageModeHeal {
+		t.Fatalf("mode=%s, want heal", mode)
+	}
+	if job, ok := jobs[rules.TypePlugin]; !ok || !shouldCheck("alice/plugin", job.checkRepos) {
+		t.Fatalf("jobs=%#v, want plugin job checking alice/plugin", jobs)
+	}
+
+	writeStageFixture(t, root, map[rules.PackageType]string{rules.TypePlugin: "alice/plugin"})
+	jobs, mode = resolveStageJobs(context.Background(), root, reposByType)
+	if mode != stageModeHeal || len(jobs) != 0 {
+		t.Fatalf("mode=%s jobs=%#v, want an empty heal", mode, jobs)
+	}
+}
+
 func TestResolveStageJobs_incrementalUnreadableBeforeFallsBack(t *testing.T) {
 	t.Setenv("STAGE_MODE", stageModeIncremental)
 	t.Setenv("STAGE_BEFORE_SHA", "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef")

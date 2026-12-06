@@ -4,10 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'incremental（只检查本次新增的 owner/repo）或 full（全量重建）'
+        description: 'incremental（检查本次新增）/ heal（只补未入库）/ full（全量重建）'
         type: choice
         options:
           - incremental
+          - heal
           - full
         default: full
       before_sha:
@@ -24,9 +25,14 @@ on:
       - templates.txt
       - widgets.txt
       - deprecated.json
+  schedule:
+    # 每小时的 heal：索引健康时不打任何仓库 API，只在存在「列表有、索引无」时补一次。
+    # 它是「list ⊆ stage」不变式的兜底：自动合并的 dispatch 被取消或丢失时，一小时内收敛。
+    - cron: '23 * * * *'
 
 concurrency:
   group: stage
+  # 不能开 cancel-in-progress：正在推送 stage/*.json 的 run 被中断会留下未提交的改动。
   cancel-in-progress: false
 
 jobs:
@@ -45,9 +51,9 @@ jobs:
       QINIU_AK: ${{ secrets.QINIU_AK }}
       QINIU_SK: ${{ secrets.QINIU_SK }}
       RHYTHM_TOKEN: ${{ secrets.RHYTHM_TOKEN }}
-      # push → 增量（只检查本次 *.txt 新增的 owner/repo；deprecated.json 变化只重建索引）
-      # workflow_dispatch 默认全量；自动合并会显式传 mode=incremental 与 before_sha，避免全量重建
-      STAGE_MODE: ${{ github.event.inputs.mode || (github.event_name == 'push' && 'incremental' || 'full') }}
+      # push → 增量；schedule → heal；workflow_dispatch 默认全量
+      # 自动合并会显式传 mode=incremental 与 before_sha，避免全量重建
+      STAGE_MODE: ${{ github.event.inputs.mode || (github.event_name == 'push' && 'incremental') || (github.event_name == 'schedule' && 'heal') || 'full' }}
       STAGE_BEFORE_SHA: ${{ github.event.inputs.before_sha || github.event.before || '' }}
     steps:
       - name: Check out repo

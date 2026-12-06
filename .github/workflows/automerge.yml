@@ -14,7 +14,7 @@ name: Automerge
 # 触发：
 #   - workflow_run：PR Check 完成后立即处理
 #   - schedule：每 30 分钟兜底（推送被拒、事件丢失、上一轮达到合并上限）
-#   - workflow_dispatch：手动触发；加 `-dry-run` 前先看 README，命令行参数走 run 步骤里的 go run
+#   - workflow_dispatch：手动触发；勾选 dry_run 只输出判定日志，不写入 main
 #
 # 每次运行都扫描最近的 artifact，而不是只读触发它的那一次 PR Check：
 # automerge 自身用 concurrency 串行化，一批 PR 同时检查完时只有最后一个排队者会执行，
@@ -31,6 +31,11 @@ on:
   schedule:
     - cron: '13,43 * * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只判定并输出日志，不写入 main'
+        type: boolean
+        default: false
 
 # 串行化：一次只处理一批，避免并发推送互相顶掉。
 concurrency:
@@ -74,9 +79,14 @@ jobs:
           BAZAAR_ROOT_PATH: .
           # 自动合并放弃时把 PR 交回人工审查用的名单
           BAZAAR_REVIEWERS: ${{ vars.BAZAAR_REVIEWERS }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
           set -euo pipefail
+          args=()
+          if [[ "${DRY_RUN}" == "true" ]]; then
+            args+=("-dry-run")
+          fi
           stop_token="$(cat /proc/sys/kernel/random/uuid)"
           echo "::stop-commands::$stop_token"
-          GOWORK=off go run ./actions/automerge
+          GOWORK=off go run ./actions/automerge "${args[@]}"
           echo "::$stop_token::"

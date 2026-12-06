@@ -35,10 +35,10 @@ const (
 	maxIntentBytes = 1 << 20
 	// artifactListPages 扫描历史 artifact 的页数上限（每页 100）。
 	artifactListPages = 3
-	// artifactMaxAge 兜底扫描只回看这个时长内的产物。stage 的窗口与 PR 更新周期都远小于它，
+	// artifactMaxAge 只回看这个时长内的产物。stage 的窗口与 PR 更新周期都远小于它，
 	// 更早的意图即便存在也几乎必然是过期 head，下载只是白花配额。
 	artifactMaxAge = 6 * time.Hour
-	// maxArtifactDownloads 单次运行最多下载的 artifact 数，防止定时兜底刷爆 GITHUB_TOKEN 限额。
+	// maxArtifactDownloads 单次运行最多下载的 artifact 数，防止刷爆 GITHUB_TOKEN 限额。
 	maxArtifactDownloads = 30
 )
 
@@ -63,10 +63,9 @@ func parseArtifactName(name string) (number int, headSHA string, ok bool) {
 
 // collectIntents 收集自动合并意图，返回 PR 编号 → 该 PR 的意图（每个 PR 至多一个）。
 //
-// 不从「触发本次运行的那次 PR Check」取值：automerge 用 concurrency 串行化，
-// 一批 PR 同时检查完时只有最后一个排队者会真正执行，其余被 GitHub 标记为 cancelled。
-// 若只读自己那次运行的产物，被取消的那些 PR 就要等下一轮定时扫描。
-// 因此统一扫描最近的产物：谁活下来，谁就把当前所有候选都处理掉。
+// 每次都扫描最近产出的全部 artifact，而不是只读触发本次运行的那一次 PR Check：
+// automerge 用 concurrency 串行化，一批 PR 同时检查完时只有最后一个排队者会执行，
+// 其余被 GitHub 标记为 cancelled；只读自己那次运行会漏掉它们。
 func collectIntents(ctx context.Context, client *github.Client, owner, repo string) (map[int][]*util.MergeIntent, error) {
 	artifacts, err := listMergeArtifacts(ctx, client, owner, repo)
 	if err != nil {

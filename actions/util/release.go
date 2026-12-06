@@ -175,17 +175,17 @@ func getLatestReleaseRetry404(ctx context.Context, client *github.Client, owner,
 		maxAttempts = 1
 	}
 	var lastErr error
-	for attempt := 1; attempt <= maxAttempts; attempt++ {
+	for attempt := range maxAttempts {
 		release, _, err := client.Repositories.GetLatestRelease(ctx, owner, repo)
 		if err == nil {
 			return release, nil
 		}
 		lastErr = err
-		if !isRetryableGitHubAPIError(err) || attempt == maxAttempts {
+		if !isRetryableGitHubAPIError(err) || attempt == maxAttempts-1 {
 			return nil, err
 		}
 		logger.Warnf("get latest release [%s/%s] failed (%v), retry %d/%d after %s",
-			owner, repo, err, attempt, maxAttempts-1, latestRelease404RetryWait)
+			owner, repo, err, attempt+1, maxAttempts-1, latestRelease404RetryWait)
 		if waitErr := waitContext(ctx, latestRelease404RetryWait); waitErr != nil {
 			return nil, waitErr
 		}
@@ -252,17 +252,17 @@ func getReleaseTagRefRetry(ctx context.Context, client *github.Client, owner, re
 		maxAttempts = 1
 	}
 	var lastErr error
-	for attempt := 1; attempt <= maxAttempts; attempt++ {
+	for attempt := range maxAttempts {
 		ref, _, err := client.Git.GetRef(ctx, owner, repo, "tags/"+tagName)
 		if err == nil {
 			return ref, nil
 		}
 		lastErr = err
-		if !IsGitHubServerError(err) || attempt == maxAttempts {
+		if !IsGitHubServerError(err) || attempt == maxAttempts-1 {
 			return nil, err
 		}
 		logger.Warnf("get release tag ref [%s/%s tags/%s] returned server error (%v), retry %d/%d after %s",
-			owner, repo, tagName, err, attempt, maxAttempts-1, releaseTagResolveRetryWait)
+			owner, repo, tagName, err, attempt+1, maxAttempts-1, releaseTagResolveRetryWait)
 		if waitErr := waitContext(ctx, releaseTagResolveRetryWait); waitErr != nil {
 			return nil, waitErr
 		}
@@ -277,13 +277,13 @@ func getAnnotatedReleaseTagRetry(ctx context.Context, client *github.Client, own
 		maxAttempts = 1
 	}
 	var lastErr error
-	for attempt := 1; attempt <= maxAttempts; attempt++ {
+	for attempt := range maxAttempts {
 		tag, _, err := client.Git.GetTag(ctx, owner, repo, sha)
 		if err == nil {
 			return tag, nil
 		}
 		lastErr = err
-		if !IsGitHubServerError(err) || attempt == maxAttempts {
+		if !IsGitHubServerError(err) || attempt == maxAttempts-1 {
 			if IsGitHubServerError(err) {
 				return nil, rules.LocalizedErr(
 					fmt.Sprintf("读取 Release 附注标签 `%s` 时 GitHub API 返回服务端错误：%v。这通常是瞬时故障，集市索引稍后会自动重试。", tagName, err),
@@ -298,7 +298,7 @@ func getAnnotatedReleaseTagRetry(ctx context.Context, client *github.Client, own
 			)
 		}
 		logger.Warnf("get annotated release tag [%s/%s %s] returned server error (%v), retry %d/%d after %s",
-			owner, repo, tagName, err, attempt, maxAttempts-1, releaseTagResolveRetryWait)
+			owner, repo, tagName, err, attempt+1, maxAttempts-1, releaseTagResolveRetryWait)
 		if waitErr := waitContext(ctx, releaseTagResolveRetryWait); waitErr != nil {
 			return nil, waitErr
 		}

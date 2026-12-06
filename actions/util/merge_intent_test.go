@@ -38,17 +38,21 @@ func TestValidateMergeIntent(t *testing.T) {
 		}
 	})
 
-	t.Run("delist allows many but not duplicates", func(t *testing.T) {
+	t.Run("delist rejects repeated repositories", func(t *testing.T) {
 		if err := ValidateMergeIntent(valid(MergeIntentDelistKind,
 			MergeIntentEntry{Type: "plugin", Repo: "alice/a"},
-			MergeIntentEntry{Type: "theme", Repo: "alice/a"})); err != nil {
-			t.Fatalf("same repo across types is allowed: %v", err)
+			MergeIntentEntry{Type: "theme", Repo: "alice/b"})); err != nil {
+			t.Fatalf("distinct repositories must be accepted: %v", err)
 		}
-		err := ValidateMergeIntent(valid(MergeIntentDelistKind,
-			MergeIntentEntry{Type: "plugin", Repo: "alice/a"},
-			MergeIntentEntry{Type: "plugin", Repo: "Alice/A"}))
-		if err == nil || !strings.Contains(err.Error(), "appears more than once") {
-			t.Fatalf("duplicate delist entry must fail, got %v", err)
+		for _, entries := range [][]MergeIntentEntry{
+			{{Type: "plugin", Repo: "alice/a"}, {Type: "plugin", Repo: "Alice/A"}},
+			// 同一仓库只属于一个类型列表，跨类型重复同样是坏意图。
+			{{Type: "plugin", Repo: "alice/a"}, {Type: "theme", Repo: "alice/a"}},
+		} {
+			err := ValidateMergeIntent(valid(MergeIntentDelistKind, entries...))
+			if err == nil || !strings.Contains(err.Error(), "appears more than once") {
+				t.Fatalf("duplicate delist entry must fail, got %v", err)
+			}
 		}
 	})
 

@@ -63,9 +63,10 @@ Check 流程（流程通过后，对 plan.diff.New 中的仓库）：
 收尾（无论是否跑过包检查）：
 1. 无实际变更且 PR 已合并/关闭：跳过结果评论与标签同步（解冲突触发检查后立刻合并的竞态，避免误打 ci-failed）
 2. 用模板写出检查结果（含下架列表、检查 Issues；换维护者时附流程说明链接），并写入可选输出文件
-3. 同步标签：类型标签按涉及的 *.txt 对账；CI 状态打 ci-failed 或 ci-passed（互斥，同一次 Replace）
-4. 自行发/改 PR 检查评论：结果未变则编辑当前评；结果变了则将旧评折叠为过时并新建
-5. 结束后用响应头记录 PAT / GITHUB_TOKEN 开始/结束剩余配额与当次实际 core 请求次数（samples）
+3. 分析阶段若通过且形态可自动合并，额外写出 bazaar-merge.json（见 merge_intent.go），随同一 artifact 上传供 automerge 使用
+4. 同步标签：类型标签按涉及的 *.txt 对账；CI 状态打 ci-failed 或 ci-passed（互斥，同一次 Replace）
+5. 自行发/改 PR 检查评论：结果未变则编辑当前评；结果变了则将旧评折叠为过时并新建
+6. 结束后用响应头记录 PAT / GITHUB_TOKEN 开始/结束剩余配额与当次实际 core 请求次数（samples）
 
 定时复检（schedule）：
 1. go run ./actions/check -select：列出开放非 ci-passed PR，以及 ci-passed+manual-review；先关开立超 30 天且仍为 ci-failed 或 ci-passed+manual-review 者（评论后关闭）；再对非 ci-passed 按评论开头 bazaar-check-meta（指纹变更 / 退避到期 / max-age）筛选

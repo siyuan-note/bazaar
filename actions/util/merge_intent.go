@@ -75,13 +75,13 @@ func ValidateMergeIntent(m *MergeIntent) error {
 			return fmt.Errorf("add intent must carry exactly one entry, got %d", len(m.Entries))
 		}
 	case MergeIntentDelistKind:
-		// 重复项会让「删除条数」与目标条数对不上：applyIntent 会报错并放弃合并，
-		// 与其在写入阶段失败，不如在这里就拒绝，错误信息也更清楚。
+		// 同一仓库只会出现在一个类型列表里，因此同一个 owner/repo 出现两次一定是意图本身重复。
+		// 重复会让 applyIntent 的「删除条数」对不上并整批放弃，在这里就先拒绝并给出明确原因。
 		seen := make(map[string]struct{}, len(m.Entries))
 		for _, e := range m.Entries {
-			key := e.Type + "/" + strings.ToLower(e.Repo)
+			key := strings.ToLower(e.Repo)
 			if _, dup := seen[key]; dup {
-				return fmt.Errorf("delist entry %q (%s) appears more than once", e.Repo, e.Type)
+				return fmt.Errorf("delist entry %q appears more than once", e.Repo)
 			}
 			seen[key] = struct{}{}
 		}

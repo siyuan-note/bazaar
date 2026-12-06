@@ -15,7 +15,7 @@
 //     artifact 只能由本仓库 workflow 产生，贡献者无法伪造；评论、PR 正文一律不采信。
 //   - 合并内容由可信侧重建：从 origin/main 重新解析列表，插入或删除一行后写回，
 //     不复制 PR 的字节（行尾、空行、BOM 都不会进入 main）。
-//   - 先 push 成功，再评论、关闭 PR，最后 dispatch Stage 与 PR Thanks。
+//   - 先 push 成功，再评论、关闭 PR；整批结束后再 dispatch Stage 与 PR Thanks。
 //     用 GITHUB_TOKEN 推送不会触发 push 事件，因此主动 dispatch（workflow_dispatch 是官方例外）。
 package main
 
@@ -173,7 +173,7 @@ func (s *session) dispatchStage() {
 
 // process 处理单个 PR；返回是否真的写入了 main。
 func (s *session) process(number int, intents []*util.MergeIntent) bool {
-	for attempt := 1; attempt <= maxPushAttempts; attempt++ {
+	for attempt := range maxPushAttempts {
 		// 每轮都重新对齐 main 并重新读取 PR 状态，使判定与写入的间隔尽可能短。
 		if err := syncMain(githubContext, s.root); err != nil {
 			logger.Errorf("PR #%d: sync main failed: %s", number, err)
@@ -279,7 +279,7 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 		}
 		if err := pushMain(githubContext, s.root); err != nil {
 			if errors.Is(err, errPushRejected) {
-				logger.Infof("PR #%d: main moved while merging, retrying (%d/%d)", number, attempt, maxPushAttempts)
+				logger.Infof("PR #%d: main moved while merging, retrying (%d/%d)", number, attempt+1, maxPushAttempts)
 				continue
 			}
 			logger.Errorf("PR #%d: push failed: %s", number, err)
