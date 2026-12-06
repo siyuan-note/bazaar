@@ -20,7 +20,7 @@ import (
 	"net/http"
 	"path"
 	"regexp"
-	"sort"
+	"slices"
 	"strconv"
 	"time"
 
@@ -117,8 +117,8 @@ func listMergeArtifacts(ctx context.Context, client *github.Client, owner, repo 
 
 	since := time.Now().Add(-artifactMaxAge)
 	// 不依赖 API 返回顺序，自己按创建时间倒序排：后面「同一 PR 只取第一个」依赖它。
-	sort.SliceStable(all, func(i, j int) bool {
-		return all[i].GetCreatedAt().After(all[j].GetCreatedAt().Time)
+	slices.SortStableFunc(all, func(a, b *github.Artifact) int {
+		return b.GetCreatedAt().Compare(a.GetCreatedAt().Time)
 	})
 	merge := make([]*github.Artifact, 0, len(all))
 	shown := make(map[int]struct{}, len(all))

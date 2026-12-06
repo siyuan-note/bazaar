@@ -24,7 +24,8 @@ import (
 )
 
 // writeStageFixture 写出只含 url 的 stage 条目，模拟「这些仓库已入库」。
-// 增量 Stage 会用「列表 ⊆ 索引」这条不变式自愈，测试夹具必须提供索引侧数据，
+// 值可以是以 \n 分隔的多个 owner/repo。
+// 增量与 heal 都会对齐「列表」与「索引」，测试夹具必须提供索引侧数据，
 // 否则所有列表条目都会被当成待入库而纳入检查。
 func writeStageFixture(t *testing.T, root string, entries map[rules.PackageType]string) {
 	t.Helper()
@@ -32,8 +33,15 @@ func writeStageFixture(t *testing.T, root string, entries map[rules.PackageType]
 	if err := os.MkdirAll(stageDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	for packageType, ownerRepo := range entries {
-		body := fmt.Sprintf(`{"repos":[{"url":"%s@abcdef0"}]}`, ownerRepo)
+	for packageType, ownerRepos := range entries {
+		var repos []string
+		for _, ownerRepo := range strings.Split(ownerRepos, "\n") {
+			if ownerRepo == "" {
+				continue
+			}
+			repos = append(repos, fmt.Sprintf(`{"url":"%s@abcdef0"}`, ownerRepo))
+		}
+		body := fmt.Sprintf(`{"repos":[%s]}`, strings.Join(repos, ","))
 		if err := os.WriteFile(filepath.Join(stageDir, packageType.StageJSONFile()), []byte(body), 0o644); err != nil {
 			t.Fatal(err)
 		}
@@ -375,6 +383,46 @@ func TestBuildHealStageJobs(t *testing.T) {
 	}
 	if !shouldCheck("gap/plugin", job.checkRepos) || shouldCheck("keep/plugin", job.checkRepos) {
 		t.Fatalf("heal checkRepos=%v", job.checkRepos)
+	}
+}
+
+func TestBuildHealStageJobsStaleEntries(t *testing.T) {
+	root := t.TempDir()
+	for _, packageType := range rules.AllPackageTypes() {
+		body := "keep/" + packageType.String() + "\n"
+		if err := os.WriteFile(filepath.Join(root, packageType.ReposListFile()), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// 索引里多一个已从列表下架的仓库：列表侧完全覆盖，只有反向差异。
+	writeStageFixture(t, root, map[rules.PackageType]string{
+		rules.TypePlugin:   "keep/plugin\ngone/plugin",
+		rules.TypeTheme:    "keep/theme",
+		rules.TypeIcon:     "keep/icon",
+		rules.TypeTemplate: "keep/template",
+		rules.TypeWidget:   "keep/widget",
+	})
+	reposByType, err := util.LoadReposByPackageType(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	jobs, err := buildHealStageJobs(root, reposByType)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(jobs) != 1 {
+		t.Fatalf("only the type with a stale entry should run, got %#v", jobs)
+	}
+	job, ok := jobs[rules.TypePlugin]
+	if !ok {
+		t.Fatal("want plugins job")
+	}
+	// 没有待入库仓库：不需要打任何仓库 API，只需重建索引把多余条目去掉。
+	if job.checkRepos == nil || len(job.checkRepos) != 0 {
+		t.Fatalf("stale-only heal must not check any repo, got %v", job.checkRepos)
+	}
+	if countCheckRepos(jobs) != 0 {
+		t.Fatalf("stale-only heal must require no API calls")
 	}
 }
 

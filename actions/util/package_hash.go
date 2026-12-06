@@ -30,7 +30,7 @@ func NormalizeAssetDigest(digest string) string {
 	if len(hexPart) != 64 {
 		return ""
 	}
-	for i := 0; i < len(hexPart); i++ {
+	for i := range len(hexPart) {
 		c := hexPart[i]
 		if !((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')) {
 			return ""
@@ -51,7 +51,7 @@ func PackageHashFromSHA256(sha256Hex string) string {
 	if len(hexPart) < packageHashLen {
 		return ""
 	}
-	for i := 0; i < packageHashLen; i++ {
+	for i := range packageHashLen {
 		c := hexPart[i]
 		if !((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')) {
 			return ""

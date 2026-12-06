@@ -288,7 +288,7 @@ func uploadPackageRootFile(ctx context.Context, ownerRepo, hash, unzipRoot, file
 	data, err := os.ReadFile(localPath)
 	if err != nil {
 		// 防御性兼容旧调用：文件不存在时仅记录并跳过，不导致整包失败。
-		if os.IsNotExist(err) {
+		if errors.Is(err, fs.ErrNotExist) {
 			logger.Errorf("file not found in package [%s], skip upload [%s]", repoURL, fileName)
 			return nil
 		}

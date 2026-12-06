@@ -26,7 +26,7 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
-	"sort"
+	"slices"
 	"strconv"
 	"strings"
 	"syscall"
@@ -134,7 +134,7 @@ func main() {
 	for number := range intents {
 		numbers = append(numbers, number)
 	}
-	sort.Ints(numbers)
+	slices.Sort(numbers)
 
 	merged := 0
 	for _, number := range numbers {

@@ -46,7 +46,7 @@
 
 合并方式：从 `origin/main` 重新解析列表、按字典序插入或删除一行后写回（不复制 PR 的字节，写回前统一规范排序），推送成功后评论、关闭 PR。整批合并结束后只 `workflow_dispatch` 唤醒**一次** Stage（`mode=incremental`、`before_sha` 取本轮开跑时的 main），再逐个唤醒 PR Thanks。
 
-Stage 侧有一条自愈不变式：增量与定时 heal 的范围都包含「列表里有、`stage/*.json` 里没有」的仓库。Stage 的 concurrency 只保留一个 running 与一个 pending，更晚入队的运行会把 pending 顶掉；被顶掉那轮的新增不会出现在后续轮的 `before_sha` diff 里，靠这条不变式可以收敛。`stage.yml` 每小时还以 `mode=heal` 跑一次，只补这类仓库，索引健康时约等于空转。
+Stage 侧有一条自愈不变式：增量与定时 heal 都把「列表」与「stage/*.json」的差异补上——两个方向都管：列表有索引无就补入库，索引有列表无就重建去掉。Stage 的 concurrency 只保留一个 running 与一个 pending，更晚入队的运行会把 pending 顶掉；被顶掉那轮的新增不会出现在后续轮的 `before_sha` diff 里，靠这条不变式可以收敛。`stage.yml` 每小时还以 `mode=heal` 跑一次，索引与列表一致时约等于空转。
 
 操作面：
 

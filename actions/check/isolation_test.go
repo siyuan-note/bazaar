@@ -14,6 +14,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -61,7 +62,7 @@ func TestCopyRegularBlob(t *testing.T) {
 	if err := copyRegularBlob(ctx, repo, normal, "themes.txt", dst); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := os.Stat(filepath.Join(dst, "themes.txt")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(dst, "themes.txt")); !errors.Is(err, fs.ErrNotExist) {
 		t.Fatalf("missing blob should stay missing: %v", err)
 	}
 	// 符号链接与可执行位都是 Unix 语义：Windows 上 os.Symlink 需要额外权限，
@@ -253,7 +254,7 @@ func TestPreparePRSnapshots_InvalidListFileIsProblemNotFatal(t *testing.T) {
 	if len(problems) != 1 || problems[0].Name != "plugins.txt" || problems[0].Side != "head" || problems[0].Kind != prDataBlobIrregular || problems[0].Mode != "120000" {
 		t.Fatalf("problems=%v", problems)
 	}
-	if _, err := os.Stat(filepath.Join(PR_HEAD_PATH, "plugins.txt")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(PR_HEAD_PATH, "plugins.txt")); !errors.Is(err, fs.ErrNotExist) {
 		t.Fatalf("invalid list file must not be materialized: %v", err)
 	}
 	if _, err := os.Stat(filepath.Join(PR_HEAD_PATH, "themes.txt")); err != nil {

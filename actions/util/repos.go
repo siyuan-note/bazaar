@@ -106,19 +106,11 @@ func ParseReposFromBytesWithMode(fileLabel string, data []byte, strict bool) (re
 				nil,
 			)
 		}
-		parts := strings.Split(line, "/")
-		if len(parts) != 2 {
+		owner, repo, ok := strings.Cut(line, "/")
+		if !ok || owner == "" || repo == "" || strings.Contains(repo, "/") {
 			return nil, rules.LocalizedErr(
-				fmt.Sprintf("`%s` 第 %d 行格式无效（应为 `owner/repo`）：`%s`。请改成例如 `siyuan-note/plugin-sample` 后重新提交。", fileLabel, lineNum, line),
-				fmt.Sprintf("`%s` line %d has an invalid format (expected `owner/repo`): `%s`. Please change it to something like `siyuan-note/plugin-sample`, then submit again.", fileLabel, lineNum, line),
-				nil,
-			)
-		}
-		owner, repo := parts[0], parts[1]
-		if owner == "" || repo == "" {
-			return nil, rules.LocalizedErr(
-				fmt.Sprintf("`%s` 第 %d 行格式无效（owner 与 repo 均不能为空）：`%s`。请改成 `owner/repo` 格式后重新提交。", fileLabel, lineNum, line),
-				fmt.Sprintf("`%s` line %d is invalid (owner and repo both need to be non-empty): `%s`. Please use the `owner/repo` format, then submit again.", fileLabel, lineNum, line),
+				fmt.Sprintf("`%s` 第 %d 行格式无效（应为 `owner/repo`，中间一个斜杠）：`%s`。请改成例如 `siyuan-note/plugin-sample` 后重新提交。", fileLabel, lineNum, line),
+				fmt.Sprintf("`%s` line %d has an invalid format (expected `owner/repo` with exactly one slash): `%s`. Please change it to something like `siyuan-note/plugin-sample`, then submit again.", fileLabel, lineNum, line),
 				nil,
 			)
 		}
@@ -261,12 +253,9 @@ func SortRepoListFile(filePath string) (changed bool, err error) {
 
 // HasRepoPath 判断列表中是否已存在该 owner/repo（大小写不敏感，与 GitHub 语义一致）。
 func HasRepoPath(repos []string, repoPath string) bool {
-	for _, repo := range repos {
-		if strings.EqualFold(repo, repoPath) {
-			return true
-		}
-	}
-	return false
+	return slices.ContainsFunc(repos, func(repo string) bool {
+		return strings.EqualFold(repo, repoPath)
+	})
 }
 
 // InsertRepoSorted 把 owner/repo 插到列表中的有序位置并返回新列表。
@@ -300,14 +289,9 @@ func RemoveRepoPaths(repos []string, remove []string) (out []string, removed int
 	}
 	out = make([]string, 0, len(repos))
 	for _, repo := range repos {
-		hit := false
-		for _, target := range remove {
-			if strings.EqualFold(repo, target) {
-				hit = true
-				break
-			}
-		}
-		if hit {
+		if slices.ContainsFunc(remove, func(target string) bool {
+			return strings.EqualFold(repo, target)
+		}) {
 			removed++
 			continue
 		}

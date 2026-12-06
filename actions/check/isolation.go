@@ -12,6 +12,7 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -21,7 +22,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
-	"sort"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -158,15 +159,14 @@ type listFileProblem struct {
 
 func sortListFileProblems(problems []listFileProblem) {
 	sideOrder := map[string]int{"head": 0, "base": 1}
-	sort.SliceStable(problems, func(i, j int) bool {
-		if problems[i].Name != problems[j].Name {
-			return problems[i].Name < problems[j].Name
+	slices.SortStableFunc(problems, func(a, b listFileProblem) int {
+		if c := strings.Compare(a.Name, b.Name); c != 0 {
+			return c
 		}
-		oi, oj := sideOrder[problems[i].Side], sideOrder[problems[j].Side]
-		if oi != oj {
-			return oi < oj
+		if c := cmp.Compare(sideOrder[a.Side], sideOrder[b.Side]); c != 0 {
+			return c
 		}
-		return problems[i].Side < problems[j].Side
+		return strings.Compare(a.Side, b.Side)
 	})
 }
 

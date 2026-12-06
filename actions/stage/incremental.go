@@ -14,9 +14,11 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -27,8 +29,8 @@ import (
 const (
 	stageModeFull        = "full"
 	stageModeIncremental = "incremental"
-	// stageModeHeal 只检查「列表里有、stage/*.json 里没有」的仓库。
-	// 用作定时兜底：索引健康时不产生任何仓库 API 调用，且不依赖调用方提供 baseline。
+	// stageModeHeal 只对齐「列表」与「stage/*.json」的差异：补上缺的、去掉多的。
+	// 用作定时兜底：两者一致时不产生任何仓库 API 调用，且不依赖调用方提供 baseline。
 	stageModeHeal = "heal"
 )
 
@@ -59,15 +61,7 @@ func stageBeforeSHAFromEnv() string {
 
 // isZeroGitSHA 判断是否为 GitHub 对「新 ref 首次 push」使用的全零占位 SHA。
 func isZeroGitSHA(sha string) bool {
-	if sha == "" {
-		return true
-	}
-	for _, c := range sha {
-		if c != '0' {
-			return false
-		}
-	}
-	return true
+	return strings.Trim(sha, "0") == ""
 }
 
 // shouldCheck 判断 owner/repo 是否需要打 GitHub API。
@@ -82,10 +76,7 @@ func shouldCheck(ownerRepo string, checkRepos Set) bool {
 
 // reposAdded 返回 after 相对 before 新出现的路径（保序）。
 func reposAdded(before, after []string) []string {
-	beforeSet := make(Set, len(before))
-	for _, r := range before {
-		beforeSet[r] = struct{}{}
-	}
+	beforeSet := repoSet(before)
 	added := make([]string, 0)
 	for _, r := range after {
 		if _, ok := beforeSet[r]; !ok {
@@ -95,21 +86,18 @@ func reposAdded(before, after []string) []string {
 	return added
 }
 
+// repoSet 把仓库列表转为集合。列表文件本就要求无重复行，因此不需要去重提示。
+func repoSet(repos []string) Set {
+	set := make(Set, len(repos))
+	for _, r := range repos {
+		set[r] = struct{}{}
+	}
+	return set
+}
+
 // reposSetEqual 判断两个列表作为集合是否相等（忽略顺序）。
 func reposSetEqual(a, b []string) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	setA := make(Set, len(a))
-	for _, r := range a {
-		setA[r] = struct{}{}
-	}
-	for _, r := range b {
-		if _, ok := setA[r]; !ok {
-			return false
-		}
-	}
-	return true
+	return len(a) == len(b) && maps.Equal(repoSet(a), repoSet(b))
 }
 
 func countCheckRepos(jobs stageJobs) int {
@@ -183,39 +171,56 @@ func resolveStageJobs(ctx context.Context, repoRoot string, reposByType map[rule
 	return jobs, stageModeIncremental
 }
 
-// pendingCheckRepos 返回列表中尚未出现在 stage/<type>.json 的仓库（保序、去重）。
+// listStageDiff 比较列表与 stage/<type>.json，返回两个方向的差异。
 //
-// 这是「列表 ⊆ 索引」不变式的检测端：正常情况下为空；非空表示某轮增量 Stage 没跑完，
-// 或该仓库持续 Stage 失败。增量与 heal 两种模式都靠它收敛。
-func pendingCheckRepos(repoRoot string, packageType rules.PackageType, repos []string) (Set, error) {
+//   - pending：列表有、索引无（某轮 Stage 没跑完，或该仓库持续 Stage 失败）
+//   - stale：索引有、列表无（该仓库已下架，但索引尚未重建）
+//
+// 纯下架本来就会让多余条目消失：performStage 只遍历列表构建索引，列表变了就会重建该类型，
+// 不在列表里的旧条目不进入结果（例如 33ff92a18 下架 hito0512/DynamicTodo 后，
+// 7e20e85d4 的 Staging 提交随之删掉了它在 widgets.json 里的条目）。
+// stale 因此只在「下架那次重建失败，且该类型此后没再重建」时残留；定时 heal 负责收口。
+func listStageDiff(repoRoot string, packageType rules.PackageType, repos []string) (pending, stale []string, err error) {
 	staged, err := util.StagedRepoPaths(repoRoot, packageType)
 	if err != nil {
-		return nil, fmt.Errorf("read stage %s: %w", packageType.StageJSONFile(), err)
+		return nil, nil, fmt.Errorf("read stage %s: %w", packageType.StageJSONFile(), err)
 	}
-	pending := make(Set)
+	listed := make(map[string]struct{}, len(repos))
 	for _, repo := range repos {
-		if _, ok := staged[strings.ToLower(repo)]; ok {
-			continue
+		key := strings.ToLower(repo)
+		listed[key] = struct{}{}
+		if _, ok := staged[key]; !ok {
+			pending = append(pending, repo)
 		}
-		pending[repo] = struct{}{}
 	}
-	return pending, nil
+	for key, original := range staged {
+		if _, ok := listed[key]; !ok {
+			stale = append(stale, original)
+		}
+	}
+	slices.Sort(stale)
+	return pending, stale, nil
 }
 
-// buildHealStageJobs 只针对待入库仓库生成 jobs；没有待入库仓库时返回空 map。
+// buildHealStageJobs 对齐列表与索引：补上待入库仓库，并重建含多余条目的类型。
+// 两侧一致时返回空 map。
 func buildHealStageJobs(repoRoot string, reposByType map[rules.PackageType][]string) (stageJobs, error) {
 	jobs := make(stageJobs)
 	for _, packageType := range rules.AllPackageTypes() {
 		repos := reposByType[packageType]
-		check, err := pendingCheckRepos(repoRoot, packageType, repos)
+		pending, stale, err := listStageDiff(repoRoot, packageType, repos)
 		if err != nil {
 			return nil, err
 		}
-		if len(check) == 0 {
+		if len(pending) == 0 && len(stale) == 0 {
 			continue
 		}
+		check := make(Set, len(pending))
+		for _, repo := range pending {
+			check[repo] = struct{}{}
+		}
 		jobs[packageType] = packageStageJob{repos: repos, checkRepos: check}
-		logger.Infof("heal [%s]: listed=%d pending=%d", packageType.Plural(), len(repos), len(check))
+		logger.Infof("heal [%s]: listed=%d pending=%d stale=%d", packageType.Plural(), len(repos), len(pending), len(stale))
 	}
 	return jobs, nil
 }
@@ -240,26 +245,26 @@ func buildIncrementalStageJobs(ctx context.Context, repoRoot, beforeSHA string, 
 				check[r] = struct{}{}
 			}
 		}
-		// 自愈：把「列表里有、索引里没有」的仓库一并纳入本轮检查。
+		// 自愈：把列表与索引的差异一并纳入本轮。
 		//
 		// 增量范围来自 before_sha，而 before_sha 由调用方给出。自动合并每次推送都会
 		// dispatch 一轮 Stage，若其中某轮排队时被更晚的 dispatch 顶掉（concurrency 只保留
 		// 一个 pending），被顶掉那轮的新增就再也不会出现在后续轮的 diff 里。
-		// 用「列表 ⊆ 索引」这条不变式兜住：只要还有仓库没入库，就本轮补上。
-		pending, err := pendingCheckRepos(repoRoot, packageType, afterRepos)
+		// 用「列表 == 索引」这条不变式兜住：两个方向的差异都在本轮处理。
+		pending, stale, err := listStageDiff(repoRoot, packageType, afterRepos)
 		if err != nil {
 			return nil, err
 		}
 		added := len(check)
-		for r := range pending {
-			check[r] = struct{}{}
+		for _, repo := range pending {
+			check[repo] = struct{}{}
 		}
-		// 列表有变化（含纯下架）时必须重建该类型索引，即使没有任何仓库需要打 API。
-		if !listsChanged && len(check) == 0 {
+		// 列表有变化（含纯下架）、有待入库、或索引尚有已下架条目时，都必须重建该类型。
+		if !listsChanged && len(check) == 0 && len(stale) == 0 {
 			continue
 		}
 		jobs[packageType] = packageStageJob{repos: afterRepos, checkRepos: check}
-		logger.Infof("incremental [%s]: listed=%d added=%d pending=%d", packageType.Plural(), len(afterRepos), added, len(check)-added)
+		logger.Infof("incremental [%s]: listed=%d added=%d pending=%d stale=%d", packageType.Plural(), len(afterRepos), added, len(check)-added, len(stale))
 	}
 	registryChanged, err := gitPathChanged(ctx, repoRoot, beforeSHA, util.DeprecatedRegistryRelPath)
 	if err != nil {

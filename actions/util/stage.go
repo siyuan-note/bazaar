@@ -11,6 +11,8 @@
 package util
 
 import (
+	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -81,7 +83,7 @@ func (f StageFile) ForPublicIndex() StageIndexFile {
 func ReadStageFile(filePath string) (*StageFile, error) {
 	data, err := os.ReadFile(filePath)
 	if err != nil {
-		if os.IsNotExist(err) {
+		if errors.Is(err, fs.ErrNotExist) {
 			return &StageFile{Repos: nil}, nil
 		}
 		return nil, err
@@ -124,19 +126,19 @@ func FindStageRepo(bazaarHead string, packageType rules.PackageType, ownerRepo s
 	return nil, nil
 }
 
-// StagedRepoPaths 返回 stage/<type>.json 中已入库的 owner/repo 集合（键为小写）。
+// StagedRepoPaths 返回 stage/<type>.json 中已入库的仓库：键为小写的 owner/repo，值为条目里的原始写法。
 //
-// 用于判断「列表里有、索引里没有」的仓库：正常情况应为空，非空表示 Stage 尚未跑完
-// 或该仓库持续 Stage 失败。文件不存在时返回空集合（不报错）。
-func StagedRepoPaths(bazaarRoot string, packageType rules.PackageType) (map[string]struct{}, error) {
+// 用于比较「列表」与「索引」两个方向：列表有索引无（待入库）、索引有列表无（待移除）。
+// 文件不存在时返回空 map（不报错）。
+func StagedRepoPaths(bazaarRoot string, packageType rules.PackageType) (map[string]string, error) {
 	stageFile, err := ReadStageFile(filepath.Join(bazaarRoot, "stage", packageType.StageJSONFile()))
 	if err != nil {
 		return nil, err
 	}
-	staged := make(map[string]struct{}, len(stageFile.Repos))
+	staged := make(map[string]string, len(stageFile.Repos))
 	for _, repo := range stageFile.Repos {
 		if ownerRepo, ok := OwnerRepoFromStageURL(repo.URL); ok {
-			staged[strings.ToLower(ownerRepo)] = struct{}{}
+			staged[strings.ToLower(ownerRepo)] = ownerRepo
 		}
 	}
 	return staged, nil

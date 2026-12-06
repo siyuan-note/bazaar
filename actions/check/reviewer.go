@@ -11,6 +11,8 @@
 package main
 
 import (
+	"errors"
+	"io/fs"
 	"os"
 	"strings"
 
@@ -40,7 +42,7 @@ func automergeWillHandle() bool {
 	}
 	data, err := os.ReadFile(path)
 	if err != nil {
-		if !os.IsNotExist(err) {
+		if !errors.Is(err, fs.ErrNotExist) {
 			logger.Warnf("read merge intent [%s] failed: %s", path, err)
 		}
 		return false

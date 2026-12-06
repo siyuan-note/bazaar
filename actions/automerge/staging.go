@@ -36,9 +36,9 @@ const (
 	stagingPendingMaxChecks = 10
 )
 
-// loadStagedRepos 读取五个 stage/*.json，返回每个类型已入库的 owner/repo 集合（小写键）。
-func loadStagedRepos(root string) (map[rules.PackageType]map[string]struct{}, error) {
-	staged := make(map[rules.PackageType]map[string]struct{}, len(rules.AllPackageTypes()))
+// loadStagedRepos 读取五个 stage/*.json，返回每个类型已入库的仓库（键为小写）。
+func loadStagedRepos(root string) (map[rules.PackageType]map[string]string, error) {
+	staged := make(map[rules.PackageType]map[string]string, len(rules.AllPackageTypes()))
 	for _, typ := range rules.AllPackageTypes() {
 		entries, err := util.StagedRepoPaths(root, typ)
 		if err != nil {
@@ -66,7 +66,7 @@ func loadDeprecatedSet(root string) (map[string]struct{}, error) {
 
 // pendingStagedRepos 返回「已在列表中、但索引里还没有」的仓库（owner/repo）。
 // 正常情况下为空；非空表示 Stage 尚未跑完或某个仓库持续 Stage 失败。
-func pendingStagedRepos(lists *listSnapshot, staged map[rules.PackageType]map[string]struct{}) []string {
+func pendingStagedRepos(lists *listSnapshot, staged map[rules.PackageType]map[string]string) []string {
 	if lists == nil || staged == nil {
 		return nil
 	}
@@ -106,7 +106,7 @@ func recentlyStaged(ctx context.Context, root, repoPath string, listFile string,
 //
 // 只在确实存在待入库仓库、且其中至少一个是在 window 内加入时返回 true。
 // 长期 Stage 失败的仓库加入时间已远早于窗口，不会阻塞新的自动合并。
-func stagingInFlight(ctx context.Context, root string, lists *listSnapshot, staged map[rules.PackageType]map[string]struct{}, now time.Time) ([]string, error) {
+func stagingInFlight(ctx context.Context, root string, lists *listSnapshot, staged map[rules.PackageType]map[string]string, now time.Time) ([]string, error) {
 	pending := pendingStagedRepos(lists, staged)
 	if len(pending) == 0 {
 		return nil, nil
