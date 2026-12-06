@@ -38,6 +38,7 @@ func TestReasonClasses(t *testing.T) {
 		reasonStaleHead,
 		reasonManualReview,
 		reasonCISkip,
+		reasonCIFailed,
 		reasonMissingAuthor,
 		reasonBotAuthor,
 		reasonAddStagePending,

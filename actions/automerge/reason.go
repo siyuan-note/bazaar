@@ -72,6 +72,7 @@ var (
 	reasonStaleHead        = newReason("stale-head", classTransient)
 	reasonManualReview     = newReason("label-manual-review", classTransient)
 	reasonCISkip           = newReason("label-ci-skip", classTransient)
+	reasonCIFailed         = newReason("label-ci-failed", classTransient)
 	reasonMissingAuthor    = newReason("missing-author", classTransient)
 	reasonBotAuthor        = newReason("bot-author", classTransient)
 	reasonAddOwnerMismatch = newReason("add-owner-mismatch", classEscalate)
@@ -95,5 +96,5 @@ var allReasons = []reason{
 	reasonBaseNotMain, reasonStaleHead, reasonManualReview, reasonCISkip, reasonMissingAuthor,
 	reasonBotAuthor, reasonAddOwnerMismatch, reasonAddOwnerUnlisted, reasonAddRepoExists,
 	reasonAddNameOccupied, reasonDelistOwnership, reasonDelistMissing, reasonDelistDeprecated,
-	reasonAddStagePending, reasonUnknownKind, reasonAlreadyApplied,
+	reasonAddStagePending, reasonUnknownKind, reasonAlreadyApplied, reasonCIFailed,
 }

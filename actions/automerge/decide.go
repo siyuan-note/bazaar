@@ -105,6 +105,10 @@ func decide(intent *util.MergeIntent, pr *github.PullRequest, lists *listSnapsho
 			return false, reasonManualReview
 		case "ci-skip":
 			return false, reasonCISkip
+		case "ci-failed":
+			// 意图绑定的是 PR head SHA，包仓库的 Release 却可以在 PR 不变的情况下更换。
+			// 检查失败过就说明旧意图不再代表当前被测对象，等新的通过结论再动。
+			return false, reasonCIFailed
 		}
 	}
 	login := pr.GetUser().GetLogin()

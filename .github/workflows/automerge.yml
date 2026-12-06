@@ -4,7 +4,7 @@ name: Automerge
 #
 # 判定依据只有三样，贡献者都无法伪造：
 #   1. PR Check 上传的 artifact（bazaar-check-*.json 旁的 bazaar-merge.json），只能由本仓库 workflow 产生
-#   2. 实时的 PR 状态（head SHA 必须与 artifact 一致、非 draft、无 ci-skip / manual-review）
+#   2. 实时的 PR 状态（head SHA 必须与 artifact 一致、非 draft、无 ci-skip / ci-failed / manual-review）
 #   3. 当前的 origin/main（重新解析列表、重新加载 stage 索引里的 package.name 占用集）
 # 评论与 PR 正文一律不采信：评论区对所有贡献者开放，任何「评论里的通过结论」都可以伪造。
 #

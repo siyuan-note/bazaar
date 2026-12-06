@@ -151,6 +151,9 @@ func TestDecideGuards(t *testing.T) {
 		{name: "ci skip", intent: addIntent("alice/new", "n"), mutate: func(pr *github.PullRequest) {
 			pr.Labels = []*github.Label{{Name: new("ci-skip")}}
 		}, want: reasonCISkip},
+		{name: "ci failed after the intent was written", intent: addIntent("alice/new", "n"), mutate: func(pr *github.PullRequest) {
+			pr.Labels = []*github.Label{{Name: new("ci-passed")}, {Name: new("ci-failed")}}
+		}, want: reasonCIFailed},
 		{name: "number mismatch", intent: addIntent("alice/new", "n"), mutate: func(pr *github.PullRequest) {
 			pr.Number = new(101)
 		}, want: reasonNumberMismatch},

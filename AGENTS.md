@@ -27,7 +27,7 @@
 `.github/workflows/automerge.yml` 会跳过人工，直接把「已上架作者新增自己的包 / 下架自己的包」两类 PR 写入 `main`。判定不采信任何贡献者可写的内容（评论、PR 正文），只依据：
 
 1. PR Check 上传的 artifact `bazaar-merge.json`（只能由本仓库 workflow 产生）
-2. 实时的 PR 状态：head SHA 必须与 artifact 一致、非 draft、无 `ci-skip` / `manual-review`、base 为 `main`
+2. 实时的 PR 状态：head SHA 必须与 artifact 一致、非 draft、无 `ci-skip` / `ci-failed` / `manual-review`、base 为 `main`
 3. 当前的 `origin/main`：重新解析列表、重新加载 `stage/*.json` 的 `package.name` 占用集
 
 准入形态（其余一律人工）：
@@ -65,6 +65,8 @@ Stage 侧有一条自愈不变式：增量与定时 heal 都把「列表」与�
 - 其余 PR：仍由 PR Check 在检查通过后请求审查者
 
 意图产物只在 `retention-days`（7 天）内可取，这是「检查通过后仍会被自动合并」的上限，也是 `artifactMaxAge` 的取值来源。它与 Stage 窗口必须满足「产物保留期 ≥ 窗口期」：窗口内的 add 会被暂态跳过（不评论、不转人工），若产物先于窗口过期，PR 就会既不合并不再复检（PR Check 只复检非 `ci-passed`）。作者推新提交或维护者打 `Check` 标签会重跑检查并续期。关闭 `AUTOMERGE_ENABLED` 时同理：此前已按「会合并」跳过审查请求的 PR，要么重新启用自动合并，要么人工打一次 `Check`。
+
+意图只绑 PR head SHA，而包仓库的 Release 可以在 PR 不变的情况下更换。因此只要 PR 最近一次检查是失败的（带 `ci-failed`），即使保留期内仍有旧意图也拒绝合并，等新的通过结论——否则「通过一次、后来换了个不合规的 Release」会被旧意图放行。
 
 ## 弃用集市包
 
