@@ -1,0 +1,79 @@
+name: Automerge
+
+# 自动合并「已上架作者新增自己的包 / 下架自己的包」这两类 PR。
+#
+# 判定依据只有三样，贡献者都无法伪造：
+#   1. PR Check 上传的 artifact（bazaar-check-*.json 旁的 bazaar-merge.json），只能由本仓库 workflow 产生
+#   2. 实时的 PR 状态（head SHA 必须与 artifact 一致、非 draft、无 ci-skip / manual-review）
+#   3. 当前的 origin/main（重新解析列表、重新加载 stage 索引里的 package.name 占用集）
+# 评论与 PR 正文一律不采信：评论区对所有贡献者开放，任何「评论里的通过结论」都可以伪造。
+#
+# 合并内容由可信侧重建：从 origin/main 重新解析列表、插入或删除一行后写回，
+# 不复制 PR 的字节，因此 CRLF / BOM / 多余空行不可能进入 main。
+#
+# 触发：
+#   - workflow_run：PR Check 完成后立即处理（最精确，只读那一次运行的产物）
+#   - schedule：每 30 分钟兜底重试（推送被拒、事件丢失、上一轮达到合并上限）
+#   - workflow_dispatch：手动触发；-run 参数留空时会扫描最近产物
+on:
+  workflow_run:
+    workflows: ["PR Check"]
+    types:
+      - completed
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+
+# 串行化：一次只处理一批，避免并发推送互相顶掉。
+concurrency:
+  group: automerge
+  cancel-in-progress: false
+
+permissions:
+  contents: write        # push main
+  pull-requests: write   # 评论 / 关闭 PR
+  issues: write          # 审计评论走 issues API
+  actions: write         # 读取 artifact + 唤醒 Stage 与 PR Thanks
+
+jobs:
+  automerge:
+    # 定时与手动触发也跑；workflow_run 只在 PR Check 成功时跑（分析失败的运行不会有意图文件）。
+    # 仓库变量 AUTOMERGE_ENABLED 未设为 true 时，程序会直接退出，可作全局刹车。
+    if: |
+      github.repository == 'siyuan-note/bazaar' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AUTOMERGE_ENABLED: ${{ vars.AUTOMERGE_ENABLED }}
+      AUTOMERGE_RUN_ID: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || '' }}
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          # 需要完整历史：Stage 增量基线与 git 操作都依赖齐全的提交链
+          fetch-depth: 0
+
+      - name: Setup Golang
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Run automerge
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BAZAAR_ROOT_PATH: .
+          # 自动合并放弃时把 PR 交回人工审查用的名单
+          BAZAAR_REVIEWERS: ${{ vars.BAZAAR_REVIEWERS }}
+        run: |
+          set -euo pipefail
+          stop_token="$(cat /proc/sys/kernel/random/uuid)"
+          echo "::stop-commands::$stop_token"
+          if [[ -n "${AUTOMERGE_RUN_ID}" ]]; then
+            GOWORK=off go run ./actions/automerge -run "$AUTOMERGE_RUN_ID"
+          else
+            GOWORK=off go run ./actions/automerge
+          fi
+          echo "::$stop_token::"

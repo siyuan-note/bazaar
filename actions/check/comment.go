@@ -15,9 +15,11 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"os"
 	"strings"
 
 	"github.com/google/go-github/v89/github"
+	"github.com/siyuan-note/bazaar/actions/util"
 )
 
 // 检查结果评论隐藏标记：当前条用 active；结果变化归档后改为 outdated（折叠为过时）。
@@ -27,6 +29,39 @@ const (
 	checkResultCommentMarkerOutdated = `<!-- bazaar-check-result-outdated -->`
 	checkResultCommentTagLegacy      = `<!-- thollander/actions-comment-pull-request "check-result" -->`
 )
+
+// checkCommentBotLogins 是允许发布「检查结果评论」的身份白名单。
+//
+// 评论区是贡献者可写的，而本流程会把匹配标记的评论当作**自己的**检查结果去编辑、折叠，
+// 并从其中的 HTML 注释读取调度 meta。若不校验作者，贡献者只要自己发一条带标记的评论，
+// 就能让机器人改写它，或用伪造的 next_due_at 操纵复检时机。因此只接受本流程自身的身份：
+// GITHUB_TOKEN 创建评论时恒为 github-actions[bot]；回退到 PAT 时可显式配置 BAZAAR_CHECK_BOT_LOGINS。
+var checkCommentBotLogins = util.ParseLoginList(firstNonEmpty(
+	os.Getenv("BAZAAR_CHECK_BOT_LOGINS"), "github-actions[bot]"))
+
+// firstNonEmpty 返回第一个非空字符串。
+func firstNonEmpty(values ...string) string {
+	for _, v := range values {
+		if strings.TrimSpace(v) != "" {
+			return v
+		}
+	}
+	return ""
+}
+
+// isTrustedCheckCommentAuthor 判断评论是否由本流程自身的身份发布。
+func isTrustedCheckCommentAuthor(c *github.IssueComment) bool {
+	login := strings.ToLower(c.GetUser().GetLogin())
+	if login == "" {
+		return false
+	}
+	for _, allowed := range checkCommentBotLogins {
+		if login == strings.ToLower(allowed) {
+			return true
+		}
+	}
+	return false
+}
 
 // isActiveCheckResultComment 是否为「当前」检查评论（未归档）。
 func isActiveCheckResultComment(body string) bool {
@@ -132,7 +167,7 @@ func archiveCheckResultComment(ctx context.Context, client *github.Client, owner
 	return nil
 }
 
-// listActiveCheckResultComments 按 created 升序返回当前检查评论。
+// listActiveCheckResultComments 按 created 升序返回当前检查评论（仅本流程自身身份发布的）。
 func listActiveCheckResultComments(ctx context.Context, client *github.Client, owner, repo string, prNumber int) ([]*github.IssueComment, error) {
 	all, err := listIssueComments(ctx, client, owner, repo, prNumber)
 	if err != nil {
@@ -140,7 +175,7 @@ func listActiveCheckResultComments(ctx context.Context, client *github.Client, o
 	}
 	var active []*github.IssueComment
 	for _, c := range all {
-		if isActiveCheckResultComment(c.GetBody()) {
+		if isTrustedCheckCommentAuthor(c) && isActiveCheckResultComment(c.GetBody()) {
 			active = append(active, c)
 		}
 	}

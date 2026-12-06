@@ -54,6 +54,17 @@ func AllPackageTypes() []PackageType {
 	return []PackageType{TypePlugin, TypeTheme, TypeIcon, TypeTemplate, TypeWidget}
 }
 
+// ParsePackageType 按单数类型名（plugin / theme / icon / template / widget）解析包类型。
+// 用于从外部数据（如自动合并意图文件）还原类型；未知名称返回 ok=false。
+func ParsePackageType(name string) (typ PackageType, ok bool) {
+	for _, t := range AllPackageTypes() {
+		if t.String() == name {
+			return t, true
+		}
+	}
+	return 0, false
+}
+
 func (t PackageType) valid() bool {
 	return t >= TypePlugin && t <= TypeWidget
 }

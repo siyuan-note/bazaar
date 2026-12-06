@@ -15,64 +15,53 @@ import (
 	"strings"
 
 	"github.com/google/go-github/v89/github"
+	"github.com/siyuan-note/bazaar/actions/util"
 )
 
 var (
 	BAZAAR_REVIEWERS = os.Getenv("BAZAAR_REVIEWERS") // 逗号分隔的 GitHub 用户名（仓库 Variables 注入）
 )
 
-// parseCSVList 解析逗号分隔名单：去空白、去空项、保序去重（大小写不敏感）。
-func parseCSVList(raw string) []string {
-	if raw == "" {
-		return nil
+// automergeWillHandle 判断该 PR 是否会被自动合并工作流直接写入 main。
+//
+// 两个条件必须同时成立：
+//  1. 仓库变量 AUTOMERGE_ENABLED 为真（自动合并确实会运行）
+//  2. 本轮分析产出的意图与当前 PR head 一致（意图文件随 artifact 一同发布）
+//
+// 只要有一条不成立就照常请求人工审查：自动合并被关掉、跑失败、或作者又推了新提交时，
+// 审查请求是唯一能保证 PR 不会无人处理的手段。
+func automergeWillHandle() bool {
+	if !isTruthyValue(AUTOMERGE_ENABLED) {
+		return false
 	}
-	parts := strings.Split(raw, ",")
-	out := make([]string, 0, len(parts))
-	seen := make(map[string]struct{}, len(parts))
-	for _, p := range parts {
-		item := strings.TrimSpace(p)
-		if item == "" {
-			continue
-		}
-		key := strings.ToLower(item)
-		if _, ok := seen[key]; ok {
-			continue
-		}
-		seen[key] = struct{}{}
-		out = append(out, item)
+	path := strings.TrimSpace(MERGE_INTENT_INPUT)
+	if path == "" {
+		return false
 	}
-	return out
+	data, err := os.ReadFile(path)
+	if err != nil {
+		if !os.IsNotExist(err) {
+			logger.Warnf("read merge intent [%s] failed: %s", path, err)
+		}
+		return false
+	}
+	intent, err := util.ParseMergeIntent(data)
+	if err != nil {
+		logger.Warnf("parse merge intent [%s] failed: %s", path, err)
+		return false
+	}
+	headSHA := strings.TrimSpace(os.Getenv("PR_HEAD_SHA"))
+	return headSHA == "" || intent.HeadSHA == headSHA
 }
 
-// filterOutLogin 从列表中去掉指定登录名（大小写不敏感）；exclude 为空则原样返回。
-func filterOutLogin(logins []string, exclude string) []string {
-	if exclude == "" || len(logins) == 0 {
-		return logins
+// isTruthyValue 判断「是否启用」类变量值：1 / true / yes / on 视为开启。
+func isTruthyValue(value string) bool {
+	switch strings.ToLower(strings.TrimSpace(value)) {
+	case "1", "true", "yes", "on":
+		return true
+	default:
+		return false
 	}
-	ex := strings.ToLower(exclude)
-	out := make([]string, 0, len(logins))
-	for _, login := range logins {
-		if strings.ToLower(login) == ex {
-			continue
-		}
-		out = append(out, login)
-	}
-	return out
-}
-
-// filterOutSet 去掉 already 中已有的项（大小写不敏感）。
-func filterOutSet(items []string, already map[string]struct{}) []string {
-	if len(items) == 0 || len(already) == 0 {
-		return items
-	}
-	out := make([]string, 0, len(items))
-	for _, item := range items {
-		if _, ok := already[strings.ToLower(item)]; ok {
-			continue
-		}
-		out = append(out, item)
-	}
-	return out
 }
 
 // maybeRequestReviewers 在检查通过后请求审查者。
@@ -82,7 +71,12 @@ func maybeRequestReviewers(checkResult *CheckResult) {
 	if !checkResultCIPassed(checkResult) {
 		return
 	}
-	users := parseCSVList(BAZAAR_REVIEWERS)
+	// 会被自动合并的 PR 不再请求人工审查：合并关闭后审查请求只剩噪音。
+	if automergeWillHandle() {
+		logger.Infof("skip request reviewers: PR qualifies for automerge")
+		return
+	}
+	users := util.ParseLoginList(BAZAAR_REVIEWERS)
 	if len(users) == 0 {
 		logger.Infof("skip request reviewers: BAZAAR_REVIEWERS empty")
 		return
@@ -99,7 +93,7 @@ func maybeRequestReviewers(checkResult *CheckResult) {
 		logger.Errorf("get PR #%d for reviewers failed: %s", prNumber, err)
 		return
 	}
-	users = filterOutLogin(users, pr.GetUser().GetLogin())
+	users = util.FilterLogin(users, pr.GetUser().GetLogin())
 
 	requested, _, err := githubRepoClient.PullRequests.ListReviewers(githubContext, owner, repo, prNumber)
 	if err != nil {
@@ -110,7 +104,7 @@ func maybeRequestReviewers(checkResult *CheckResult) {
 	for _, u := range requested.Users {
 		alreadyUsers[strings.ToLower(u.GetLogin())] = struct{}{}
 	}
-	users = filterOutSet(users, alreadyUsers)
+	users = util.FilterLoginSet(users, alreadyUsers)
 	if len(users) == 0 {
 		logger.Infof("PR #%d reviewers already requested, skip", prNumber)
 		return

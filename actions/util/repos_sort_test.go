@@ -27,11 +27,11 @@ func TestCompareRepoPaths(t *testing.T) {
 		{"alice/foo", "alice/bar", 1},
 		{"alice/bar", "alice/foo", -1},
 		{"alice/foo", "alice/foo", 0},
-		{"Alice/foo", "alice/foo", -1},   // 折叠后相同，退回字节序：大写在前
-		{"alice/Foo", "alice/foo", -1},   // 同上，比较 repo 段
-		{"alice/foo", "bob/aaa", -1},     // owner 优先于 repo
-		{"TCOTC/zzz", "tcoto/aaa", -1},   // 大小写不敏感比较 owner
-		{"alice/a", "alice/a/b", -1},     // 非法路径不应崩，按字节序比较
+		{"Alice/foo", "alice/foo", -1}, // 折叠后相同，退回字节序：大写在前
+		{"alice/Foo", "alice/foo", -1}, // 同上，比较 repo 段
+		{"alice/foo", "bob/aaa", -1},   // owner 优先于 repo
+		{"TCOTC/zzz", "tcoto/aaa", -1}, // 大小写不敏感比较 owner
+		{"alice/a", "alice/a/b", -1},   // 非法路径不应崩，按字节序比较
 	}
 	for _, c := range cases {
 		if got := CompareRepoPaths(c.a, c.b); got != c.want {

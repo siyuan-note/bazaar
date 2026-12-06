@@ -19,8 +19,46 @@
 - 本地重排：`go run ./actions/sort-lists`；只检查：`go run ./actions/sort-lists -check`
 - 写回统一为 LF + 末尾单个换行，已是规范形式时不写文件（可反复运行）
 - `.github/workflows/reorder-lists.yml` 在 push 到 `main` 后自动重排并提交，提交信息为 `Reorder package lists [skip stage]`
-- `stage.yml` 会跳过这类提交：判据同时要求 `committer.username == github-actions[bot]` 与 message 含 `[skip stage]`，作者无法伪造
+- **重排不会触发 Stage**：reorder-lists 用 `GITHUB_TOKEN` 推送，而 `GITHUB_TOKEN` 触发的 push 本身不产生新的 workflow run。`stage.yml` 里的 `[skip stage]` 判据是防御性的，只有将来改用 PAT 推送时才生效
 - PR Check **不**校验顺序，作者插错位置不会失败；需要逐行核对时不要把它当成硬约束
+
+## 自动合并
+
+`.github/workflows/automerge.yml` 会跳过人工，直接把「已上架作者新增自己的包 / 下架自己的包」两类 PR 写入 `main`。判定不采信任何贡献者可写的内容（评论、PR 正文），只依据：
+
+1. PR Check 上传的 artifact `bazaar-merge.json`（只能由本仓库 workflow 产生）
+2. 实时的 PR 状态：head SHA 必须与 artifact 一致、非 draft、无 `ci-skip` / `manual-review`、base 为 `main`
+3. 当前的 `origin/main`：重新解析列表、重新加载 `stage/*.json` 的 `package.name` 占用集
+
+准入形态（其余一律人工）：
+
+| 形态 | 额外条件 |
+| --- | --- |
+| 新增 1 个包 | 新行 owner == PR 提交者登录名，且该 owner 已在列表中；`package.name` 未被占用；没有「已入列表但索引尚未生成」的仓库 |
+| 纯下架 N 个包 | 每个被删行的 owner == PR 提交者登录名；且都不是 `deprecated.json` 中已登记的包 |
+
+两条额外限制的原因：
+
+- **Stage 窗口**：自动合并 push 后由 `workflow_dispatch` 唤醒 Stage，索引需要几分钟才更新。这段时间 `stage/*.json` 的 `package.name` 占用集是滞后的，允许新增会放过同名包的并发。因此只要列表里有 6 小时内加入、尚未入库的仓库，就暂缓新增。长期 Stage 失败的仓库加入时间已远早于窗口，不会永久阻塞
+- **已弃用包的下架**：`deprecated.json` 由维护者维护，自动合并不碰该文件；直接下架会留下指向不存在源包的过期条目，所以转人工处理
+
+**永远不会自动合并**：首次上架的 owner、组织型 owner（提交者是成员，登录名 ≠ 组织名，如 `TCOTC/`）、更换维护者、`deprecated.json`、任何混改或带 Issue 的 PR。
+
+合并方式：从 `origin/main` 重新解析列表、按字典序插入或删除一行后写回（不复制 PR 的字节），推送成功后评论、关闭 PR，再 `workflow_dispatch` 唤醒 Stage（`mode=incremental`、`before_sha=HEAD^`）与 PR Thanks。
+
+操作面：
+
+- 全局刹车：仓库 Variables 的 `AUTOMERGE_ENABLED`，非 `true` 时直接退出（默认关闭，首次上线前需显式开启）
+- 单个 PR 刹车：打 `manual-review` 或 `ci-skip`，或转为 draft
+- 每轮最多合并 5 个 PR，同一作者最多 3 个
+- 合并内容可以在 PR 的审计评论里核对（判定原因、head SHA、写入的 commit SHA）
+- 撤销：对自动合并提交 `git revert`，或提一个下架 PR
+
+审查请求只有一个来源，不会重复也不会漏：
+
+- 会被自动合并的 PR：PR Check 不请求审查者（`actions/check/reviewer.go` 的 `automergeWillHandle`，要求 `AUTOMERGE_ENABLED` 为真且意图文件的 head 与 PR 一致）
+- 本可自动合并、但形态被拒的 PR（如包名已被占用、要动别人的 owner）：automerge 请求 `BAZAAR_REVIEWERS` 并留一条注明原因的评论，同一 head 只提示一次
+- 其余 PR：仍由 PR Check 在检查通过后请求审查者
 
 ## 弃用集市包
 

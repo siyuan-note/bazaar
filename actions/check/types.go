@@ -11,6 +11,8 @@
 package main
 
 import (
+	"strings"
+
 	"github.com/siyuan-note/bazaar/actions/util"
 	"github.com/siyuan-note/bazaar/rules"
 )
@@ -160,10 +162,38 @@ func (r *CheckResult) setDeleted(typ rules.PackageType, paths []string) bool {
 // PackageCheck 单个仓库的流程层检查结果。
 // 失败一律写入 Issues（含 release/* 与 Pkg Check）；Release 仅保留展示/下载所需的 Latest Release 字段。
 type PackageCheck struct {
-	RepoInfo          RepoInfo
-	Release           util.LatestRelease
-	Issues            []rules.Issue
+	RepoInfo RepoInfo
+	Release  util.LatestRelease
+	Issues   []rules.Issue
+	// PackageName 为 rules.Check 读取到的清单 name；未通过时为已读到的值或空串。
+	// 自动合并据此在当前 stage 索引里重做一次跨类型唯一性检查。
+	PackageName       string
 	MaintainerChanged bool
+}
+
+// findPackageCheck 返回指定类型下某仓库的检查结果；不存在时返回 nil。
+func (r *CheckResult) findPackageCheck(typ rules.PackageType, ownerRepo string) *PackageCheck {
+	var list []PackageCheck
+	switch typ {
+	case rules.TypePlugin:
+		list = r.Plugins
+	case rules.TypeTheme:
+		list = r.Themes
+	case rules.TypeIcon:
+		list = r.Icons
+	case rules.TypeTemplate:
+		list = r.Templates
+	case rules.TypeWidget:
+		list = r.Widgets
+	default:
+		return nil
+	}
+	for i := range list {
+		if strings.EqualFold(list[i].RepoInfo.Path, ownerRepo) {
+			return &list[i]
+		}
+	}
+	return nil
 }
 
 // RepoInfo 仓库信息

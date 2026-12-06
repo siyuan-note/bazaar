@@ -143,9 +143,11 @@ jobs:
           PR_HEAD_SHA: ${{ matrix.head_sha }}
           PR_TARGET_SHA: ${{ matrix.base_sha }}
           GITHUB_TOKEN: ${{ github.token }}
-          CHECK_RESULT_OUTPUT: ${{ runner.temp }}/bazaar-check.json
+          CHECK_RESULT_OUTPUT: ${{ runner.temp }}/bazaar-out/bazaar-check.json
+          MERGE_INTENT_OUTPUT: ${{ runner.temp }}/bazaar-out/bazaar-merge.json
         run: |
           set -euo pipefail
+          mkdir -p "${{ runner.temp }}/bazaar-out"
           [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ && "$PR_HEAD_SHA" =~ ^[0-9a-f]{40}$ && "$PR_TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]
           git fetch --no-tags origin "refs/pull/$PR_NUMBER/head:refs/bazaar/check-head"
           if [[ "$(git rev-parse refs/bazaar/check-head)" != "$PR_HEAD_SHA" ]]; then
@@ -163,9 +165,11 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: bazaar-check-${{ github.run_attempt }}-${{ matrix.number }}-${{ matrix.head_sha }}
-          path: ${{ runner.temp }}/bazaar-check.json
+          # 目录形式：同时携带 bazaar-check.json（发布用）与 bazaar-merge.json（自动合并用）
+          path: ${{ runner.temp }}/bazaar-out/
           if-no-files-found: ignore
-          retention-days: 2
+          # 自动合并的定时兜底会回头找这些产物，保留时间不宜太短
+          retention-days: 7
 
   publish:
     needs: [prepare, check]
@@ -227,6 +231,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           BAZAAR_REVIEWERS: ${{ vars.BAZAAR_REVIEWERS }}
           CHECK_REPORT_INPUT: ${{ runner.temp }}/bazaar-result/bazaar-check.json
+          # 会被自动合并的 PR 不再请求人工审查（见 actions/check/reviewer.go）
+          MERGE_INTENT_INPUT: ${{ runner.temp }}/bazaar-result/bazaar-merge.json
+          AUTOMERGE_ENABLED: ${{ vars.AUTOMERGE_ENABLED }}
         run: |
           set -euo pipefail
           stop_token="$(cat /proc/sys/kernel/random/uuid)"

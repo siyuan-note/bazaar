@@ -17,6 +17,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -63,31 +64,35 @@ func TestCopyRegularBlob(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(dst, "themes.txt")); !os.IsNotExist(err) {
 		t.Fatalf("missing blob should stay missing: %v", err)
 	}
-	if err := os.Remove(file); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.Symlink("fixture", file); err != nil {
-		t.Fatal(err)
-	}
-	var symlinkErr *prDataBlobError
-	if err := copyRegularBlob(ctx, repo, commit(), name, dst); err == nil || !errors.As(err, &symlinkErr) || symlinkErr.Kind != prDataBlobIrregular || symlinkErr.Mode != "120000" {
-		t.Fatalf("symbolic links must not be materialized: %v", err)
-	}
-	if err := os.Remove(file); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(file, []byte("test-owner/test-plugin\n"), 0644); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.Chmod(file, 0755); err != nil {
-		t.Fatal(err)
-	}
-	var irregular *prDataBlobError
-	if err := copyRegularBlob(ctx, repo, commit(), name, dst); err == nil || !errors.As(err, &irregular) || irregular.Kind != prDataBlobIrregular || irregular.Mode != "100755" {
-		t.Fatalf("executable blobs must not be materialized: %v", err)
-	}
-	if err := os.Chmod(file, 0644); err != nil {
-		t.Fatal(err)
+	// 符号链接与可执行位都是 Unix 语义：Windows 上 os.Symlink 需要额外权限，
+	// git for Windows 对 120000 / 100755 的记录方式也与 Unix 不同，这两段只在类 Unix 上验证。
+	if runtime.GOOS != "windows" {
+		if err := os.Remove(file); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Symlink("fixture", file); err != nil {
+			t.Fatal(err)
+		}
+		var symlinkErr *prDataBlobError
+		if err := copyRegularBlob(ctx, repo, commit(), name, dst); err == nil || !errors.As(err, &symlinkErr) || symlinkErr.Kind != prDataBlobIrregular || symlinkErr.Mode != "120000" {
+			t.Fatalf("symbolic links must not be materialized: %v", err)
+		}
+		if err := os.Remove(file); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(file, []byte("test-owner/test-plugin\n"), 0644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chmod(file, 0755); err != nil {
+			t.Fatal(err)
+		}
+		var irregular *prDataBlobError
+		if err := copyRegularBlob(ctx, repo, commit(), name, dst); err == nil || !errors.As(err, &irregular) || irregular.Kind != prDataBlobIrregular || irregular.Mode != "100755" {
+			t.Fatalf("executable blobs must not be materialized: %v", err)
+		}
+		if err := os.Chmod(file, 0644); err != nil {
+			t.Fatal(err)
+		}
 	}
 	if err := os.WriteFile(file, []byte(strings.Repeat("x", maxInputSize+1)), 0644); err != nil {
 		t.Fatal(err)

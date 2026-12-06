@@ -258,3 +258,60 @@ func SortRepoListFile(filePath string) (changed bool, err error) {
 	}
 	return true, nil
 }
+
+// HasRepoPath 判断列表中是否已存在该 owner/repo（大小写不敏感，与 GitHub 语义一致）。
+func HasRepoPath(repos []string, repoPath string) bool {
+	for _, repo := range repos {
+		if strings.EqualFold(repo, repoPath) {
+			return true
+		}
+	}
+	return false
+}
+
+// InsertRepoSorted 把 owner/repo 插到列表中的有序位置并返回新列表。
+//
+// 已存在（大小写不敏感）时返回原列表与 inserted=false，调用方据此判断幂等性。
+// 入参视为已排序；未排序的列表只会得到「位置不精确」的结果，不会失败。
+func InsertRepoSorted(repos []string, repoPath string) (out []string, inserted bool, err error) {
+	if !validRepoPath(repoPath) {
+		return nil, false, fmt.Errorf("invalid repo path %q", repoPath)
+	}
+	if HasRepoPath(repos, repoPath) {
+		return repos, false, nil
+	}
+	at := slices.IndexFunc(repos, func(existing string) bool {
+		return CompareRepoPaths(existing, repoPath) > 0
+	})
+	if at < 0 {
+		at = len(repos)
+	}
+	out = make([]string, 0, len(repos)+1)
+	out = append(out, repos[:at]...)
+	out = append(out, repoPath)
+	out = append(out, repos[at:]...)
+	return out, true, nil
+}
+
+// RemoveRepoPaths 从列表中删除指定的 owner/repo（大小写不敏感），返回新列表与删除条数。
+func RemoveRepoPaths(repos []string, remove []string) (out []string, removed int) {
+	if len(remove) == 0 {
+		return repos, 0
+	}
+	out = make([]string, 0, len(repos))
+	for _, repo := range repos {
+		hit := false
+		for _, target := range remove {
+			if strings.EqualFold(repo, target) {
+				hit = true
+				break
+			}
+		}
+		if hit {
+			removed++
+			continue
+		}
+		out = append(out, repo)
+	}
+	return out, removed
+}

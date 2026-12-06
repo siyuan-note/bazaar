@@ -2,6 +2,18 @@ name: Stage
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'incremental（只检查本次新增的 owner/repo）或 full（全量重建）'
+        type: choice
+        options:
+          - incremental
+          - full
+        default: full
+      before_sha:
+        description: '增量基线提交；留空时使用 github.event.before（push 事件自动提供）'
+        type: string
+        required: false
   push:
     branches:
       - main
@@ -19,14 +31,7 @@ concurrency:
 
 jobs:
   build:
-    # 跳过「仅重排列表」的提交（由 reorder-lists.yml 推送）：TXT 行序不影响索引，
-    # 重排不会改变任何集合，跑 Stage 只会得到一次空转。判据要求 push 事件的 sender
-    # 是 github-actions[bot] 且 message 带标记；作者以自己的身份推送，无法伪造。
-    if: |
-      github.repository_owner == 'siyuan-note' &&
-      !(github.event_name == 'push' &&
-        github.event.sender.login == 'github-actions[bot]' &&
-        contains(github.event.head_commit.message, '[skip stage]'))
+    if: github.repository_owner == 'siyuan-note'
     runs-on: ubuntu-latest
     # 写 stage JSON / push；按仓 Stage 失败 Issue 用 GITHUB_TOKEN。跨仓 Release 仍用 PAT。
     permissions:
@@ -41,8 +46,9 @@ jobs:
       QINIU_SK: ${{ secrets.QINIU_SK }}
       RHYTHM_TOKEN: ${{ secrets.RHYTHM_TOKEN }}
       # push：增量（仅 API 检查本次 *.txt 新增路径；deprecated.json 变化只重建索引）；workflow_dispatch：全量
-      STAGE_MODE: ${{ github.event_name == 'push' && 'incremental' || 'full' }}
-      STAGE_BEFORE_SHA: ${{ github.event.before || '' }}
+      # 自动合并等场景可用 dispatch 显式传入 mode=incremental 与 before_sha，避免全量重建
+      STAGE_MODE: ${{ github.event.inputs.mode || (github.event_name == 'push' && 'incremental' || 'full') }}
+      STAGE_BEFORE_SHA: ${{ github.event.inputs.before_sha || github.event.before || '' }}
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
@@ -70,14 +76,30 @@ jobs:
       - name: Commit and push
         id: commit_push
         run: |-
+          set -euo pipefail
           git config --global user.email "bot@github.com" && git config --global user.name "Bot"
           git add .
-          git diff --cached --quiet && echo "had_changes=false" >> $GITHUB_OUTPUT || echo "had_changes=true" >> $GITHUB_OUTPUT
+          if git diff --cached --quiet; then
+            echo "had_changes=false" >> "$GITHUB_OUTPUT"
+            echo "no staged changes"
+            exit 0
+          fi
+          echo "had_changes=true" >> "$GITHUB_OUTPUT"
           git diff --cached --stat
-          git commit -m ":bookmark: Staging" || exit 0
-          # detached HEAD 上无 upstream，显式指定 rebase 目标与推送 ref
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git commit -m ":bookmark: Staging"
+          # main 现在有三个写入方（本工作流、automerge、reorder-lists），
+          # pull 与 push 之间被插进一次提交很常见，因此必须重试而不是让整轮 Stage 失败。
+          # 失败后只中止 rebase 再拉取，不能 reset：那会丢掉本轮刚生成的 stage/*.json。
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push attempt ${attempt} failed; retrying"
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "push failed after 3 attempts" >&2
+          exit 1
 
       - name: Index bazaar and report hash
         if: steps.commit_push.outputs.had_changes == 'true'

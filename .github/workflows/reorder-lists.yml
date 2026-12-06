@@ -7,10 +7,9 @@ name: Reorder Lists
 # 行序不影响任何语义：PR Check 的 diff、Stage 的增量判断都按集合比较，stage/*.json 的
 # 顺序由 Updated 决定，与 TXT 行序无关。
 #
-# 提交带 `[skip stage]`，由 github-actions[bot] 推送；stage.yml 用同一条判据跳过，
-# 避免重排本身引起一次无意义的 Stage 运行。
-# 判据用 push 事件的 sender（GITHUB_TOKEN 推送时恒为 github-actions[bot]），
-# 作者无论用网页还是自己的 PAT 推送都只能以自己的身份出现，无法伪造。
+# 提交信息带 `[skip stage]` 只是标记，不承担跳过 Stage 的职责：本工作流用 GITHUB_TOKEN 推送，
+# 而 GITHUB_TOKEN 触发的 push 本身不会产生新的 workflow run，Stage 根本不会为此启动。
+# 若将来改用 PAT 推送，stage.yml 那个 `[skip stage]` 判据才会生效。
 on:
   push:
     branches:
@@ -32,8 +31,8 @@ permissions:
 
 jobs:
   reorder:
-    # 跳过本工作流自己推送的重排提交，避免自循环。
-    # 真实 PR 合并提交的 sender 是 web-flow 或作者本人，不会命中。
+    # 防御性自循环防护：GITHUB_TOKEN 推送不会触发本工作流，这条判据实际不会命中；
+    # 若将来改用 PAT 推送，它可避免重排提交再次触发重排。
     if: |
       github.repository_owner == 'siyuan-note' &&
       !(github.event_name == 'push' &&

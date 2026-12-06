@@ -79,6 +79,12 @@ var (
 	PAT                 = os.Getenv("PAT")                 // 个人访问令牌（Release API）
 	GITHUB_TOKEN        = os.Getenv("GITHUB_TOKEN")        // Actions 令牌（改本仓 PR 标题 / 标签 / 请求审查）
 	CHECK_RESULT_OUTPUT = os.Getenv("CHECK_RESULT_OUTPUT") // 检查结果输出文件路径
+	// MERGE_INTENT_OUTPUT 自动合并意图输出路径；仅分析通过且形态可自动合并时写出。
+	MERGE_INTENT_OUTPUT = os.Getenv("MERGE_INTENT_OUTPUT")
+	// MERGE_INTENT_INPUT 发布阶段读取的自动合并意图路径（与检查结果同一个 artifact）。
+	MERGE_INTENT_INPUT = os.Getenv("MERGE_INTENT_INPUT")
+	// AUTOMERGE_ENABLED 仓库变量；与意图同时存在时才抑制人工审查请求。
+	AUTOMERGE_ENABLED = os.Getenv("AUTOMERGE_ENABLED")
 
 	REQUEST_TIMEOUT = 30 * time.Second // 请求超时时间
 
@@ -313,6 +319,9 @@ func main() {
 	if analyzeOnly {
 		if err := writeReport(checkResult, expectedTypes, suggestedTitle); err != nil {
 			logger.Fatalf("write check report: %s", err)
+		}
+		if err := writeMergeIntent(checkResult, plans); err != nil {
+			logger.Fatalf("write merge intent: %s", err)
 		}
 		return
 	}
@@ -654,6 +663,7 @@ func checkNewRepo(
 		occupiedNames[strings.ToLower(result.Package.Name)] = struct{}{}
 	}
 
+	out.PackageName = result.Package.Name
 	out.Issues = append(out.Issues, result.Issues...)
 	logger.Infof("finish repo check [%s]", ownerRepo)
 	return out

@@ -257,6 +257,8 @@ func matrixEntryFromPR(pr *github.PullRequest) (selectMatrixEntry, bool) {
 }
 
 // loadCheckMetaFromPRComments 从 PR 评论中读取调度 meta。
+// 只认本流程自身身份（见 checkCommentBotLogins）发布的评论：贡献者可以自由评论，
+// 若不校验作者，任何人都能用一条带 bazaar-check-meta 的假评论操纵复检时机。
 // 优先取带「当前检查」标记的评论中最新一条；若无则回退到任意含 bazaar-check-meta 的评论。
 func loadCheckMetaFromPRComments(ctx context.Context, client *github.Client, owner, repo string, prNumber int) (*CheckMeta, bool) {
 	if client == nil {
@@ -272,6 +274,9 @@ func loadCheckMetaFromPRComments(ctx context.Context, client *github.Client, own
 	var fallbackActiveBody, fallbackAnyBody string
 	// ListComments 默认按 created 升序：同页内后者更新，跨页继续覆盖
 	for _, c := range comments {
+		if !isTrustedCheckCommentAuthor(c) {
+			continue
+		}
 		body := c.GetBody()
 		meta, ok := parseCheckMetaFromComment(body)
 		active := isActiveCheckResultComment(body)
