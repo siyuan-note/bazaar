@@ -48,6 +48,8 @@
 
 Stage 侧有一条自愈不变式：增量与定时 heal 都把「列表」与「stage/*.json」的差异补上——两个方向都管：列表有索引无就补入库，索引有列表无就重建去掉。Stage 的 concurrency 只保留一个 running 与一个 pending，更晚入队的运行会把 pending 顶掉；被顶掉那轮的新增不会出现在后续轮的 `before_sha` diff 里，靠这条不变式可以收敛。`stage.yml` 每小时还以 `mode=heal` 跑一次，索引与列表一致时约等于空转。
 
+同一轮里还会比对「索引里的弃用字段」与 `deprecated.json`：把现有索引重走一遍写盘后处理，按同一格式序列化后与磁盘字节比较，不一致就只重建该类（不打仓库 API）。这条专门兜住「只改了 `deprecated.json` 的那轮 Stage 失败」——集合差异看不出来，否则错误的弃用信息会留到下一次有人改列表。
+
 操作面：
 
 - 全局刹车：仓库 Variables 的 `AUTOMERGE_ENABLED`，非 `true` 时直接退出（默认关闭，首次上线前需显式开启）
@@ -59,7 +61,7 @@ Stage 侧有一条自愈不变式：增量与定时 heal 都把「列表」与�
 审查请求：
 
 - 会被自动合并的 PR：PR Check 不请求审查者（`actions/check/reviewer.go` 的 `automergeWillHandle`，要求 `AUTOMERGE_ENABLED` 为真且意图文件的 head 与 PR 一致）。automerge 每 30 分钟重试一次，直到合并、转人工或 head 变更
-- 本可自动合并、但形态被拒的 PR（如包名已被占用、要动别人的 owner）：automerge 请求 `BAZAAR_REVIEWERS` 并留一条注明原因的评论，同一 head 只提示一次
+- 本可自动合并、但形态被拒的 PR（如包名已被占用、要动别人的 owner）：automerge 请求 `BAZAAR_REVIEWERS` 并留一条注明原因的评论，同一 head 只提示一次。评论会如实反映通知结果：没请求到任何人（名单为空、只有作者本人、API 失败）时改说「需人工审查（未能通知到人）」而不是「已转给维护者」
 - 其余 PR：仍由 PR Check 在检查通过后请求审查者
 
 意图产物只在 `retention-days`（7 天）内可取，这是「检查通过后仍会被自动合并」的上限，也是 `artifactMaxAge` 的取值来源。它与 Stage 窗口必须满足「产物保留期 ≥ 窗口期」：窗口内的 add 会被暂态跳过（不评论、不转人工），若产物先于窗口过期，PR 就会既不合并不再复检（PR Check 只复检非 `ci-passed`）。作者推新提交或维护者打 `Check` 标签会重跑检查并续期。关闭 `AUTOMERGE_ENABLED` 时同理：此前已按「会合并」跳过审查请求的 PR，要么重新启用自动合并，要么人工打一次 `Check`。

@@ -52,15 +52,48 @@ func TestFilterLogin(t *testing.T) {
 	}
 }
 
-func TestFilterLoginSet(t *testing.T) {
+// TestPlanReviewRequest 覆盖请求审查者的两条排除规则：
+// 跳过 PR 作者本人，并区分「本次要请求」与「已在等待」。
+func TestPlanReviewRequest(t *testing.T) {
 	t.Parallel()
 
 	already := map[string]struct{}{"alice": {}}
-	got := FilterLoginSet([]string{"Alice", "bob"}, already)
-	if !slices.Equal(got, []string{"bob"}) {
-		t.Fatalf("got %v", got)
+
+	fresh, pending := planReviewRequest([]string{"Alice", "bob", "carol"}, "carol", already)
+	if !slices.Equal(fresh, []string{"bob"}) {
+		t.Fatalf("fresh=%v, want [bob]", fresh)
 	}
-	if got := FilterLoginSet([]string{"bob"}, nil); !slices.Equal(got, []string{"bob"}) {
-		t.Fatalf("empty set should keep list, got %v", got)
+	if !slices.Equal(pending, []string{"Alice"}) {
+		t.Fatalf("pending=%v, want [Alice]", pending)
+	}
+
+	// 名单里只有作者自己：既没有新请求，也没有人在等。
+	fresh, pending = planReviewRequest([]string{"carol"}, "carol", nil)
+	if len(fresh) != 0 || len(pending) != 0 {
+		t.Fatalf("fresh=%v pending=%v, want both empty", fresh, pending)
+	}
+
+	// 空名单不应产生任何请求。
+	if fresh, pending = planReviewRequest(nil, "carol", nil); len(fresh)+len(pending) != 0 {
+		t.Fatalf("fresh=%v pending=%v, want both empty", fresh, pending)
+	}
+}
+
+func TestReviewRequestNotified(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		name string
+		r    ReviewRequest
+		want bool
+	}{
+		{name: "fresh request", r: ReviewRequest{Requested: []string{"bob"}}, want: true},
+		{name: "already pending", r: ReviewRequest{Pending: []string{"bob"}}, want: true},
+		{name: "nobody", r: ReviewRequest{}, want: false},
+	}
+	for _, c := range cases {
+		if got := c.r.Notified(); got != c.want {
+			t.Errorf("%s: Notified()=%v, want %v", c.name, got, c.want)
+		}
 	}
 }

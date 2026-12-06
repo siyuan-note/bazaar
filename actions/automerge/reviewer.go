@@ -28,15 +28,10 @@ const escalateCommentMarker = "<!-- bazaar-automerge-escalate"
 // 是否该转人工由 reason 的分类决定（见 reason.go 的 escalates），不在这里再判一次。
 //
 // 同一 head SHA 只做一次，避免定时扫描每轮重复打扰；PR 更新后（新 head）会重新提示。
-// 未配置 BAZAAR_REVIEWERS 时不发评论：那样只会得到一句「已转给维护者」却没有任何人收到通知，
-// 比沉默更让人困惑。此时记 error 日志，让维护者发现配置缺失。
+// 评论一定会发：请求审查是尽力而为，名单为空或 API 失败时也要让作者知道「需要人工」
+// 以及「这次没能自动通知到人」，否则 PR 会停在「检查通过但无人接手」的状态。
 func (s *session) escalate(pr *github.PullRequest, verdict reason) {
 	number := pr.GetNumber()
-	logins := util.ParseLoginList(BAZAAR_REVIEWERS)
-	if len(logins) == 0 {
-		logger.Errorf("PR #%d needs manual review (%s) but BAZAAR_REVIEWERS is empty", number, verdict)
-		return
-	}
 	headSHA := pr.GetHead().GetSHA()
 
 	escalated, err := s.alreadyEscalated(number, headSHA)
@@ -48,15 +43,19 @@ func (s *session) escalate(pr *github.PullRequest, verdict reason) {
 		return
 	}
 
-	util.RequestReviewers(githubContext, s.client, s.owner, s.repo, pr, logins)
-	s.postEscalationComment(pr, verdict)
+	logins := util.ParseLoginList(BAZAAR_REVIEWERS)
+	if len(logins) == 0 {
+		logger.Errorf("PR #%d needs manual review (%s) but BAZAAR_REVIEWERS is empty", number, verdict)
+	}
+	nothing := util.RequestReviewers(githubContext, s.client, s.owner, s.repo, pr, logins)
+	s.postEscalationComment(pr, verdict, nothing.Notified())
 }
 
-// postEscalationComment 说明该 PR 检查已通过但未自动合并的原因。
+// postEscalationComment 说明该 PR 检查已通过但未自动合并的原因；notified 决定能否说「已转给维护者」。
 // 文案固定部分在 escalate.md.tpl，这里只传会变的值。
-func (s *session) postEscalationComment(pr *github.PullRequest, verdict reason) {
+func (s *session) postEscalationComment(pr *github.PullRequest, verdict reason, notified bool) {
 	number := pr.GetNumber()
-	body, err := escalateBody(pr, verdict)
+	body, err := escalateBody(pr, verdict, notified)
 	if err != nil {
 		logger.Errorf("PR #%d: %s", number, err)
 		return

@@ -57,51 +57,66 @@ func FilterLogin(logins []string, exclude string) []string {
 	return out
 }
 
-// FilterLoginSet 去掉 already 中已有的项（大小写不敏感）；already 为空则原样返回。
-func FilterLoginSet(logins []string, already map[string]struct{}) []string {
-	if len(logins) == 0 || len(already) == 0 {
-		return logins
-	}
-	out := make([]string, 0, len(logins))
-	for _, login := range logins {
+// ReviewRequest 描述一次「请求审查者」的实际结果。
+type ReviewRequest struct {
+	// Requested 是本次新请求成功的登录名。
+	Requested []string
+	// Pending 是此前已被请求、仍在等待的登录名。
+	Pending []string
+}
+
+// Notified 报告是否至少有一位审查者会被通知到（新请求或已在等待）。
+// 调用方据此决定能否在评论里说「已转给维护者」。
+func (r ReviewRequest) Notified() bool {
+	return len(r.Requested)+len(r.Pending) > 0
+}
+
+// planReviewRequest 从候选名单里分出「本次要请求」与「已在等待」，跳过 PR 作者。
+// 纯函数，便于单独验证这两条排除规则。
+func planReviewRequest(logins []string, author string, already map[string]struct{}) (fresh, pending []string) {
+	for _, login := range FilterLogin(logins, author) {
 		if _, ok := already[strings.ToLower(login)]; ok {
+			pending = append(pending, login)
 			continue
 		}
-		out = append(out, login)
+		fresh = append(fresh, login)
 	}
-	return out
+	return fresh, pending
 }
 
 // RequestReviewers 给单个 PR 请求审查者，跳过 PR 作者与已请求者。
 //
 // PR Check 与 automerge 都需要这一步，只有「是否跳过作者」的差异：两边都跳。
 // 名单为空、PR 已无可请求对象或 API 失败时只记日志，不返回错误 —— 请求审查是尽力而为，
-// 调用方的流程不应因此中断。
-func RequestReviewers(ctx context.Context, client *github.Client, owner, repo string, pr *github.PullRequest, logins []string) {
+// 调用方的流程不应因此中断；返回值让调用方知道自己是否真的通知到了人。
+func RequestReviewers(ctx context.Context, client *github.Client, owner, repo string, pr *github.PullRequest, logins []string) ReviewRequest {
+	var result ReviewRequest
 	if client == nil || pr == nil || len(logins) == 0 {
-		return
+		return result
 	}
 	number := pr.GetNumber()
-	users := FilterLogin(logins, pr.GetUser().GetLogin())
 
 	requested, _, err := client.PullRequests.ListReviewers(ctx, owner, repo, number)
 	if err != nil {
 		logger.Errorf("PR #%d: list reviewers failed: %s", number, err)
-		return
+		return result
 	}
 	already := make(map[string]struct{}, len(requested.Users))
 	for _, u := range requested.Users {
 		already[strings.ToLower(u.GetLogin())] = struct{}{}
 	}
-	users = FilterLoginSet(users, already)
-	if len(users) == 0 {
+	fresh, pending := planReviewRequest(logins, pr.GetUser().GetLogin(), already)
+	result.Pending = pending
+	if len(fresh) == 0 {
 		logger.Infof("PR #%d: reviewers already requested", number)
-		return
+		return result
 	}
 	if _, _, err := client.PullRequests.RequestReviewers(ctx, owner, repo, number,
-		github.ReviewersRequest{Reviewers: users}); err != nil {
+		github.ReviewersRequest{Reviewers: fresh}); err != nil {
 		logger.Errorf("PR #%d: request reviewers failed: %s", number, err)
-		return
+		return result
 	}
-	logger.Infof("PR #%d: requested reviewers %v", number, users)
+	result.Requested = fresh
+	logger.Infof("PR #%d: requested reviewers %v", number, fresh)
+	return result
 }

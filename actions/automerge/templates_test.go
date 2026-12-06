@@ -68,24 +68,48 @@ func TestEscalateBody(t *testing.T) {
 	t.Parallel()
 
 	pr := testPR(100, "alice", testHeadSHA)
-	body, err := escalateBody(pr, reasonAddNameOccupied)
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, want := range []string{
-		escalateCommentMarker + " " + testHeadSHA + " -->",
-		"### 已转人工审查 / Sent for manual review",
-		"- 原因 / Reason: `add-name-occupied`",
-		"- 规则版本 / Rules: `" + automergeRuleTag + "`",
-	} {
-		if !strings.Contains(body, want) {
-			t.Fatalf("escalation body missing %q:\n%s", want, body)
+
+	t.Run("notified", func(t *testing.T) {
+		body, err := escalateBody(pr, reasonAddNameOccupied, true)
+		if err != nil {
+			t.Fatal(err)
 		}
-	}
-	// 去重标记必须能被 alreadyEscalated 的匹配方式原样找到。
-	if !strings.Contains(body, escalateCommentMarker+" "+testHeadSHA) {
-		t.Fatalf("escalation body lost the dedupe marker:\n%s", body)
-	}
+		for _, want := range []string{
+			escalateCommentMarker + " " + testHeadSHA + " -->",
+			"### 已转人工审查 / Sent for manual review",
+			"- 原因 / Reason: `add-name-occupied`",
+			"- 规则版本 / Rules: `" + automergeRuleTag + "`",
+		} {
+			if !strings.Contains(body, want) {
+				t.Fatalf("escalation body missing %q:\n%s", want, body)
+			}
+		}
+		// 去重标记必须能被 alreadyEscalated 的匹配方式原样找到。
+		if !strings.Contains(body, escalateCommentMarker+" "+testHeadSHA) {
+			t.Fatalf("escalation body lost the dedupe marker:\n%s", body)
+		}
+	})
+
+	t.Run("nobody notified", func(t *testing.T) {
+		body, err := escalateBody(pr, reasonAddNameOccupied, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, want := range []string{
+			"### 需人工审查（未能通知到人）/ Manual review needed (nobody notified)",
+			"未能自动请求到任何审查者",
+			"didn't reach anyone",
+			"- 原因 / Reason: `add-name-occupied`",
+		} {
+			if !strings.Contains(body, want) {
+				t.Fatalf("escalation body missing %q:\n%s", want, body)
+			}
+		}
+		// 没有通知到人时不能声称「已转给维护者」。
+		if strings.Contains(body, "已转给维护者审阅") {
+			t.Fatalf("body must not claim the PR was sent to maintainers:\n%s", body)
+		}
+	})
 }
 
 func TestMergeAuditBodyAlreadyApplied(t *testing.T) {

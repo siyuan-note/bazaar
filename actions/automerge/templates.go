@@ -66,20 +66,23 @@ func mergeAuditBody(dryRun bool, intent *util.MergeIntent, sha string, verdict r
 
 // escalateData 是「转人工」评论的可变部分。
 type escalateData struct {
-	Marker  string
-	Reason  reason
-	RuleTag string
-	HeadSHA string
+	Marker   string
+	Notified bool
+	Reason   reason
+	RuleTag  string
+	HeadSHA  string
 }
 
 // escalateBody 渲染「转人工」评论正文；Marker 行带上 head SHA，供 alreadyEscalated 去重。
-func escalateBody(pr *github.PullRequest, verdict reason) (string, error) {
+// notified=false 表示没能在 GitHub 上请求到任何审查者，文案要如实说明。
+func escalateBody(pr *github.PullRequest, verdict reason, notified bool) (string, error) {
 	var buf bytes.Buffer
 	err := escalateTemplate.Execute(&buf, escalateData{
-		Marker:  escalateCommentMarker + " " + pr.GetHead().GetSHA() + " -->",
-		Reason:  verdict,
-		RuleTag: automergeRuleTag,
-		HeadSHA: pr.GetHead().GetSHA(),
+		Marker:   escalateCommentMarker + " " + pr.GetHead().GetSHA() + " -->",
+		Notified: notified,
+		Reason:   verdict,
+		RuleTag:  automergeRuleTag,
+		HeadSHA:  pr.GetHead().GetSHA(),
 	})
 	if err != nil {
 		return "", fmt.Errorf("render escalation comment: %w", err)

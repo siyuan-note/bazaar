@@ -92,6 +92,10 @@ func main() {
 	if GITHUB_TOKEN == "" {
 		logger.Fatalf("GITHUB_TOKEN is required")
 	}
+	// 名单缺失不会让流程失败，但所有转人工都只会留评论、不会真的通知到人。
+	if len(util.ParseLoginList(BAZAAR_REVIEWERS)) == 0 {
+		logger.Warnf("BAZAAR_REVIEWERS is empty: escalated PRs will only get a comment, nobody will be notified")
+	}
 
 	client, _, err := util.NewGitHubClientWithRateObserver(GITHUB_TOKEN, 30*time.Second)
 	if err != nil {
