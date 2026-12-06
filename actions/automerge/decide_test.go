@@ -134,28 +134,28 @@ func TestDecideGuards(t *testing.T) {
 		want   reason
 	}{
 		{name: "stale head", intent: addIntent("alice/new", "n"), mutate: func(pr *github.PullRequest) {
-			pr.Head.SHA = github.Ptr(testBaseSHA)
+			pr.Head.SHA = new(testBaseSHA)
 		}, want: reasonStaleHead},
 		{name: "draft", intent: addIntent("alice/new", "n"), mutate: func(pr *github.PullRequest) {
-			pr.Draft = github.Ptr(true)
+			pr.Draft = new(true)
 		}, want: reasonDraft},
 		{name: "closed", intent: addIntent("alice/new", "n"), mutate: func(pr *github.PullRequest) {
-			pr.State = github.Ptr("closed")
+			pr.State = new("closed")
 		}, want: reasonNotOpen},
 		{name: "wrong base", intent: addIntent("alice/new", "n"), mutate: func(pr *github.PullRequest) {
-			pr.Base.Ref = github.Ptr("dev")
+			pr.Base.Ref = new("dev")
 		}, want: reasonBaseNotMain},
 		{name: "manual review", intent: addIntent("alice/new", "n"), mutate: func(pr *github.PullRequest) {
-			pr.Labels = []*github.Label{{Name: github.Ptr("manual-review")}}
+			pr.Labels = []*github.Label{{Name: new("manual-review")}}
 		}, want: reasonManualReview},
 		{name: "ci skip", intent: addIntent("alice/new", "n"), mutate: func(pr *github.PullRequest) {
-			pr.Labels = []*github.Label{{Name: github.Ptr("ci-skip")}}
+			pr.Labels = []*github.Label{{Name: new("ci-skip")}}
 		}, want: reasonCISkip},
 		{name: "number mismatch", intent: addIntent("alice/new", "n"), mutate: func(pr *github.PullRequest) {
-			pr.Number = github.Ptr(101)
+			pr.Number = new(101)
 		}, want: reasonNumberMismatch},
 		{name: "bot author", intent: addIntent("dependabot[bot]/new", "n"), mutate: func(pr *github.PullRequest) {
-			pr.User.Login = github.Ptr("dependabot[bot]")
+			pr.User.Login = new("dependabot[bot]")
 		}, want: reasonBotAuthor},
 		{name: "add with two entries", intent: &util.MergeIntent{
 			V: util.MergeIntentSchemaV, Number: 100, HeadSHA: testHeadSHA, Kind: util.MergeIntentAddKind,

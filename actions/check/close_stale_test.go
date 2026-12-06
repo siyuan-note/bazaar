@@ -27,7 +27,7 @@ func TestStaleCloseReason(t *testing.T) {
 
 	mkPR := func(created time.Time, draft bool, labels ...string) *github.PullRequest {
 		pr := &github.PullRequest{
-			Draft:     github.Ptr(draft),
+			Draft:     new(draft),
 			CreatedAt: &github.Timestamp{Time: created},
 		}
 		for _, name := range labels {
@@ -104,7 +104,7 @@ func TestStaleCloseReason(t *testing.T) {
 		},
 		{
 			name: "zero created_at",
-			pr:   &github.PullRequest{Draft: github.Ptr(false), Labels: []*github.Label{{Name: github.Ptr(labelCIFailed)}}},
+			pr:   &github.PullRequest{Draft: new(false), Labels: []*github.Label{{Name: new(labelCIFailed)}}},
 			want: "",
 		},
 	}

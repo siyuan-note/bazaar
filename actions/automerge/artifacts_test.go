@@ -21,9 +21,9 @@ import (
 // testArtifact 构造 PR Check 上传的产物，名字格式与真实产物一致。
 func testArtifact(pr int, created time.Time, expired bool) *github.Artifact {
 	return &github.Artifact{
-		Name:      github.Ptr("bazaar-check-1-" + strconv.Itoa(pr) + "-" + testHeadSHA),
+		Name:      new("bazaar-check-1-" + strconv.Itoa(pr) + "-" + testHeadSHA),
 		CreatedAt: &github.Timestamp{Time: created},
-		Expired:   github.Ptr(expired),
+		Expired:   new(expired),
 	}
 }
 
@@ -56,7 +56,7 @@ func TestSelectMergeArtifacts(t *testing.T) {
 	t.Run("drops expired, closed, too old and malformed artifacts", func(t *testing.T) {
 		kept := testArtifact(5, now.Add(-time.Hour), false)
 		malformed := &github.Artifact{
-			Name:      github.Ptr("bazaar-merge"),
+			Name:      new("bazaar-merge"),
 			CreatedAt: &github.Timestamp{Time: now.Add(-time.Hour)},
 		}
 		got := selectMergeArtifacts([]*github.Artifact{

@@ -53,12 +53,12 @@ func buildZip(t *testing.T, files map[string]string) []byte {
 func testPR(number int, login, headSHA string) *github.PullRequest {
 	base := "main"
 	return &github.PullRequest{
-		Number: github.Ptr(number),
-		State:  github.Ptr("open"),
-		Draft:  github.Ptr(false),
-		User:   &github.User{Login: github.Ptr(login), ID: github.Ptr(int64(42))},
+		Number: new(number),
+		State:  new("open"),
+		Draft:  new(false),
+		User:   &github.User{Login: new(login), ID: new(int64(42))},
 		Base:   &github.PullRequestBranch{Ref: &base},
-		Head:   &github.PullRequestBranch{SHA: github.Ptr(headSHA)},
+		Head:   &github.PullRequestBranch{SHA: new(headSHA)},
 	}
 }
 
