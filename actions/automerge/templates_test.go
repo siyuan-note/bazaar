@@ -87,3 +87,28 @@ func TestEscalateBody(t *testing.T) {
 		t.Fatalf("escalation body lost the dedupe marker:\n%s", body)
 	}
 }
+
+func TestMergeAuditBodyAlreadyApplied(t *testing.T) {
+	t.Parallel()
+
+	body, err := mergeAuditBody(false, addIntent("alice/existing", "existing"), "", reasonAlreadyApplied)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		"### 已存在于 main，已关闭 / Already applied, PR closed",
+		"- 判定 / Decision: `already-applied`",
+		"未产生新提交",
+		"created no new commit",
+	} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("body missing %q:\n%s", want, body)
+		}
+	}
+	// 不能宣称刚刚完成了合并，也不能出现空的 Commit 行。
+	for _, absent := range []string{"已自动合并", "合并提交", "自动合并预演"} {
+		if strings.Contains(body, absent) {
+			t.Fatalf("body must not contain %q:\n%s", absent, body)
+		}
+	}
+}

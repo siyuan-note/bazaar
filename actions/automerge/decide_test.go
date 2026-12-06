@@ -181,3 +181,37 @@ func TestDecideGuards(t *testing.T) {
 		})
 	}
 }
+
+// TestAlreadyApplied 覆盖「推送成功但收尾前中断」的补救判定：
+// 只有全部目标都已体现在 main 上才算已生效，部分满足要留给人工。
+func TestAlreadyApplied(t *testing.T) {
+	t.Parallel()
+
+	lists := testLists(t, map[string][]string{"plugin": {"alice/existing", "alice/kept"}})
+
+	t.Run("add already present", func(t *testing.T) {
+		if !alreadyApplied(addIntent("Alice/Existing", "existing"), lists) {
+			t.Fatal("want already applied (case-insensitive)")
+		}
+	})
+	t.Run("add not present yet", func(t *testing.T) {
+		if alreadyApplied(addIntent("alice/new", "new"), lists) {
+			t.Fatal("must not treat a missing repo as applied")
+		}
+	})
+	t.Run("delist fully absent", func(t *testing.T) {
+		if !alreadyApplied(delistIntent("alice/gone", "alice/never"), lists) {
+			t.Fatal("all targets absent means the intent is applied")
+		}
+	})
+	t.Run("delist partly present", func(t *testing.T) {
+		if alreadyApplied(delistIntent("alice/gone", "alice/kept"), lists) {
+			t.Fatal("a still-listed target means the intent is only partly applied")
+		}
+	})
+	t.Run("nil inputs", func(t *testing.T) {
+		if alreadyApplied(nil, lists) || alreadyApplied(addIntent("alice/existing", "existing"), nil) {
+			t.Fatal("nil intent or lists must not report applied")
+		}
+	})
+}

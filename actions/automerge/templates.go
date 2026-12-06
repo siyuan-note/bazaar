@@ -34,26 +34,29 @@ var (
 
 // mergeAuditData 是审计评论的可变部分。
 type mergeAuditData struct {
-	Marker    string
-	DryRun    bool
-	Verdict   reason
-	RuleTag   string
-	HeadSHA   string
-	CommitSHA string
-	Entries   []util.MergeIntentEntry
+	Marker         string
+	DryRun         bool
+	AlreadyApplied bool
+	Verdict        reason
+	RuleTag        string
+	HeadSHA        string
+	CommitSHA      string
+	Entries        []util.MergeIntentEntry
 }
 
 // mergeAuditBody 渲染审计评论正文。
+// already-applied 不是一次新合并（内容已在 main，只是补关闭），文案与正常合并分开。
 func mergeAuditBody(dryRun bool, intent *util.MergeIntent, sha string, verdict reason) (string, error) {
 	var buf bytes.Buffer
 	err := mergeAuditTemplate.Execute(&buf, mergeAuditData{
-		Marker:    auditCommentMarker,
-		DryRun:    dryRun,
-		Verdict:   verdict,
-		RuleTag:   automergeRuleTag,
-		HeadSHA:   intent.HeadSHA,
-		CommitSHA: sha,
-		Entries:   intent.Entries,
+		Marker:         auditCommentMarker,
+		DryRun:         dryRun,
+		AlreadyApplied: verdict == reasonAlreadyApplied,
+		Verdict:        verdict,
+		RuleTag:        automergeRuleTag,
+		HeadSHA:        intent.HeadSHA,
+		CommitSHA:      sha,
+		Entries:        intent.Entries,
 	})
 	if err != nil {
 		return "", fmt.Errorf("render merge audit comment: %w", err)
