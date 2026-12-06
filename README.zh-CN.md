@@ -29,6 +29,7 @@
 
    - 每行一个 `owner/repo`，不要有多余逗号或空行，同一 `owner/repo` 不要重复出现。
    - 示例：`siyuan-note/plugin-sample`。
+   - 文件按 `owner/repo` 字典序排列，同一作者的包聚在一起。请把新行插到该位置附近；插错位置不会导致检查失败，合并后 `Reorder Lists` 工作流会自动重排。
    - 每个 PR 仅允许以下之一：仅添加 1 个新包；更换维护者（添加 1 个新 `owner/repo` 并删除同类型、同 GitHub 仓库名的旧 `owner/repo`）；或仅下架一个或多个包。不要把添加/更换与无关下架混在同一个 PR。
 
 3. **提交 PR**

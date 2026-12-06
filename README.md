@@ -29,6 +29,7 @@ If you have developed a plugin, theme, icon, template or widget and want to list
 
    - One `owner/repo` per line, with no extra commas, empty lines, or repeated entries.
    - Example: `siyuan-note/plugin-sample`.
+   - Lines are sorted by `owner/repo`, so each author's packages stay together. Put the new line near that position; a misplaced line won't fail the check — the `Reorder Lists` workflow re-sorts the file after merge.
    - Each PR may only be one of: add exactly 1 new package; change maintainer (add 1 new `owner/repo` and delete the old `owner/repo` with the same type and same GitHub repository name); or delist one or more packages only. Do not mix adding/changing with unrelated delistings in the same PR.
 
 3. **Open a PR**

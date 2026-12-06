@@ -1,0 +1,81 @@
+name: Reorder Lists
+
+# 把五个包列表文件按 `owner/repo` 字典序重排，使同一作者的条目聚成相邻区块。
+#
+# 背景：作者提交上架 PR 时通常只把新行追加到文件末尾，并发 PR 会抢同一个位置而必然冲突。
+# 重排后不同作者的行落在各自区块内，互不冲突；同一作者的行仍然相邻，冲突面收敛到他自己。
+# 行序不影响任何语义：PR Check 的 diff、Stage 的增量判断都按集合比较，stage/*.json 的
+# 顺序由 Updated 决定，与 TXT 行序无关。
+#
+# 提交带 `[skip stage]`，由 github-actions[bot] 推送；stage.yml 用同一条判据跳过，
+# 避免重排本身引起一次无意义的 Stage 运行。
+# 判据用 push 事件的 sender（GITHUB_TOKEN 推送时恒为 github-actions[bot]），
+# 作者无论用网页还是自己的 PAT 推送都只能以自己的身份出现，无法伪造。
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - plugins.txt
+      - themes.txt
+      - icons.txt
+      - templates.txt
+      - widgets.txt
+  workflow_dispatch:
+
+concurrency:
+  group: reorder-lists
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  reorder:
+    # 跳过本工作流自己推送的重排提交，避免自循环。
+    # 真实 PR 合并提交的 sender 是 web-flow 或作者本人，不会命中。
+    if: |
+      github.repository_owner == 'siyuan-note' &&
+      !(github.event_name == 'push' &&
+        github.event.sender.login == 'github-actions[bot]' &&
+        contains(github.event.head_commit.message, 'Reorder package lists'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Golang
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Reorder package lists
+        run: go run ./actions/sort-lists
+
+      - name: Commit and push when reordered
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- plugins.txt themes.txt icons.txt templates.txt widgets.txt; then
+            echo "all package list files are already in canonical order"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plugins.txt themes.txt icons.txt templates.txt widgets.txt
+          git commit -m "Reorder package lists [skip stage]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push attempt ${attempt} failed; retrying"
+            sleep 5
+          done
+          echo "push failed after 3 attempts" >&2
+          exit 1

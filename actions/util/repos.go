@@ -12,9 +12,11 @@ package util
 
 import (
 	"bufio"
+	"bytes"
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"unicode"
 
@@ -159,4 +161,100 @@ func duplicateLineError(fileLabel string, lineNum, firstLine int, repoPath strin
 		fmt.Sprintf("`%s` line %d repeats `%s` from line %d. Each `owner/repo` may appear only once in the file; please remove the duplicate line and submit again.", fileLabel, lineNum, repoPath, firstLine),
 		nil,
 	)
+}
+
+// CompareRepoPaths 按 owner/repo 的字典序比较，用于把列表文件按作者聚成相邻区块。
+//
+// 大小写不敏感（GitHub 的 owner/repo 不区分大小写），先比 owner 再比 repo；
+// 两者折叠后仍相等时退回原始字节序，保证全序稳定，避免排序结果依赖输入顺序。
+func CompareRepoPaths(a, b string) int {
+	aOwner, aRepo, _ := strings.Cut(a, "/")
+	bOwner, bRepo, _ := strings.Cut(b, "/")
+	if c := strings.Compare(strings.ToLower(aOwner), strings.ToLower(bOwner)); c != 0 {
+		return c
+	}
+	if c := strings.Compare(strings.ToLower(aRepo), strings.ToLower(bRepo)); c != 0 {
+		return c
+	}
+	return strings.Compare(a, b)
+}
+
+// SortRepoPaths 返回按 CompareRepoPaths 升序排列的新切片，不修改入参。
+func SortRepoPaths(repos []string) []string {
+	sorted := append([]string(nil), repos...)
+	slices.SortFunc(sorted, CompareRepoPaths)
+	return sorted
+}
+
+// RepoListSorted 判断仓库列表是否已按 CompareRepoPaths 严格升序排列。
+// 重复项视为未排序（相等即违反严格升序），与 ParseReposFromTxtStrict 的去重要求一致。
+func RepoListSorted(repos []string) bool {
+	for i := 1; i < len(repos); i++ {
+		if CompareRepoPaths(repos[i-1], repos[i]) >= 0 {
+			return false
+		}
+	}
+	return true
+}
+
+// FormatRepoList 把仓库列表序列化为列表文件内容：每行一个 owner/repo、LF 换行、末尾恰好一个换行。
+// 空列表返回 nil（不产生孤立换行）。写回一律走本函数，避免 CRLF 与末尾换行缺失。
+func FormatRepoList(repos []string) []byte {
+	if len(repos) == 0 {
+		return nil
+	}
+	var b strings.Builder
+	b.Grow(len(repos) * 24)
+	for _, repo := range repos {
+		b.WriteString(repo)
+		b.WriteByte('\n')
+	}
+	return []byte(b.String())
+}
+
+// normalizedRepoList 读取列表文件并返回其规范形式：去重、按 CompareRepoPaths 升序、LF、末尾单个换行。
+func normalizedRepoList(filePath string) (data []byte, err error) {
+	repos, err := ParseReposFromTxt(filePath)
+	if err != nil {
+		return nil, err
+	}
+	return FormatRepoList(SortRepoPaths(repos)), nil
+}
+
+// RepoListNeedsSort 判断列表文件是否与规范形式不同，即是否需要重排。
+// 按字节比较，因此乱序、重复行、CRLF、缺失的末尾换行都会被报告为需要重排。
+// 只读，可直接用于 CI 校验。
+func RepoListNeedsSort(filePath string) (needs bool, err error) {
+	data, err := normalizedRepoList(filePath)
+	if err != nil {
+		return false, err
+	}
+	current, err := os.ReadFile(filePath)
+	if err != nil {
+		return false, err
+	}
+	return !bytes.Equal(current, data), nil
+}
+
+// SortRepoListFile 读取列表文件、按 CompareRepoPaths 重排后写回，返回是否发生改动。
+//
+// 解析用宽松模式（与 Stage 读取 main 的语义一致），写回统一为 LF + 末尾单个换行，
+// 因此也会顺带修正 CRLF 与缺失的末尾换行。文件不存在时返回错误。
+// 已是规范形式时不做写入，保证工作流可反复运行而不再产生提交。
+func SortRepoListFile(filePath string) (changed bool, err error) {
+	data, err := normalizedRepoList(filePath)
+	if err != nil {
+		return false, err
+	}
+	current, err := os.ReadFile(filePath)
+	if err != nil {
+		return false, err
+	}
+	if bytes.Equal(current, data) {
+		return false, nil
+	}
+	if err = os.WriteFile(filePath, data, 0644); err != nil {
+		return false, err
+	}
+	return true, nil
 }

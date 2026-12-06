@@ -19,7 +19,14 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ github.repository_owner == 'siyuan-note' }}
+    # 跳过「仅重排列表」的提交（由 reorder-lists.yml 推送）：TXT 行序不影响索引，
+    # 重排不会改变任何集合，跑 Stage 只会得到一次空转。判据要求 push 事件的 sender
+    # 是 github-actions[bot] 且 message 带标记；作者以自己的身份推送，无法伪造。
+    if: |
+      github.repository_owner == 'siyuan-note' &&
+      !(github.event_name == 'push' &&
+        github.event.sender.login == 'github-actions[bot]' &&
+        contains(github.event.head_commit.message, '[skip stage]'))
     runs-on: ubuntu-latest
     # 写 stage JSON / push；按仓 Stage 失败 Issue 用 GITHUB_TOKEN。跨仓 Release 仍用 PAT。
     permissions:

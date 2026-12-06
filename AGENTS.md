@@ -7,10 +7,20 @@
 1. 确认仓库已有 GitHub Release，且附件含 `package.zip`；缺失时 PR Check 必然失败
 2. 确认 PR 正文已满足模板要求
 3. 从 `main` 拉分支 `add-<type>-<name>`（插件 `add-plugin-<name>`，其他类型同理）
-4. 只改对应的 `plugins.txt` / `themes.txt` / `icons.txt` / `templates.txt` / `widgets.txt`，追加一行 `owner/repo`，保持 LF（不要把新行与旧行隔开：空行只允许出现在文件末尾且最多一行，同一 `owner/repo` 不得重复出现）；一个 PR 只加一个包，不要夹带其他改动
+4. 只改对应的 `plugins.txt` / `themes.txt` / `icons.txt` / `templates.txt` / `widgets.txt`，插入一行 `owner/repo`，保持 LF（不要把新行与旧行隔开：空行只允许出现在文件末尾且最多一行，同一 `owner/repo` 不得重复出现）；文件按 `owner/repo` 字典序排列、同一作者相邻，位置插错不会失败，无需强求精确；一个 PR 只加一个包，不要夹带其他改动
 5. 提交信息 `Add owner/repo`，推送到自己的 fork 后开 PR 到 `siyuan-note/bazaar:main`，标题同为 `Add owner/repo`
 6. PR 正文用 `.github/PULL_REQUEST_TEMPLATE.md` 的内容，末尾附 `仓库：https://github.com/owner/repo`；Windows 上把正文写入 UTF-8 无 BOM 临时文件后用 `--body-file`，勿提交临时文件
 7. 人工审阅通过后合并；Stage 会重建索引，无需手改 `stage/*.json`
+
+## 维护包列表顺序
+
+五个 `*.txt` 按 `owner/repo` 字典序排列（大小写不敏感），使同一作者的包聚成相邻区块。行序不影响任何语义：PR Check 的 diff、Stage 的增量判断都按集合比较，`stage/*.json` 的顺序由 `updated` 决定。
+
+- 本地重排：`go run ./actions/sort-lists`；只检查：`go run ./actions/sort-lists -check`
+- 写回统一为 LF + 末尾单个换行，已是规范形式时不写文件（可反复运行）
+- `.github/workflows/reorder-lists.yml` 在 push 到 `main` 后自动重排并提交，提交信息为 `Reorder package lists [skip stage]`
+- `stage.yml` 会跳过这类提交：判据同时要求 `committer.username == github-actions[bot]` 与 message 含 `[skip stage]`，作者无法伪造
+- PR Check **不**校验顺序，作者插错位置不会失败；需要逐行核对时不要把它当成硬约束
 
 ## 弃用集市包
 
