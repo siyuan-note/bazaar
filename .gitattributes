@@ -1,0 +1,15 @@
+# 仓库统一使用 LF。
+#
+# 关键原因：Go 的 //go:embed 读的是工作区里的原始字节。若 Windows 上按 core.autocrlf
+# 检出成 CRLF，同一次运行在本地与 CI 会产出不同的评论正文（多出 \r），
+# 也会让 git diff 出现只看得到换行变化的噪音。
+* text=auto eol=lf
+
+# 测试夹具里的图片是二进制，不做换行转换。
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.zip binary

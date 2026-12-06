@@ -14,9 +14,10 @@ import "strings"
 
 // NormalizeNewlines 把 CRLF 折叠为 LF。
 //
-// `//go:embed` 取的是工作区文件的原始字节：仓库开了 core.autocrlf，Windows 上检出的
-// .tpl 带 CRLF，而 CI 里是 LF。评论正文若直接来自模板，同一份代码在本地与 CI 会产出
-// 不同的换行；解析模板前先归一化，输出就与平台无关。
+// `.gitattributes` 已让 `*.tpl` 一律按 LF 检出，正常情况下拿到就是 LF。这里留一层折叠，
+// 是因为 `//go:embed` 读的是「工作区」原始字节：贡献者用会写 CRLF 的编辑器改过模板、
+// 或本地 core.autocrlf 重新检出之前，工作区仍可能是 CRLF。评论正文会直接贴到 GitHub，
+// 多出的 \r 会让同一份模板在本地与 CI 产出不同文本，因此解析前统一折叠。
 func NormalizeNewlines(s string) string {
 	return strings.ReplaceAll(s, "\r\n", "\n")
 }
