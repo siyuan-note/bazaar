@@ -120,7 +120,7 @@ func TestResolveStageJobs_fullByDefault(t *testing.T) {
 	reposByType := map[rules.PackageType][]string{
 		rules.TypePlugin: {"a/p"},
 	}
-	jobs, mode := resolveStageJobs(context.Background(), ".", reposByType)
+	jobs, mode := resolveStageJobs(context.Background(), ".", reposByType, nil)
 	if mode != stageModeFull {
 		t.Fatalf("mode=%s", mode)
 	}
@@ -136,7 +136,7 @@ func TestResolveStageJobs_incrementalFallsBackOnZeroBefore(t *testing.T) {
 	reposByType := map[rules.PackageType][]string{
 		rules.TypePlugin: {"a/p"},
 	}
-	jobs, mode := resolveStageJobs(context.Background(), ".", reposByType)
+	jobs, mode := resolveStageJobs(context.Background(), ".", reposByType, nil)
 	if mode != stageModeFull {
 		t.Fatalf("mode=%s, want full fallback", mode)
 	}
@@ -435,7 +435,7 @@ func TestResolveStageJobsHeal(t *testing.T) {
 	t.Setenv("STAGE_MODE", stageModeHeal)
 	// 索引里没有该仓库：heal 应产出一个只检查它的 job，且不需要 before_sha。
 	writeStageFixture(t, root, map[rules.PackageType]string{})
-	jobs, mode := resolveStageJobs(context.Background(), root, reposByType)
+	jobs, mode := resolveStageJobs(context.Background(), root, reposByType, nil)
 	if mode != stageModeHeal {
 		t.Fatalf("mode=%s, want heal", mode)
 	}
@@ -444,7 +444,7 @@ func TestResolveStageJobsHeal(t *testing.T) {
 	}
 
 	writeStageFixture(t, root, map[rules.PackageType]string{rules.TypePlugin: "alice/plugin"})
-	jobs, mode = resolveStageJobs(context.Background(), root, reposByType)
+	jobs, mode = resolveStageJobs(context.Background(), root, reposByType, nil)
 	if mode != stageModeHeal || len(jobs) != 0 {
 		t.Fatalf("mode=%s jobs=%#v, want an empty heal", mode, jobs)
 	}
@@ -456,7 +456,7 @@ func TestResolveStageJobs_incrementalUnreadableBeforeFallsBack(t *testing.T) {
 	reposByType := map[rules.PackageType][]string{
 		rules.TypePlugin: {"a/p"},
 	}
-	_, mode := resolveStageJobs(context.Background(), t.TempDir(), reposByType)
+	_, mode := resolveStageJobs(context.Background(), t.TempDir(), reposByType, nil)
 	if mode != stageModeFull {
 		t.Fatalf("mode=%s, want full fallback", mode)
 	}

@@ -88,9 +88,16 @@ func ReadStageFile(filePath string) (*StageFile, error) {
 		}
 		return nil, err
 	}
+	return ParseStageFile(data)
+}
 
+// ParseStageFile 解析 stage JSON 内容。
+//
+// 与 ReadStageFile 分开，是为了让调用方能在解析同一份字节两次时得到互不影响的
+// 两份数据（deprecated 的后处理会就地改动 Package），不必手工深拷贝。
+func ParseStageFile(data []byte) (*StageFile, error) {
 	var stageFile StageFile
-	if err = gulu.JSON.UnmarshalJSON(data, &stageFile); err != nil {
+	if err := gulu.JSON.UnmarshalJSON(data, &stageFile); err != nil {
 		return nil, err
 	}
 	return &stageFile, nil

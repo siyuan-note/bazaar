@@ -130,7 +130,10 @@ func buildFullStageJobs(reposByType map[rules.PackageType][]string) stageJobs {
 
 // resolveStageJobs 按 STAGE_MODE / STAGE_BEFORE_SHA 决定本轮 jobs。
 // 增量失败（before 无效、git 不可读、解析失败）时回退全量。
-func resolveStageJobs(ctx context.Context, repoRoot string, reposByType map[rules.PackageType][]string) (stageJobs, string) {
+//
+// heal 与增量都会额外比对「索引里的弃用字段」与 registry：仅 deprecated.json 变化的那轮
+// Stage 若失败，列表与索引的集合差异看不出来，只能靠这一步收敛。
+func resolveStageJobs(ctx context.Context, repoRoot string, reposByType map[rules.PackageType][]string, registry *util.DeprecatedRegistry) (stageJobs, string) {
 	mode := stageModeFromEnv()
 	switch mode {
 	case stageModeHeal:
@@ -139,6 +142,7 @@ func resolveStageJobs(ctx context.Context, repoRoot string, reposByType map[rule
 			logger.Errorf("build heal stage jobs failed: %s; falling back to full", err)
 			return buildFullStageJobs(reposByType), stageModeFull
 		}
+		addDeprecatedDriftJobs(repoRoot, jobs, registry, reposByType)
 		logger.Infof("stage mode: heal, types=%d, repos to check=%d", len(jobs), countCheckRepos(jobs))
 		return jobs, stageModeHeal
 	case stageModeIncremental:
@@ -162,6 +166,7 @@ func resolveStageJobs(ctx context.Context, repoRoot string, reposByType map[rule
 		logger.Errorf("build incremental stage jobs failed: %s; falling back to full", err)
 		return buildFullStageJobs(reposByType), stageModeFull
 	}
+	addDeprecatedDriftJobs(repoRoot, jobs, registry, reposByType)
 	logger.Infof("stage mode: incremental (before=%s), types=%d, repos to check=%d", beforeSHA, len(jobs), countCheckRepos(jobs))
 	return jobs, stageModeIncremental
 }

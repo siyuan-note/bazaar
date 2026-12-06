@@ -111,7 +111,7 @@ func main() {
 		logger.Errorf("deprecation registry warning: %s / %s", issue.MessageZh, issue.MessageEn)
 	}
 
-	jobs, mode := resolveStageJobs(githubContext, BAZAAR_ROOT_PATH, reposByType)
+	jobs, mode := resolveStageJobs(githubContext, BAZAAR_ROOT_PATH, reposByType, deprecatedRegistry)
 	if mode != stageModeFull && len(jobs) == 0 {
 		logger.Infof("%s stage: no package list or deprecation registry changes; nothing to do", mode)
 		logger.Infof("Stage completed")
