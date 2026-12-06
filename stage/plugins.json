@@ -1,6 +1,118 @@
 {
   "repos": [
     {
+      "created": "2026-10-28T15:33:34Z",
+      "installSize": 3710027,
+      "openIssues": 1,
+      "package": {
+        "author": "yyk",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker",
+          "ios",
+          "android"
+        ],
+        "description": {
+          "default": "基于可自定义大模型服务商的思源自学课程插件：资料导入、知识点拆解、学习计划、题库刷题、错题复盘、知识图谱、学习报告",
+          "en-US": "A self-study course plugin based on customizable LLM providers: material import, knowledge points, study plans, quizzes, reviews, knowledge graph and reports"
+        },
+        "displayName": {
+          "default": "AI 智能学习",
+          "en-US": "AI Study"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "AI",
+          "学习",
+          "课程",
+          "刷题",
+          "知识图谱",
+          "study",
+          "quiz",
+          "knowledge-graph"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "AIstudy",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README-siyuan.md"
+        },
+        "url": "https://github.com/YYK0402/AIstudy",
+        "version": "0.5.14"
+      },
+      "packageZipAssetId": 840750052,
+      "packageZipSha256": "6f01c224fc1ff204eebc95902f459e5657863f8876488a65cb610fd4b7958f79",
+      "repoRef": "v0.5.14",
+      "size": 1272671,
+      "stars": 3,
+      "updated": "2026-12-06T11:57:42Z",
+      "url": "YYK0402/AIstudy@6f01c22"
+    },
+    {
+      "created": "2026-10-01T13:40:12Z",
+      "installSize": 579530,
+      "openIssues": 0,
+      "package": {
+        "author": "Quincy Zou",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker"
+        ],
+        "description": {
+          "default": "Professional tag asset management, visual styling, health hygiene, and multidimensional faceted search for SiYuan.",
+          "zh_CN": "汇聚标签资产，理顺知识脉络。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Tag Manager",
+          "zh_CN": "标签管家"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.webp",
+        "keywords": [
+          "tag",
+          "tag-manager",
+          "filter",
+          "knowledge-base",
+          "siyuan"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-tag-manager",
+        "preview": "preview.webp",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/famotime/siyuan-tag-manager",
+        "version": "1.0.0"
+      },
+      "packageZipAssetId": 840723831,
+      "packageZipSha256": "f6fff0c242f099e58ad4ccd2f25139f0d0b4fc6c3929e01eae7f8bf9f9c86281",
+      "repoRef": "v1.0.0",
+      "size": 240498,
+      "stars": 0,
+      "updated": "2026-12-06T11:49:27Z",
+      "url": "famotime/siyuan-tag-manager@f6fff0c"
+    },
+    {
       "created": "2025-11-26T14:43:52Z",
       "installSize": 19905240,
       "openIssues": 6,
@@ -9169,66 +9281,6 @@
       "url": "TCOTC/install-package@e624b95"
     },
     {
-      "created": "2026-10-28T15:33:34Z",
-      "installSize": 3694908,
-      "openIssues": 1,
-      "package": {
-        "author": "yyk",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker",
-          "ios",
-          "android"
-        ],
-        "description": {
-          "default": "基于可自定义大模型服务商的思源自学课程插件：资料导入、知识点拆解、学习计划、题库刷题、错题复盘、知识图谱、学习报告",
-          "en-US": "A self-study course plugin based on customizable LLM providers: material import, knowledge points, study plans, quizzes, reviews, knowledge graph and reports"
-        },
-        "displayName": {
-          "default": "AI 智能学习",
-          "en-US": "AI Study"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "AI",
-          "学习",
-          "课程",
-          "刷题",
-          "知识图谱",
-          "study",
-          "quiz",
-          "knowledge-graph"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "AIstudy",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README-siyuan.md"
-        },
-        "url": "https://github.com/YYK0402/AIstudy",
-        "version": "0.5.13"
-      },
-      "packageZipAssetId": 748077617,
-      "packageZipSha256": "7a88e37b89cd003813bdaddba8291c08b949f92206e85ee60fdfcb79b69c15f6",
-      "repoRef": "v0.5.13",
-      "size": 1268579,
-      "stars": 2,
-      "updated": "2026-11-14T16:30:58Z",
-      "url": "YYK0402/AIstudy@7a88e37"
-    },
-    {
       "created": "2026-11-14T15:24:57Z",
       "installSize": 389291,
       "openIssues": 0,
@@ -18075,61 +18127,6 @@
       "stars": 2,
       "updated": "2026-10-02T09:33:46Z",
       "url": "BUGdefender404/pencil-annotation@61a7723"
-    },
-    {
-      "created": "2026-10-01T13:40:12Z",
-      "installSize": 410363,
-      "openIssues": 0,
-      "package": {
-        "author": "Quincy Zou",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker"
-        ],
-        "description": {
-          "default": "Professional tag asset management, visual styling, health hygiene, and multidimensional faceted search for SiYuan.",
-          "zh_CN": "汇聚标签资产，理顺知识脉络。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Tag Manager",
-          "zh_CN": "标签管家"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "icon": "icon.webp",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "tag",
-          "tag-manager",
-          "filter",
-          "knowledge-base",
-          "siyuan"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-tag-manager",
-        "preview": "preview.webp",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/famotime/siyuan-tag-manager",
-        "version": "0.9.0"
-      },
-      "packageZipAssetId": 603147181,
-      "packageZipSha256": "c8a81551700dc2428322012e0a91c6e583170bbaf9d7d2122a944e95f2da6088",
-      "repoRef": "v0.9.0",
-      "size": 193111,
-      "stars": 0,
-      "updated": "2026-10-01T13:40:07Z",
-      "url": "famotime/siyuan-tag-manager@c8a8155"
     },
     {
       "created": "2026-09-26T18:05:09Z",
