@@ -168,7 +168,7 @@ jobs:
           # 目录形式：同时携带 bazaar-check.json（发布用）与 bazaar-merge.json（自动合并用）
           path: ${{ runner.temp }}/bazaar-out/
           if-no-files-found: ignore
-          # 自动合并会回看这些产物（最多 6 小时内），保留时间不宜太短
+          # 自动合并会回看这些产物（见 automerge/artifacts.go 的 artifactMaxAge，需与这里的保留期一致）
           retention-days: 7
 
   publish:

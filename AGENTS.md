@@ -54,13 +54,15 @@ Stage 侧有一条自愈不变式：增量与定时 heal 都把「列表」与�
 - 单个 PR 刹车：打 `manual-review` 或 `ci-skip`，或转为 draft
 - 每轮最多合并 5 个 PR，同一作者最多 3 个
 - 合并内容可以在 PR 的审计评论里核对（判定原因、head SHA、写入的 commit SHA）
-- 撤销：对自动合并提交 `git revert`，或提一个下架 PR
+- 撤销：对自动合并提交 `git revert`，或提交相反方向的 PR（新增对应下架，下架对应重新上架）
 
-审查请求只有一个来源，不会重复也不会漏：
+审查请求：
 
-- 会被自动合并的 PR：PR Check 不请求审查者（`actions/check/reviewer.go` 的 `automergeWillHandle`，要求 `AUTOMERGE_ENABLED` 为真且意图文件的 head 与 PR 一致）
+- 会被自动合并的 PR：PR Check 不请求审查者（`actions/check/reviewer.go` 的 `automergeWillHandle`，要求 `AUTOMERGE_ENABLED` 为真且意图文件的 head 与 PR 一致）。automerge 每 30 分钟重试一次，直到合并、转人工或 head 变更
 - 本可自动合并、但形态被拒的 PR（如包名已被占用、要动别人的 owner）：automerge 请求 `BAZAAR_REVIEWERS` 并留一条注明原因的评论，同一 head 只提示一次
 - 其余 PR：仍由 PR Check 在检查通过后请求审查者
+
+意图产物只在 `retention-days`（7 天）内可取，这是「检查通过后仍会被自动合并」的上限，也是 `artifactMaxAge` 的取值来源。它与 Stage 窗口必须满足「产物保留期 ≥ 窗口期」：窗口内的 add 会被暂态跳过（不评论、不转人工），若产物先于窗口过期，PR 就会既不合并不再复检（PR Check 只复检非 `ci-passed`）。作者推新提交或维护者打 `Check` 标签会重跑检查并续期。关闭 `AUTOMERGE_ENABLED` 时同理：此前已按「会合并」跳过审查请求的 PR，要么重新启用自动合并，要么人工打一次 `Check`。
 
 ## 弃用集市包
 

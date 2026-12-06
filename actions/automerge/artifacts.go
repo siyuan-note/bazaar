@@ -34,13 +34,20 @@ const (
 	// maxIntentBytes 意图文件本身的大小上限。
 	maxIntentBytes = 1 << 20
 	// artifactListPages 扫描历史 artifact 的页数上限（每页 100）。
+	// 当前产量每天只有个位数，3 页足以覆盖保留期；产量大幅上升时需与 artifactMaxAge 一起复核。
 	artifactListPages = 3
-	// artifactMaxAge 只回看这个时长内的产物。stage 的窗口与 PR 更新周期都远小于它，
-	// 更早的意图即便存在也几乎必然是过期 head，下载只是白花配额。
-	// 注意：这个 6h 与 staging.go 的 stagingWindow 含义无关，只是数值巧合，不要联动修改。
-	artifactMaxAge = 6 * time.Hour
-	// maxArtifactDownloads 单次运行最多下载的 artifact 数，防止刷爆 GITHUB_TOKEN 限额。
-	maxArtifactDownloads = 30
+	// openPRListPages 列出开放 PR 的页数上限（每页 100）。
+	openPRListPages = 3
+	// artifactMaxAge 是回看产物的时长，必须与 pr-check.yml 的 retention-days 一致。
+	//
+	// 它决定「检查通过后最久多久内仍会被自动合并」：Stage 窗口（staging.go 的 stagingWindow）
+	// 期间 add 会被暂态跳过，不评论也不转人工；若产物比窗口先过期，这类 PR 就会既不再被合并，
+	// 也不会被重新检查（PR Check 的定时复检只挑非 ci-passed）。head SHA 绑定已经保证旧意图
+	// 不会被误用，因此放宽回看只多花一点下载配额，不降低安全性。
+	artifactMaxAge = 7 * 24 * time.Hour
+	// maxMergeCandidates 单次运行最多保留的候选 PR 数（每个 PR 只取最新产物），
+	// 防止刷爆 GITHUB_TOKEN 限额，也避免一轮运行处理过多 PR。
+	maxMergeCandidates = 30
 )
 
 // artifactNamePattern 匹配 PR Check 上传的 artifact 名称：
@@ -68,7 +75,15 @@ func parseArtifactName(name string) (number int, headSHA string, ok bool) {
 // automerge 用 concurrency 串行化，一批 PR 同时检查完时只有最后一个排队者会执行，
 // 其余被 GitHub 标记为 cancelled；只读自己那次运行会漏掉它们。
 func collectIntents(ctx context.Context, client *github.Client, owner, repo string) (map[int][]*util.MergeIntent, error) {
-	artifacts, err := listMergeArtifacts(ctx, client, owner, repo)
+	// 只处理开放 PR：产物要保留 7 天，其中大部分属于已合并/关闭的 PR，
+	// 不剔除会在候选上限内把真正待处理的旧 PR 挤出去。
+	// 拿不到列表时退化为不过滤：宁可多下载几个，也不能漏掉待合并的 PR。
+	open, err := listOpenPRNumbers(ctx, client, owner, repo)
+	if err != nil {
+		logger.Warnf("list open pull requests failed (%s); considering artifacts of every PR", err)
+		open = nil
+	}
+	artifacts, err := listMergeArtifacts(ctx, client, owner, repo, open)
 	if err != nil {
 		return nil, err
 	}
@@ -95,13 +110,32 @@ func collectIntents(ctx context.Context, client *github.Client, owner, repo stri
 	return intents, nil
 }
 
+// listOpenPRNumbers 返回当前开放 PR 的编号集合。
+// 列出失败时返回错误，调用方退化为不做该过滤。
+func listOpenPRNumbers(ctx context.Context, client *github.Client, owner, repo string) (map[int]struct{}, error) {
+	open := make(map[int]struct{})
+	opts := &github.PullRequestListOptions{
+		State:       "open",
+		ListOptions: github.ListOptions{PerPage: 100},
+	}
+	for page := 0; page < openPRListPages; page++ {
+		prs, resp, err := client.PullRequests.List(ctx, owner, repo, opts)
+		if err != nil {
+			return nil, fmt.Errorf("list open pull requests: %w", err)
+		}
+		for _, pr := range prs {
+			open[pr.GetNumber()] = struct{}{}
+		}
+		if resp == nil || resp.NextPage == 0 {
+			break
+		}
+		opts.Page = resp.NextPage
+	}
+	return open, nil
+}
+
 // listMergeArtifacts 列出候选 artifact，新的在前。
-//
-// 三道裁剪，避免为几百个历史产物付下载代价：
-//  1. 只保留 artifactMaxAge 内创建的
-//  2. 每个 PR 只保留最新一个（旧 head 的意图本来也不会被采用）
-//  3. 总数不超过 maxArtifactDownloads
-func listMergeArtifacts(ctx context.Context, client *github.Client, owner, repo string) ([]*github.Artifact, error) {
+func listMergeArtifacts(ctx context.Context, client *github.Client, owner, repo string, open map[int]struct{}) ([]*github.Artifact, error) {
 	var all []*github.Artifact
 	opts := &github.ListArtifactsOptions{ListOptions: github.ListOptions{PerPage: 100}}
 	for page := 0; page < artifactListPages; page++ {
@@ -115,13 +149,23 @@ func listMergeArtifacts(ctx context.Context, client *github.Client, owner, repo 
 		}
 		opts.Page = resp.NextPage
 	}
+	return selectMergeArtifacts(all, open, time.Now()), nil
+}
 
-	since := time.Now().Add(-artifactMaxAge)
+// selectMergeArtifacts 从产物中挑出本轮的候选 PR，按创建时间倒序。
+//
+// 四道裁剪，避免为几百个历史产物付下载代价：
+//  1. 跳过已过期与名字不合规的产物
+//  2. 跳过不在 open 集合内的 PR（已合并/关闭）；open 为 nil 表示没拿到开放列表，不做该过滤
+//  3. 只保留 artifactMaxAge 内创建的
+//  4. 每个 PR 只保留最新一个（旧 head 的意图本来也不会被采用），总数不超过 maxMergeCandidates
+func selectMergeArtifacts(all []*github.Artifact, open map[int]struct{}, now time.Time) []*github.Artifact {
 	// 不依赖 API 返回顺序，自己按创建时间倒序排：后面「同一 PR 只取第一个」依赖它。
 	slices.SortStableFunc(all, func(a, b *github.Artifact) int {
 		return b.GetCreatedAt().Compare(a.GetCreatedAt().Time)
 	})
-	merge := make([]*github.Artifact, 0, len(all))
+	since := now.Add(-artifactMaxAge)
+	candidates := make([]*github.Artifact, 0, len(all))
 	shown := make(map[int]struct{}, len(all))
 	for _, artifact := range all {
 		if artifact.GetExpired() {
@@ -131,6 +175,11 @@ func listMergeArtifacts(ctx context.Context, client *github.Client, owner, repo 
 		if !ok {
 			continue
 		}
+		if open != nil {
+			if _, isOpen := open[number]; !isOpen {
+				continue
+			}
+		}
 		if created := artifact.GetCreatedAt().Time; !created.IsZero() && created.Before(since) {
 			continue
 		}
@@ -138,12 +187,12 @@ func listMergeArtifacts(ctx context.Context, client *github.Client, owner, repo 
 			continue // 同一 PR 只取最新一个产物
 		}
 		shown[number] = struct{}{}
-		merge = append(merge, artifact)
-		if len(merge) >= maxArtifactDownloads {
+		candidates = append(candidates, artifact)
+		if len(candidates) >= maxMergeCandidates {
 			break
 		}
 	}
-	return merge, nil
+	return candidates
 }
 
 // fetchMergeIntent 下载 artifact 并取出其中的 bazaar-merge.json。

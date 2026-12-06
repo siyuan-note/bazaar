@@ -29,8 +29,12 @@ var (
 //  1. 仓库变量 AUTOMERGE_ENABLED 为真（自动合并确实会运行）
 //  2. 本轮分析产出的意图与当前 PR head 一致（意图文件随 artifact 一同发布）
 //
-// 只要有一条不成立就照常请求人工审查：自动合并被关掉、跑失败、或作者又推了新提交时，
-// 审查请求是唯一能保证 PR 不会无人处理的手段。
+// 只要有一条不成立就照常请求人工审查。反过来，两条都成立时不再请求审查者：
+// automerge 会在产物保留期（见 actions/automerge/artifacts.go 的 artifactMaxAge）内
+// 每 30 分钟重试，直到合并、被拒转人工，或 PR head 变更。
+//
+// 因此产物保留期不可短于 Stage 窗口：窗口期内 add 会被暂态跳过且不转人工，
+// 若产物先过期，这类 PR 就既不再合并也不再复检（定时复检只挑非 ci-passed）。
 func automergeWillHandle() bool {
 	if !util.IsTruthy(AUTOMERGE_ENABLED) {
 		return false
