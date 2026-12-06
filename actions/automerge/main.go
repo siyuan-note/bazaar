@@ -56,8 +56,6 @@ var (
 	BAZAAR_ROOT_PATH  = envOr("BAZAAR_ROOT_PATH", ".")
 	// AUTOMERGE_ENABLED 为全局刹车（仓库 Variables 注入），非 true 时直接退出。
 	AUTOMERGE_ENABLED = os.Getenv("AUTOMERGE_ENABLED")
-	// AUTOMERGE_RUN_ID 为触发本次运行的 PR Check run id（workflow_run 事件注入）。
-	AUTOMERGE_RUN_ID = os.Getenv("AUTOMERGE_RUN_ID")
 
 	logger        = gulu.Log.NewLogger(os.Stdout)
 	githubContext context.Context
@@ -72,10 +70,13 @@ type session struct {
 	dryRun   bool
 	added    map[string]struct{} // 本轮已写入索引的 package.name（小写）
 	perActor map[string]int      // 小写登录名 → 本轮合并数
+	// baseMain 是本轮第一次推送前的 main；合并成批后用它作一次增量的基线。
+	baseMain string
+	// merged 记录本轮是否有提交写入 main，决定要不要唤醒 Stage。
+	merged bool
 }
 
 func main() {
-	runID := flag.Int64("run", envInt64("AUTOMERGE_RUN_ID"), "consume artifacts from this PR Check run id; 0 scans recent artifacts")
 	dryRun := flag.Bool("dry-run", false, "log decisions without writing to main")
 	flag.Parse()
 
@@ -104,11 +105,11 @@ func main() {
 		logger.Fatalf("create github client failed: %s", err)
 	}
 
-	intents, err := collectIntents(githubContext, client, owner, repo, *runID)
+	intents, err := collectIntents(githubContext, client, owner, repo)
 	if err != nil {
 		logger.Fatalf("collect merge intents failed: %s", err)
 	}
-	logger.Infof("automerge: %d candidate PR(s) (run=%d, dryRun=%v)", len(intents), *runID, *dryRun)
+	logger.Infof("automerge: %d candidate PR(s) (dryRun=%v)", len(intents), *dryRun)
 
 	s := &session{
 		client:   client,
@@ -118,6 +119,15 @@ func main() {
 		dryRun:   *dryRun,
 		added:    map[string]struct{}{},
 		perActor: map[string]int{},
+	}
+	// 记下本轮开跑时的 main：即使途中被人推进，也只会让增量范围变大（多查几个仓），不会漏。
+	if err := syncMain(githubContext, s.root); err != nil {
+		logger.Fatalf("sync main failed: %s", err)
+	}
+	if head, err := git(githubContext, s.root, "rev-parse", "HEAD"); err == nil {
+		s.baseMain = strings.TrimSpace(head)
+	} else {
+		logger.Errorf("resolve base main failed: %s", err)
 	}
 
 	numbers := make([]int, 0, len(intents))
@@ -140,7 +150,25 @@ func main() {
 			merged++
 		}
 	}
+	// 整批只唤醒一次 Stage：
+	// 每合并一个 PR 就 dispatch 一轮会排成 N 轮增量，而 stage 的 concurrency 只保留一个 pending，
+	// 被顶掉那轮的新增会从后续轮的 diff 里消失。用批次起点的 main 作基线，一轮覆盖全部提交。
+	if s.merged && !s.dryRun {
+		s.dispatchStage()
+	}
 	logger.Infof("automerge finished: merged=%d", merged)
+}
+
+// dispatchStage 用 workflow_dispatch 唤醒增量 Stage，基线为本轮开跑时的 main。
+func (s *session) dispatchStage() {
+	if s.baseMain == "" {
+		logger.Errorf("skip stage dispatch: base main unknown")
+		return
+	}
+	s.dispatch("stage.yml", map[string]any{
+		"mode":       "incremental",
+		"before_sha": s.baseMain,
+	})
 }
 
 // process 处理单个 PR；返回是否真的写入了 main。
@@ -265,6 +293,7 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 			}
 		}
 		logger.Infof("PR #%d: merged as %s (%s)", number, sha, reason)
+		s.merged = true
 		s.finish(pr, intent, sha, reason)
 		return true
 	}
@@ -272,8 +301,8 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 	return false
 }
 
-// finish 在推送成功后收尾：审计评论、关闭 PR、唤醒 Stage 与 PR Thanks。
-// sha 为空表示本次没有产生新提交（意图已体现在 main 上），此时不唤醒 Stage。
+// finish 在推送成功后收尾：审计评论、关闭 PR、唤醒 PR Thanks。
+// Stage 由调用方在整批结束后统一唤醒（见 dispatchStage），避免每合并一个就排一轮增量。
 func (s *session) finish(pr *github.PullRequest, intent *util.MergeIntent, sha, reason string) {
 	number := pr.GetNumber()
 	s.audit(pr, intent, sha, reason, false)
@@ -281,18 +310,6 @@ func (s *session) finish(pr *github.PullRequest, intent *util.MergeIntent, sha, 
 	state := "closed"
 	if _, _, err := s.client.PullRequests.Edit(githubContext, s.owner, s.repo, number, &github.PullRequest{State: &state}); err != nil {
 		logger.Errorf("PR #%d: close failed: %s", number, err)
-	}
-
-	// 增量基线 = 本次自动合并提交的父提交，即合并前的 main。
-	if sha != "" {
-		if parent, err := git(githubContext, s.root, "rev-parse", "HEAD^"); err == nil {
-			s.dispatch("stage.yml", map[string]any{
-				"mode":       "incremental",
-				"before_sha": strings.TrimSpace(parent),
-			})
-		} else {
-			logger.Errorf("PR #%d: resolve previous main failed: %s", number, err)
-		}
 	}
 
 	// 用 GITHUB_TOKEN 关闭 PR 不会产生 closed 事件，PR Thanks 需要显式唤醒。
@@ -388,12 +405,4 @@ func envOr(name, fallback string) string {
 		return v
 	}
 	return fallback
-}
-
-func envInt64(name string) int64 {
-	v, err := strconv.ParseInt(strings.TrimSpace(os.Getenv(name)), 10, 64)
-	if err != nil || v < 0 {
-		return 0
-	}
-	return v
 }

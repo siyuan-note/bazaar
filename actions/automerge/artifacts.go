@@ -61,13 +61,14 @@ func parseArtifactName(name string) (number int, headSHA string, ok bool) {
 	return number, m[3], true
 }
 
-// collectIntents 收集自动合并意图，返回 PR 编号 → 该 PR 的全部意图（可能来自不同 revision）。
+// collectIntents 收集自动合并意图，返回 PR 编号 → 该 PR 的意图（每个 PR 至多一个）。
 //
-// runID > 0 时只读取该次 PR Check 运行的 artifact（workflow_run 触发，最精确）；
-// 否则扫描最近的 artifact（定时兜底：覆盖推送被拒、事件丢失等情况）。
-// 两种来源都只包含本仓库 workflow 产出的文件，贡献者无法写入。
-func collectIntents(ctx context.Context, client *github.Client, owner, repo string, runID int64) (map[int][]*util.MergeIntent, error) {
-	artifacts, err := listMergeArtifacts(ctx, client, owner, repo, runID)
+// 不从「触发本次运行的那次 PR Check」取值：automerge 用 concurrency 串行化，
+// 一批 PR 同时检查完时只有最后一个排队者会真正执行，其余被 GitHub 标记为 cancelled。
+// 若只读自己那次运行的产物，被取消的那些 PR 就要等下一轮定时扫描。
+// 因此统一扫描最近的产物：谁活下来，谁就把当前所有候选都处理掉。
+func collectIntents(ctx context.Context, client *github.Client, owner, repo string) (map[int][]*util.MergeIntent, error) {
+	artifacts, err := listMergeArtifacts(ctx, client, owner, repo)
 	if err != nil {
 		return nil, err
 	}
@@ -96,43 +97,30 @@ func collectIntents(ctx context.Context, client *github.Client, owner, repo stri
 
 // listMergeArtifacts 列出候选 artifact，新的在前。
 //
-// 兜底扫描（runID == 0）时做三道裁剪，避免为几百个历史产物付下载代价：
+// 三道裁剪，避免为几百个历史产物付下载代价：
 //  1. 只保留 artifactMaxAge 内创建的
 //  2. 每个 PR 只保留最新一个（旧 head 的意图本来也不会被采用）
 //  3. 总数不超过 maxArtifactDownloads
-//
-// workflow_run 触发（runID > 0）时产物只来自那一次运行，不做时间裁剪。
-func listMergeArtifacts(ctx context.Context, client *github.Client, owner, repo string, runID int64) ([]*github.Artifact, error) {
+func listMergeArtifacts(ctx context.Context, client *github.Client, owner, repo string) ([]*github.Artifact, error) {
 	var all []*github.Artifact
-	if runID > 0 {
-		opts := &github.ListOptions{PerPage: 100}
-		for {
-			list, resp, err := client.Actions.ListWorkflowRunArtifacts(ctx, owner, repo, runID, opts)
-			if err != nil {
-				return nil, fmt.Errorf("list artifacts of run %d: %w", runID, err)
-			}
-			all = append(all, list.Artifacts...)
-			if resp == nil || resp.NextPage == 0 {
-				break
-			}
-			opts.Page = resp.NextPage
+	opts := &github.ListArtifactsOptions{ListOptions: github.ListOptions{PerPage: 100}}
+	for page := 0; page < artifactListPages; page++ {
+		list, resp, err := client.Actions.ListArtifacts(ctx, owner, repo, opts)
+		if err != nil {
+			return nil, fmt.Errorf("list artifacts: %w", err)
 		}
-	} else {
-		opts := &github.ListArtifactsOptions{ListOptions: github.ListOptions{PerPage: 100}}
-		for page := 0; page < artifactListPages; page++ {
-			list, resp, err := client.Actions.ListArtifacts(ctx, owner, repo, opts)
-			if err != nil {
-				return nil, fmt.Errorf("list artifacts: %w", err)
-			}
-			all = append(all, list.Artifacts...)
-			if resp == nil || resp.NextPage == 0 {
-				break
-			}
-			opts.Page = resp.NextPage
+		all = append(all, list.Artifacts...)
+		if resp == nil || resp.NextPage == 0 {
+			break
 		}
+		opts.Page = resp.NextPage
 	}
 
 	since := time.Now().Add(-artifactMaxAge)
+	// 不依赖 API 返回顺序，自己按创建时间倒序排：后面「同一 PR 只取第一个」依赖它。
+	sort.SliceStable(all, func(i, j int) bool {
+		return all[i].GetCreatedAt().After(all[j].GetCreatedAt().Time)
+	})
 	merge := make([]*github.Artifact, 0, len(all))
 	shown := make(map[int]struct{}, len(all))
 	for _, artifact := range all {
@@ -143,22 +131,18 @@ func listMergeArtifacts(ctx context.Context, client *github.Client, owner, repo 
 		if !ok {
 			continue
 		}
-		if runID == 0 {
-			if created := artifact.GetCreatedAt().Time; !created.IsZero() && created.Before(since) {
-				continue
-			}
-			if _, dup := shown[number]; dup {
-				continue // 同一 PR 只取最新一个产物
-			}
-			shown[number] = struct{}{}
+		if created := artifact.GetCreatedAt().Time; !created.IsZero() && created.Before(since) {
+			continue
 		}
+		if _, dup := shown[number]; dup {
+			continue // 同一 PR 只取最新一个产物
+		}
+		shown[number] = struct{}{}
 		merge = append(merge, artifact)
 		if len(merge) >= maxArtifactDownloads {
 			break
 		}
 	}
-	// 新的在前：同一 PR 的多个 revision 中优先使用最新产物。
-	sort.SliceStable(merge, func(i, j int) bool { return merge[i].GetID() > merge[j].GetID() })
 	return merge, nil
 }
 

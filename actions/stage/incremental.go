@@ -181,16 +181,40 @@ func buildIncrementalStageJobs(ctx context.Context, repoRoot, beforeSHA string, 
 			return nil, fmt.Errorf("parse before %s: %w", listFile, err)
 		}
 		afterRepos := reposByType[packageType]
-		if reposSetEqual(beforeRepos, afterRepos) {
+		listsChanged := !reposSetEqual(beforeRepos, afterRepos)
+		check := make(Set)
+		if listsChanged {
+			for _, r := range reposAdded(beforeRepos, afterRepos) {
+				check[r] = struct{}{}
+			}
+		}
+		// 自愈：把「列表里有、索引里没有」的仓库一并纳入本轮检查。
+		//
+		// 增量的范围来自 before_sha，而 before_sha 由调用方给出。自动合并每次推送都会
+		// dispatch 一轮 Stage，若其中某轮排队时被更晚的 dispatch 顶掉（concurrency 只保留
+		// 一个 pending），被顶掉那轮的新增就再也不会出现在后续轮的 diff 里。
+		// 用「列表 ⊆ 索引」这条不变式兜住：只要还有仓库没入库，就本轮补上。
+		staged, err := util.StagedRepoPaths(repoRoot, packageType)
+		if err != nil {
+			return nil, fmt.Errorf("read stage %s: %w", packageType.StageJSONFile(), err)
+		}
+		pending := 0
+		for _, r := range afterRepos {
+			if _, ok := staged[strings.ToLower(r)]; ok {
+				continue
+			}
+			if _, already := check[r]; already {
+				continue
+			}
+			check[r] = struct{}{}
+			pending++
+		}
+		// 列表有变化（含纯下架）时必须重建该类型索引，即使没有任何仓库需要打 API。
+		if !listsChanged && len(check) == 0 {
 			continue
 		}
-		added := reposAdded(beforeRepos, afterRepos)
-		check := make(Set, len(added))
-		for _, r := range added {
-			check[r] = struct{}{}
-		}
 		jobs[packageType] = packageStageJob{repos: afterRepos, checkRepos: check}
-		logger.Infof("incremental [%s]: listed=%d added=%d", packageType.Plural(), len(afterRepos), len(added))
+		logger.Infof("incremental [%s]: listed=%d added=%d pending=%d", packageType.Plural(), len(afterRepos), len(check)-pending, pending)
 	}
 	registryChanged, err := gitPathChanged(ctx, repoRoot, beforeSHA, util.DeprecatedRegistryRelPath)
 	if err != nil {

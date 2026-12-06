@@ -12,9 +12,17 @@ name: Automerge
 # 不复制 PR 的字节，因此 CRLF / BOM / 多余空行不可能进入 main。
 #
 # 触发：
-#   - workflow_run：PR Check 完成后立即处理（最精确，只读那一次运行的产物）
-#   - schedule：每 30 分钟兜底重试（推送被拒、事件丢失、上一轮达到合并上限）
-#   - workflow_dispatch：手动触发；-run 参数留空时会扫描最近产物
+#   - workflow_run：PR Check 完成后立即处理
+#   - schedule：每 30 分钟兜底（推送被拒、事件丢失、上一轮达到合并上限）
+#   - workflow_dispatch：手动触发；加 `-dry-run` 前先看 README，命令行参数走 run 步骤里的 go run
+#
+# 每次运行都扫描最近的 artifact，而不是只读触发它的那一次 PR Check：
+# automerge 自身用 concurrency 串行化，一批 PR 同时检查完时只有最后一个排队者会执行，
+# 其余被 GitHub 标记为 cancelled；只读自己那次运行会漏掉它们。
+#
+# 整批合并完成后只唤醒一次 Stage，基线为本轮开跑时的 main：
+# 每合并一个就唤醒一轮会排成 N 个增量，而 stage 的 concurrency 只保留一个 pending，
+# 被顶掉那轮的新增会从后续轮的 diff 中消失。
 on:
   workflow_run:
     workflows: ["PR Check"]
@@ -46,7 +54,6 @@ jobs:
     timeout-minutes: 20
     env:
       AUTOMERGE_ENABLED: ${{ vars.AUTOMERGE_ENABLED }}
-      AUTOMERGE_RUN_ID: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || '' }}
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
@@ -71,9 +78,5 @@ jobs:
           set -euo pipefail
           stop_token="$(cat /proc/sys/kernel/random/uuid)"
           echo "::stop-commands::$stop_token"
-          if [[ -n "${AUTOMERGE_RUN_ID}" ]]; then
-            GOWORK=off go run ./actions/automerge -run "$AUTOMERGE_RUN_ID"
-          else
-            GOWORK=off go run ./actions/automerge
-          fi
+          GOWORK=off go run ./actions/automerge
           echo "::$stop_token::"

@@ -7,9 +7,8 @@ name: Reorder Lists
 # 行序不影响任何语义：PR Check 的 diff、Stage 的增量判断都按集合比较，stage/*.json 的
 # 顺序由 Updated 决定，与 TXT 行序无关。
 #
-# 提交信息带 `[skip stage]` 只是标记，不承担跳过 Stage 的职责：本工作流用 GITHUB_TOKEN 推送，
+# 提交信息不需要 `[skip stage]` 之类的标记：本工作流用 GITHUB_TOKEN 推送，
 # 而 GITHUB_TOKEN 触发的 push 本身不会产生新的 workflow run，Stage 根本不会为此启动。
-# 若将来改用 PAT 推送，stage.yml 那个 `[skip stage]` 判据才会生效。
 on:
   push:
     branches:
@@ -68,7 +67,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add plugins.txt themes.txt icons.txt templates.txt widgets.txt
-          git commit -m "Reorder package lists [skip stage]"
+          git commit -m "Reorder package lists"
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then
               exit 0

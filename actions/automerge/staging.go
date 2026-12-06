@@ -36,22 +36,13 @@ const (
 	stagingPendingMaxChecks = 10
 )
 
-// loadStagedRepos 读取五个 stage/*.json，返回每个类型已入库的 owner/repo 集合。
-// stage 条目 url 形如 owner/repo@hash，需要去掉 @hash 才能与列表比较。
+// loadStagedRepos 读取五个 stage/*.json，返回每个类型已入库的 owner/repo 集合（小写键）。
 func loadStagedRepos(root string) (map[rules.PackageType]map[string]struct{}, error) {
 	staged := make(map[rules.PackageType]map[string]struct{}, len(rules.AllPackageTypes()))
 	for _, typ := range rules.AllPackageTypes() {
-		entries := make(map[string]struct{})
-		stageFile, err := util.ReadStageFile(filepath.Join(root, "stage", typ.StageJSONFile()))
+		entries, err := util.StagedRepoPaths(root, typ)
 		if err != nil {
 			return nil, fmt.Errorf("read stage %s: %w", typ.StageJSONFile(), err)
-		}
-		for _, repo := range stageFile.Repos {
-			path := repo.URL
-			if at := strings.LastIndex(path, "@"); at > 0 {
-				path = path[:at]
-			}
-			entries[strings.ToLower(path)] = struct{}{}
 		}
 		staged[typ] = entries
 	}

@@ -12,6 +12,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -21,6 +22,23 @@ import (
 	"github.com/siyuan-note/bazaar/actions/util"
 	"github.com/siyuan-note/bazaar/rules"
 )
+
+// writeStageFixture 写出只含 url 的 stage 条目，模拟「这些仓库已入库」。
+// 增量 Stage 会用「列表 ⊆ 索引」这条不变式自愈，测试夹具必须提供索引侧数据，
+// 否则所有列表条目都会被当成待入库而纳入检查。
+func writeStageFixture(t *testing.T, root string, entries map[rules.PackageType]string) {
+	t.Helper()
+	stageDir := filepath.Join(root, "stage")
+	if err := os.MkdirAll(stageDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for packageType, ownerRepo := range entries {
+		body := fmt.Sprintf(`{"repos":[{"url":"%s@abcdef0"}]}`, ownerRepo)
+		if err := os.WriteFile(filepath.Join(stageDir, packageType.StageJSONFile()), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
 
 func TestIsZeroGitSHA(t *testing.T) {
 	t.Parallel()
@@ -151,6 +169,14 @@ func TestBuildIncrementalStageJobs(t *testing.T) {
 	}
 	run("add", ".")
 	run("commit", "-m", "base")
+	// 索引与列表一致（生产环境的常态），否则自愈会把 keep/* 也纳入检查。
+	writeStageFixture(t, root, map[rules.PackageType]string{
+		rules.TypePlugin:   "keep/plugin",
+		rules.TypeTheme:    "keep/theme",
+		rules.TypeIcon:     "keep/icon",
+		rules.TypeTemplate: "keep/template",
+		rules.TypeWidget:   "keep/widget",
+	})
 	before := gitRevParse(t, root)
 
 	writeList("plugins.txt", "keep/plugin\nnew/plugin\n")
@@ -220,6 +246,14 @@ func TestBuildIncrementalStageJobsDeprecatedRegistryOnly(t *testing.T) {
 	write(util.DeprecatedRegistryRelPath, `{"plugins":{},"themes":{},"icons":{},"templates":{},"widgets":{}}`)
 	run("add", ".")
 	run("commit", "-m", "base")
+	// 索引与列表一致，使本轮只由弃用注册表变化驱动。
+	writeStageFixture(t, root, map[rules.PackageType]string{
+		rules.TypePlugin:   "keep/plugin",
+		rules.TypeTheme:    "keep/theme",
+		rules.TypeIcon:     "keep/icon",
+		rules.TypeTemplate: "keep/template",
+		rules.TypeWidget:   "keep/widget",
+	})
 	before := gitRevParse(t, root)
 
 	write(util.DeprecatedRegistryRelPath, `{"plugins":{"keep/plugin":{}},"themes":{},"icons":{},"templates":{},"widgets":{}}`)
@@ -245,6 +279,64 @@ func TestBuildIncrementalStageJobsDeprecatedRegistryOnly(t *testing.T) {
 	}
 	if countCheckRepos(jobs) != 0 {
 		t.Fatalf("registry-only jobs must not require repository API checks")
+	}
+}
+
+func TestBuildIncrementalStageJobsSelfHealsPendingRepos(t *testing.T) {
+	root := t.TempDir()
+	run := func(args ...string) {
+		t.Helper()
+		cmd := exec.Command("git", append([]string{"-C", root}, args...)...)
+		cmd.Env = append(os.Environ(),
+			"GIT_AUTHOR_NAME=test",
+			"GIT_AUTHOR_EMAIL=test@example.com",
+			"GIT_COMMITTER_NAME=test",
+			"GIT_COMMITTER_EMAIL=test@example.com",
+		)
+		out, err := cmd.CombinedOutput()
+		if err != nil {
+			t.Fatalf("git %v: %v\n%s", args, err, out)
+		}
+	}
+	run("init")
+	run("config", "core.autocrlf", "false")
+	for _, packageType := range rules.AllPackageTypes() {
+		body := "keep/" + packageType.String() + "\n"
+		if packageType == rules.TypePlugin {
+			body = "keep/plugin\ngap/plugin\n"
+		}
+		if err := os.WriteFile(filepath.Join(root, packageType.ReposListFile()), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	run("add", ".")
+	run("commit", "-m", "base")
+	// 索引缺 gap/plugin：列表与 before 完全一致，但该仓库尚未入库。
+	// 这对应「某一轮增量 Stage 被更晚的 dispatch 顶掉」后需要收敛的场景。
+	writeStageFixture(t, root, map[rules.PackageType]string{
+		rules.TypePlugin:   "keep/plugin",
+		rules.TypeTheme:    "keep/theme",
+		rules.TypeIcon:     "keep/icon",
+		rules.TypeTemplate: "keep/template",
+		rules.TypeWidget:   "keep/widget",
+	})
+	reposByType, err := util.LoadReposByPackageType(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	jobs, err := buildIncrementalStageJobs(context.Background(), root, gitRevParse(t, root), reposByType)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(jobs) != 1 {
+		t.Fatalf("only the pending type should run, got %#v", jobs)
+	}
+	pluginJob, ok := jobs[rules.TypePlugin]
+	if !ok {
+		t.Fatal("want plugins job")
+	}
+	if !shouldCheck("gap/plugin", pluginJob.checkRepos) || shouldCheck("keep/plugin", pluginJob.checkRepos) {
+		t.Fatalf("plugin checkRepos=%v", pluginJob.checkRepos)
 	}
 }
 

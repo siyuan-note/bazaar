@@ -123,3 +123,21 @@ func FindStageRepo(bazaarHead string, packageType rules.PackageType, ownerRepo s
 	}
 	return nil, nil
 }
+
+// StagedRepoPaths 返回 stage/<type>.json 中已入库的 owner/repo 集合（键为小写）。
+//
+// 用于判断「列表里有、索引里没有」的仓库：正常情况应为空，非空表示 Stage 尚未跑完
+// 或该仓库持续 Stage 失败。文件不存在时返回空集合（不报错）。
+func StagedRepoPaths(bazaarRoot string, packageType rules.PackageType) (map[string]struct{}, error) {
+	stageFile, err := ReadStageFile(filepath.Join(bazaarRoot, "stage", packageType.StageJSONFile()))
+	if err != nil {
+		return nil, err
+	}
+	staged := make(map[string]struct{}, len(stageFile.Repos))
+	for _, repo := range stageFile.Repos {
+		if ownerRepo, ok := OwnerRepoFromStageURL(repo.URL); ok {
+			staged[strings.ToLower(ownerRepo)] = struct{}{}
+		}
+	}
+	return staged, nil
+}

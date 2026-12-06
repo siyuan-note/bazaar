@@ -45,8 +45,8 @@ jobs:
       QINIU_AK: ${{ secrets.QINIU_AK }}
       QINIU_SK: ${{ secrets.QINIU_SK }}
       RHYTHM_TOKEN: ${{ secrets.RHYTHM_TOKEN }}
-      # push：增量（仅 API 检查本次 *.txt 新增路径；deprecated.json 变化只重建索引）；workflow_dispatch：全量
-      # 自动合并等场景可用 dispatch 显式传入 mode=incremental 与 before_sha，避免全量重建
+      # push → 增量（只检查本次 *.txt 新增的 owner/repo；deprecated.json 变化只重建索引）
+      # workflow_dispatch 默认全量；自动合并会显式传 mode=incremental 与 before_sha，避免全量重建
       STAGE_MODE: ${{ github.event.inputs.mode || (github.event_name == 'push' && 'incremental' || 'full') }}
       STAGE_BEFORE_SHA: ${{ github.event.inputs.before_sha || github.event.before || '' }}
     steps:

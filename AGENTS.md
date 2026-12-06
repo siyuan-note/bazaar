@@ -18,8 +18,8 @@
 
 - 本地重排：`go run ./actions/sort-lists`；只检查：`go run ./actions/sort-lists -check`
 - 写回统一为 LF + 末尾单个换行，已是规范形式时不写文件（可反复运行）
-- `.github/workflows/reorder-lists.yml` 在 push 到 `main` 后自动重排并提交，提交信息为 `Reorder package lists [skip stage]`
-- **重排不会触发 Stage**：reorder-lists 用 `GITHUB_TOKEN` 推送，而 `GITHUB_TOKEN` 触发的 push 本身不产生新的 workflow run。`stage.yml` 里的 `[skip stage]` 判据是防御性的，只有将来改用 PAT 推送时才生效
+- `.github/workflows/reorder-lists.yml` 在 push 到 `main` 后自动重排并提交，提交信息为 `Reorder package lists`
+- **重排不会触发 Stage**：reorder-lists 用 `GITHUB_TOKEN` 推送，而 `GITHUB_TOKEN` 触发的 push 本身不产生新的 workflow run。因此不需要 `[skip stage]` 之类的标记，代码里也没有
 - PR Check **不**校验顺序，作者插错位置不会失败；需要逐行核对时不要把它当成硬约束
 
 ## 自动合并
@@ -44,7 +44,9 @@
 
 **永远不会自动合并**：首次上架的 owner、组织型 owner（提交者是成员，登录名 ≠ 组织名，如 `TCOTC/`）、更换维护者、`deprecated.json`、任何混改或带 Issue 的 PR。
 
-合并方式：从 `origin/main` 重新解析列表、按字典序插入或删除一行后写回（不复制 PR 的字节），推送成功后评论、关闭 PR，再 `workflow_dispatch` 唤醒 Stage（`mode=incremental`、`before_sha=HEAD^`）与 PR Thanks。
+合并方式：从 `origin/main` 重新解析列表、按字典序插入或删除一行后写回（不复制 PR 的字节，写回前统一规范排序），推送成功后评论、关闭 PR。整批合并结束后只 `workflow_dispatch` 唤醒**一次** Stage（`mode=incremental`、`before_sha` 取本轮开跑时的 main），再逐个唤醒 PR Thanks。
+
+Stage 侧有一条自愈不变式：增量范围除了 `before_sha` 的 diff，还包含「列表里有、`stage/*.json` 里没有」的仓库。自动合并每次推送都会 dispatch 一轮 Stage，若某轮排队时被更晚的 dispatch 顶掉（concurrency 只保留一个 pending），被顶掉那轮的新增就不会出现在后续轮的 diff 里；靠这条不变式可以收敛。
 
 操作面：
 
