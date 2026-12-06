@@ -21,13 +21,10 @@ package main
 
 import (
 	"context"
-	"errors"
 	"flag"
-	"fmt"
 	"os"
 	"os/signal"
 	"slices"
-	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -39,11 +36,7 @@ import (
 )
 
 const (
-	// maxCandidatesPerRun 单次运行最多合并的 PR 数，避免一次推送过多提交。
-	maxCandidatesPerRun = 5
-	// maxMergesPerActor 同一作者单次运行最多合并的 PR 数，抑制批量下架。
-	maxMergesPerActor = 3
-	// maxPushAttempts main 被他人推进时的重放次数。
+	// maxPushAttempts main 被他人推进时的重放次数（属于写入细节，不是准入策略）。
 	maxPushAttempts = 3
 
 	auditCommentMarker = "<!-- bazaar-automerge -->"
@@ -92,7 +85,7 @@ func main() {
 		logger.Infof("automerge only runs in siyuan-note/bazaar; skipping %s", GITHUB_REPOSITORY)
 		return
 	}
-	if !truthy(AUTOMERGE_ENABLED) {
+	if !util.IsTruthy(AUTOMERGE_ENABLED) {
 		logger.Infof("automerge disabled (AUTOMERGE_ENABLED=%q)", AUTOMERGE_ENABLED)
 		return
 	}
@@ -171,187 +164,6 @@ func (s *session) dispatchStage() {
 	})
 }
 
-// process 处理单个 PR；返回是否真的写入了 main。
-func (s *session) process(number int, intents []*util.MergeIntent) bool {
-	for attempt := range maxPushAttempts {
-		// 每轮都重新对齐 main 并重新读取 PR 状态，使判定与写入的间隔尽可能短。
-		if err := syncMain(githubContext, s.root); err != nil {
-			logger.Errorf("PR #%d: sync main failed: %s", number, err)
-			return false
-		}
-		pr, _, err := s.client.PullRequests.Get(githubContext, s.owner, s.repo, number)
-		if err != nil {
-			logger.Errorf("PR #%d: get pull request failed: %s", number, err)
-			return false
-		}
-		headSHA := pr.GetHead().GetSHA()
-		intent := pickIntent(intents, headSHA)
-		if intent == nil {
-			logger.Infof("PR #%d: no merge intent for head %s; waiting for the next check", number, headSHA)
-			return false
-		}
-
-		lists, err := loadListSnapshot(s.root)
-		if err != nil {
-			logger.Errorf("PR #%d: load package lists failed: %s", number, err)
-			return false
-		}
-		occupied, err := util.LoadOccupiedNames(s.root)
-		if err != nil {
-			logger.Errorf("PR #%d: load occupied names failed: %s", number, err)
-			return false
-		}
-		for name := range s.added {
-			occupied[name] = struct{}{}
-		}
-
-		opts := decideOptions{}
-		if intent.Kind == util.MergeIntentAddKind {
-			// 只在 add 时计算 Stage 窗口：delist 不依赖 package.name 占用集。
-			staged, err := loadStagedRepos(s.root)
-			if err != nil {
-				logger.Errorf("PR #%d: load staged repos failed: %s", number, err)
-				return false
-			}
-			recent, err := stagingInFlight(githubContext, s.root, lists, staged, time.Now())
-			if err != nil {
-				logger.Errorf("PR #%d: detect staging window failed: %s", number, err)
-				return false
-			}
-			if len(recent) > 0 {
-				opts.stagingPending = true
-				logger.Infof("PR #%d: staging window open, pending repos: %v", number, recent)
-			}
-		}
-		deprecated, err := loadDeprecatedSet(s.root)
-		if err != nil {
-			logger.Errorf("PR #%d: load deprecated registry failed: %s", number, err)
-			return false
-		}
-		opts.deprecated = deprecated
-
-		ok, reason := decide(intent, pr, lists, occupied, opts)
-		if !ok {
-			// 推送成功但收尾前中断时，PR 会停在「内容已在 main、状态仍 open」。
-			// 此时不再重复写入，只补上审计评论与关闭，避免 PR 永久挂起。
-			if (reason == reasonAddRepoExists || reason == reasonDelistMissing) && alreadyApplied(intent, lists) {
-				if s.dryRun {
-					logger.Infof("PR #%d: dry-run would close an already-applied PR", number)
-					return false
-				}
-				logger.Infof("PR #%d: intent already reflected in main; closing without a new commit", number)
-				s.finish(pr, intent, "", reasonAlreadyApplied)
-				return false
-			}
-			logger.Infof("PR #%d: skip automerge (%s)", number, reason)
-			if shouldEscalateReviewer(reason) {
-				if s.dryRun {
-					logger.Infof("PR #%d: dry-run would escalate to reviewers", number)
-				} else {
-					s.escalate(pr, reason)
-				}
-			}
-			return false
-		}
-
-		login := pr.GetUser().GetLogin()
-		actorKey := strings.ToLower(login)
-		if s.perActor[actorKey] >= maxMergesPerActor {
-			logger.Infof("PR #%d: skip automerge (actor %s already reached %d merges)", number, login, maxMergesPerActor)
-			return false
-		}
-
-		subject, body := commitMessage(intent, pr)
-		if s.dryRun {
-			// 预演只写日志：不要在一个个 PR 上留下「本可合并」的评论。
-			logger.Infof("PR #%d: dry-run would merge (%s): %s", number, reason, subject)
-			return false
-		}
-
-		if err := applyIntent(s.root, intent); err != nil {
-			logger.Errorf("PR #%d: apply merge intent failed: %s", number, err)
-			return false
-		}
-		sha, err := commitChanges(githubContext, s.root, subject, body, listFilesFor(intent))
-		if err != nil {
-			logger.Errorf("PR #%d: commit failed: %s", number, err)
-			return false
-		}
-		if err := pushMain(githubContext, s.root); err != nil {
-			if errors.Is(err, errPushRejected) {
-				logger.Infof("PR #%d: main moved while merging, retrying (%d/%d)", number, attempt+1, maxPushAttempts)
-				continue
-			}
-			logger.Errorf("PR #%d: push failed: %s", number, err)
-			return false
-		}
-
-		s.perActor[actorKey]++
-		for _, entry := range intent.Entries {
-			if entry.PackageName != "" {
-				s.added[strings.ToLower(entry.PackageName)] = struct{}{}
-			}
-		}
-		logger.Infof("PR #%d: merged as %s (%s)", number, sha, reason)
-		s.merged = true
-		s.finish(pr, intent, sha, reason)
-		return true
-	}
-	logger.Errorf("PR #%d: gave up after %d push attempts", number, maxPushAttempts)
-	return false
-}
-
-// finish 在推送成功后收尾：审计评论、关闭 PR、唤醒 PR Thanks。
-// Stage 由调用方在整批结束后统一唤醒（见 dispatchStage），避免每合并一个就排一轮增量。
-func (s *session) finish(pr *github.PullRequest, intent *util.MergeIntent, sha, reason string) {
-	number := pr.GetNumber()
-	s.audit(pr, intent, sha, reason, false)
-
-	state := "closed"
-	if _, _, err := s.client.PullRequests.Edit(githubContext, s.owner, s.repo, number, &github.PullRequest{State: &state}); err != nil {
-		logger.Errorf("PR #%d: close failed: %s", number, err)
-	}
-
-	// 用 GITHUB_TOKEN 关闭 PR 不会产生 closed 事件，PR Thanks 需要显式唤醒。
-	s.dispatch("pr-thanks.yml", map[string]any{
-		"pr":     strconv.Itoa(number),
-		"commit": sha,
-	})
-}
-
-// audit 在 PR 上留下审计评论：判定原因、PR head、写入 main 的提交。
-func (s *session) audit(pr *github.PullRequest, intent *util.MergeIntent, sha, reason string, dryRun bool) {
-	var b strings.Builder
-	b.WriteString(auditCommentMarker)
-	b.WriteString("\n")
-	if dryRun {
-		b.WriteString("### 自动合并预演 / Automerge dry run\n\n")
-	} else {
-		b.WriteString("### 已自动合并 / Merged automatically\n\n")
-	}
-	fmt.Fprintf(&b, "- 判定 / Decision: `%s`\n", reason)
-	fmt.Fprintf(&b, "- 规则版本 / Rules: `%s`\n", automergeRuleTag)
-	fmt.Fprintf(&b, "- PR head: `%s`\n", intent.HeadSHA)
-	if sha != "" {
-		fmt.Fprintf(&b, "- 合并提交 / Commit: `%s`\n", sha)
-	}
-	b.WriteString("\n")
-	for _, entry := range intent.Entries {
-		fmt.Fprintf(&b, "- `%s`: `%s`\n", entry.Type, entry.Repo)
-	}
-	b.WriteString("\n")
-	if dryRun {
-		b.WriteString("本 PR 满足自动合并条件，但当前为预演模式，未写入 `main`。\n\nThis PR meets the automerge conditions, but this run was a dry run — nothing was written to `main`.\n")
-	} else {
-		b.WriteString("本 PR 属于「已上架作者新增自己的包 / 下架自己的包」，检查通过后由工作流直接写入 `main`，未经过人工审阅。索引随后会自动重建；如需撤销，请提一个下架 PR 或由维护者 revert 该提交。\n\n")
-		b.WriteString("This PR adds or delists packages owned by an already-listed author. It was written to `main` by a workflow after checks passed, without manual review. The index rebuilds automatically; to undo, open a delisting PR or ask a maintainer to revert the commit.\n")
-	}
-	body := b.String()
-	if _, _, err := s.client.Issues.CreateComment(githubContext, s.owner, s.repo, pr.GetNumber(), &github.IssueComment{Body: &body}); err != nil {
-		logger.Errorf("PR #%d: post audit comment failed: %s", pr.GetNumber(), err)
-	}
-}
-
 // dispatch 用 workflow_dispatch 唤醒其他工作流。
 // 依次用 GITHUB_TOKEN 推送/关闭不会触发 push 与 closed 事件，dispatch 是官方例外。
 func (s *session) dispatch(workflow string, inputs map[string]any) {
@@ -384,20 +196,7 @@ func listFilesFor(intent *util.MergeIntent) []string {
 }
 
 func splitRepo(full string) (owner, repo string, ok bool) {
-	owner, repo, ok = strings.Cut(full, "/")
-	if !ok || owner == "" || repo == "" || strings.Contains(repo, "/") {
-		return "", "", false
-	}
-	return owner, repo, true
-}
-
-func truthy(value string) bool {
-	switch strings.ToLower(strings.TrimSpace(value)) {
-	case "1", "true", "yes", "on":
-		return true
-	default:
-		return false
-	}
+	return util.SplitOwnerRepo(full)
 }
 
 func envOr(name, fallback string) string {

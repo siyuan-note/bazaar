@@ -123,12 +123,7 @@ func runSelect() {
 }
 
 func envTruthy(key string) bool {
-	switch strings.ToLower(strings.TrimSpace(os.Getenv(key))) {
-	case "1", "true", "yes", "y", "on":
-		return true
-	default:
-		return false
-	}
+	return util.IsTruthy(os.Getenv(key))
 }
 
 func envIntDefault(key string, defaultVal int) int {
@@ -141,11 +136,7 @@ func envIntDefault(key string, defaultVal int) int {
 }
 
 func splitOwnerRepo(s string) (owner, repo string, ok bool) {
-	owner, repo, ok = strings.Cut(s, "/")
-	if !ok || owner == "" || repo == "" {
-		return "", "", false
-	}
-	return owner, repo, true
+	return util.SplitOwnerRepo(s)
 }
 
 // listOpenPRsForSelect 列出开放中、非草稿、无 ci-skip，且需参与复检或超龄关闭的 PR：

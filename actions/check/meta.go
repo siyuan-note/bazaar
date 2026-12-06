@@ -130,7 +130,7 @@ func fingerprintFromCheckResult(r *CheckResult) *CheckFingerprint {
 	if r == nil {
 		return nil
 	}
-	for _, list := range [][]PackageCheck{r.Plugins, r.Themes, r.Icons, r.Templates, r.Widgets} {
+	for _, list := range r.checkGroups() {
 		for _, pc := range list {
 			if pc.RepoInfo.Path == "" {
 				continue

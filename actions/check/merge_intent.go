@@ -12,6 +12,7 @@ package main
 
 import (
 	"os"
+	"strings"
 
 	"github.com/siyuan-note/bazaar/actions/util"
 )
@@ -38,6 +39,8 @@ func writeMergeIntent(checkResult *CheckResult, plans []typeCheckPlan) error {
 }
 
 // buildMergeIntent 从通过检查的 diff 构造意图；不符合自动合并形态时返回 nil。
+// head SHA 取 PR_HEAD_SHA：它就是 preparePRSnapshots 校验并物化的那个提交，
+// 因此 intent 与本次分析的对象严格对应。
 func buildMergeIntent(checkResult *CheckResult, plans []typeCheckPlan) *util.MergeIntent {
 	if !checkResultCIPassed(checkResult) {
 		return nil
@@ -81,7 +84,7 @@ func buildMergeIntent(checkResult *CheckResult, plans []typeCheckPlan) *util.Mer
 	intent := &util.MergeIntent{
 		V:       util.MergeIntentSchemaV,
 		Number:  number,
-		HeadSHA: prSnapshotsHead(),
+		HeadSHA: strings.TrimSpace(os.Getenv("PR_HEAD_SHA")),
 	}
 	switch {
 	case len(added) == 1 && len(deleted) == 0:
@@ -98,12 +101,4 @@ func buildMergeIntent(checkResult *CheckResult, plans []typeCheckPlan) *util.Mer
 		return nil
 	}
 	return intent
-}
-
-// prSnapshotsHead 返回 preparePRSnapshots 记录的 PR head SHA；未初始化时回退到环境变量。
-func prSnapshotsHead() string {
-	if prSnapshots != nil {
-		return prSnapshots.head
-	}
-	return os.Getenv("PR_HEAD_SHA")
 }

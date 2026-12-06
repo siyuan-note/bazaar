@@ -82,7 +82,7 @@ func checkResultCIPassed(r *CheckResult) bool {
 			return false
 		}
 	}
-	for _, list := range [][]PackageCheck{r.Plugins, r.Themes, r.Icons, r.Templates, r.Widgets} {
+	for _, list := range r.checkGroups() {
 		if len(list) > 0 {
 			hasActivity = true
 		}
@@ -92,7 +92,7 @@ func checkResultCIPassed(r *CheckResult) bool {
 			}
 		}
 	}
-	for _, deleted := range [][]string{r.PluginsDeleted, r.ThemesDeleted, r.IconsDeleted, r.TemplatesDeleted, r.WidgetsDeleted} {
+	for _, deleted := range r.deletedGroups() {
 		if len(deleted) > 0 {
 			return true
 		}
@@ -112,12 +112,12 @@ func isNoActualChange(r *CheckResult) bool {
 	if r.Deprecation != nil {
 		return false
 	}
-	for _, list := range [][]PackageCheck{r.Plugins, r.Themes, r.Icons, r.Templates, r.Widgets} {
+	for _, list := range r.checkGroups() {
 		if len(list) > 0 {
 			return false
 		}
 	}
-	for _, deleted := range [][]string{r.PluginsDeleted, r.ThemesDeleted, r.IconsDeleted, r.TemplatesDeleted, r.WidgetsDeleted} {
+	for _, deleted := range r.deletedGroups() {
 		if len(deleted) > 0 {
 			return false
 		}

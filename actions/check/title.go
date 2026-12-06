@@ -14,9 +14,9 @@ import (
 	"fmt"
 	"os"
 	"strconv"
-	"strings"
 
 	"github.com/google/go-github/v89/github"
+	"github.com/siyuan-note/bazaar/actions/util"
 	"github.com/siyuan-note/bazaar/rules"
 )
 
@@ -145,8 +145,8 @@ func prIdentity() (owner, repo string, prNumber int, ok bool) {
 		logger.Errorf("invalid PR_NUMBER %q", PR_NUMBER)
 		return "", "", 0, false
 	}
-	owner, repo, cutOK := strings.Cut(GITHUB_REPOSITORY, "/")
-	if !cutOK || owner == "" || repo == "" {
+	owner, repo, cutOK := util.SplitOwnerRepo(GITHUB_REPOSITORY)
+	if !cutOK {
 		logger.Errorf("invalid GITHUB_REPOSITORY %q", GITHUB_REPOSITORY)
 		return "", "", 0, false
 	}

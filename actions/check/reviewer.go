@@ -16,7 +16,6 @@ import (
 	"os"
 	"strings"
 
-	"github.com/google/go-github/v89/github"
 	"github.com/siyuan-note/bazaar/actions/util"
 )
 
@@ -33,7 +32,7 @@ var (
 // 只要有一条不成立就照常请求人工审查：自动合并被关掉、跑失败、或作者又推了新提交时，
 // 审查请求是唯一能保证 PR 不会无人处理的手段。
 func automergeWillHandle() bool {
-	if !isTruthyValue(AUTOMERGE_ENABLED) {
+	if !util.IsTruthy(AUTOMERGE_ENABLED) {
 		return false
 	}
 	path := strings.TrimSpace(MERGE_INTENT_INPUT)
@@ -54,16 +53,6 @@ func automergeWillHandle() bool {
 	}
 	headSHA := strings.TrimSpace(os.Getenv("PR_HEAD_SHA"))
 	return headSHA == "" || intent.HeadSHA == headSHA
-}
-
-// isTruthyValue 判断「是否启用」类变量值：1 / true / yes / on 视为开启。
-func isTruthyValue(value string) bool {
-	switch strings.ToLower(strings.TrimSpace(value)) {
-	case "1", "true", "yes", "on":
-		return true
-	default:
-		return false
-	}
 }
 
 // maybeRequestReviewers 在检查通过后请求审查者。
@@ -95,29 +84,5 @@ func maybeRequestReviewers(checkResult *CheckResult) {
 		logger.Errorf("get PR #%d for reviewers failed: %s", prNumber, err)
 		return
 	}
-	users = util.FilterLogin(users, pr.GetUser().GetLogin())
-
-	requested, _, err := githubRepoClient.PullRequests.ListReviewers(githubContext, owner, repo, prNumber)
-	if err != nil {
-		logger.Errorf("list PR #%d reviewers failed: %s", prNumber, err)
-		return
-	}
-	alreadyUsers := make(map[string]struct{}, len(requested.Users))
-	for _, u := range requested.Users {
-		alreadyUsers[strings.ToLower(u.GetLogin())] = struct{}{}
-	}
-	users = util.FilterLoginSet(users, alreadyUsers)
-	if len(users) == 0 {
-		logger.Infof("PR #%d reviewers already requested, skip", prNumber)
-		return
-	}
-
-	_, _, err = githubRepoClient.PullRequests.RequestReviewers(githubContext, owner, repo, prNumber, github.ReviewersRequest{
-		Reviewers: users,
-	})
-	if err != nil {
-		logger.Errorf("request reviewers on PR #%d failed: %s", prNumber, err)
-		return
-	}
-	logger.Infof("requested reviewers on PR #%d: %v", prNumber, users)
+	util.RequestReviewers(githubContext, githubRepoClient, owner, repo, pr, users)
 }

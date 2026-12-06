@@ -92,7 +92,7 @@ func ValidateMergeIntent(m *MergeIntent) error {
 		if _, ok := rules.ParsePackageType(e.Type); !ok {
 			return fmt.Errorf("unknown package type %q", e.Type)
 		}
-		if !validRepoPath(e.Repo) {
+		if _, _, ok := SplitOwnerRepo(e.Repo); !ok {
 			return fmt.Errorf("invalid repo %q", e.Repo)
 		}
 		if m.Kind == MergeIntentAddKind && e.PackageName == "" {
@@ -117,22 +117,4 @@ func ParseMergeIntent(data []byte) (*MergeIntent, error) {
 		return nil, err
 	}
 	return &m, nil
-}
-
-// OwnerOf 返回 owner/repo 的 owner；格式不合法时返回空串。
-func OwnerOf(ownerRepo string) string {
-	if !validRepoPath(ownerRepo) {
-		return ""
-	}
-	owner, _, _ := strings.Cut(ownerRepo, "/")
-	return owner
-}
-
-// validRepoPath 要求恰好一段 "/"，两侧非空、无空白；与 ParseReposFromTxt 的判定一致。
-func validRepoPath(repoPath string) bool {
-	owner, repo, ok := strings.Cut(repoPath, "/")
-	return ok && owner != "" && repo != "" &&
-		!strings.Contains(repo, "/") &&
-		strings.TrimSpace(repoPath) == repoPath &&
-		!strings.ContainsAny(repoPath, " \t")
 }

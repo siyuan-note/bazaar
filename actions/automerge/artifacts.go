@@ -37,6 +37,7 @@ const (
 	artifactListPages = 3
 	// artifactMaxAge 只回看这个时长内的产物。stage 的窗口与 PR 更新周期都远小于它，
 	// 更早的意图即便存在也几乎必然是过期 head，下载只是白花配额。
+	// 注意：这个 6h 与 staging.go 的 stagingWindow 含义无关，只是数值巧合，不要联动修改。
 	artifactMaxAge = 6 * time.Hour
 	// maxArtifactDownloads 单次运行最多下载的 artifact 数，防止刷爆 GITHUB_TOKEN 限额。
 	maxArtifactDownloads = 30

@@ -18,64 +18,13 @@ import (
 	"github.com/siyuan-note/bazaar/rules"
 )
 
-// listSnapshot 是 origin/main 上五个包列表的只读视图。
-type listSnapshot struct {
-	repos  map[rules.PackageType][]string
-	owners map[string]struct{} // 小写 owner
-}
-
-// loadListSnapshot 从工作区（已对齐到 origin/main）读取五个列表。
-func loadListSnapshot(root string) (*listSnapshot, error) {
-	repos, err := util.LoadReposByPackageType(root)
-	if err != nil {
-		return nil, err
-	}
-	owners := make(map[string]struct{})
-	for _, list := range repos {
-		for _, repo := range list {
-			if owner := util.OwnerOf(repo); owner != "" {
-				owners[strings.ToLower(owner)] = struct{}{}
-			}
-		}
-	}
-	return &listSnapshot{repos: repos, owners: owners}, nil
-}
-
-func (s *listSnapshot) hasRepo(typ rules.PackageType, repoPath string) bool {
-	return util.HasRepoPath(s.repos[typ], repoPath)
-}
-
-func (s *listSnapshot) hasOwner(owner string) bool {
-	_, ok := s.owners[strings.ToLower(owner)]
-	return ok
-}
-
-// 准入判决的稳定原因码，供日志与审计使用。
+// 准入策略：一次运行能合并多少、同一作者能合并多少。
+// 放在判定旁边而不是 main.go，因为这些数字是策略而非接线。
 const (
-	reasonAdd              = "add"
-	reasonDelist           = "delist"
-	reasonInvalidInput     = "invalid-input"
-	reasonInvalidIntent    = "invalid-intent"
-	reasonNumberMismatch   = "number-mismatch"
-	reasonNotOpen          = "not-open"
-	reasonDraft            = "draft"
-	reasonBaseNotMain      = "base-not-main"
-	reasonStaleHead        = "stale-head"
-	reasonManualReview     = "label-manual-review"
-	reasonCISkip           = "label-ci-skip"
-	reasonMissingAuthor    = "missing-author"
-	reasonBotAuthor        = "bot-author"
-	reasonAddOwnerMismatch = "add-owner-mismatch"
-	reasonAddOwnerUnlisted = "add-owner-not-listed"
-	reasonAddRepoExists    = "add-repo-exists"
-	reasonAddNameOccupied  = "add-name-occupied"
-	reasonDelistOwnership  = "delist-owner-mismatch"
-	reasonDelistMissing    = "delist-repo-missing"
-	reasonDelistDeprecated = "delist-deprecated"
-	reasonAddStagePending  = "add-stage-pending"
-	reasonUnknownKind      = "unknown-kind"
-	// reasonAlreadyApplied 表示意图已体现在 main 上（上轮推送成功但收尾中断），只需补关闭。
-	reasonAlreadyApplied = "already-applied"
+	// maxCandidatesPerRun 单次运行最多合并的 PR 数，避免一次推送过多提交。
+	maxCandidatesPerRun = 5
+	// maxMergesPerActor 同一作者单次运行最多合并的 PR 数，抑制批量下架。
+	maxMergesPerActor = 3
 )
 
 // decideOptions 是判定所需的、来自 Stage 索引与弃用注册表的旁证。
@@ -124,11 +73,13 @@ func alreadyApplied(intent *util.MergeIntent, lists *listSnapshot) bool {
 // decide 判断该意图能否在本轮自动执行。
 //
 // 全部依据都来自**实时** PR 状态与**当前** main 列表：意图只提供「检查时通过了什么」，
-// 不构成授权。返回 ok=false 时 reason 为稳定原因码，用于日志与审计。
-func decide(intent *util.MergeIntent, pr *github.PullRequest, lists *listSnapshot, occupied map[string]struct{}, opts decideOptions) (ok bool, reason string) {
+// 不构成授权。返回原因是带分类的值，调用方据此决定是否转人工（见 reason.go）。
+func decide(intent *util.MergeIntent, pr *github.PullRequest, lists *listSnapshot, occupied map[string]struct{}, opts decideOptions) (ok bool, reason reason) {
 	if intent == nil || pr == nil || lists == nil {
 		return false, reasonInvalidInput
 	}
+	// 意图来自 artifact，本不必再校验；但 decide 要能独立于来源成立（单测、将来换数据源），
+	// 因此这里是有意的二次校验，而不是与 ParseMergeIntent 重复。
 	if err := util.ValidateMergeIntent(intent); err != nil {
 		return false, reasonInvalidIntent
 	}

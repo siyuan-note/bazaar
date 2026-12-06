@@ -172,28 +172,44 @@ type PackageCheck struct {
 }
 
 // findPackageCheck 返回指定类型下某仓库的检查结果；不存在时返回 nil。
+// 返回的是切片内元素的地址，调用方可以就地修改（如标记 MaintainerChanged）。
 func (r *CheckResult) findPackageCheck(typ rules.PackageType, ownerRepo string) *PackageCheck {
-	var list []PackageCheck
-	switch typ {
-	case rules.TypePlugin:
-		list = r.Plugins
-	case rules.TypeTheme:
-		list = r.Themes
-	case rules.TypeIcon:
-		list = r.Icons
-	case rules.TypeTemplate:
-		list = r.Templates
-	case rules.TypeWidget:
-		list = r.Widgets
-	default:
-		return nil
-	}
+	list := r.packageChecks(typ)
 	for i := range list {
 		if strings.EqualFold(list[i].RepoInfo.Path, ownerRepo) {
 			return &list[i]
 		}
 	}
 	return nil
+}
+
+// packageChecks 返回单个类型的检查结果切片。
+// 新增或删除包类型时只需改这一处，避免各调用方各写一份五元字面量。
+func (r *CheckResult) packageChecks(typ rules.PackageType) []PackageCheck {
+	switch typ {
+	case rules.TypePlugin:
+		return r.Plugins
+	case rules.TypeTheme:
+		return r.Themes
+	case rules.TypeIcon:
+		return r.Icons
+	case rules.TypeTemplate:
+		return r.Templates
+	case rules.TypeWidget:
+		return r.Widgets
+	default:
+		return nil
+	}
+}
+
+// checkGroups 按类型顺序返回全部检查结果分组。
+func (r *CheckResult) checkGroups() [][]PackageCheck {
+	return [][]PackageCheck{r.Plugins, r.Themes, r.Icons, r.Templates, r.Widgets}
+}
+
+// deletedGroups 按类型顺序返回全部下架列表分组，与 checkGroups 一一对应。
+func (r *CheckResult) deletedGroups() [][]string {
+	return [][]string{r.PluginsDeleted, r.ThemesDeleted, r.IconsDeleted, r.TemplatesDeleted, r.WidgetsDeleted}
 }
 
 // RepoInfo 仓库信息

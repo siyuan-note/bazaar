@@ -10,7 +10,12 @@
 
 package util
 
-import "strings"
+import (
+	"context"
+	"strings"
+
+	"github.com/google/go-github/v89/github"
+)
 
 // ParseLoginList 解析逗号分隔的 GitHub 登录名：去空白、去空项、保序去重（大小写不敏感）。
 // 空串或缺省返回 nil，调用方据此跳过请求审查。
@@ -65,4 +70,38 @@ func FilterLoginSet(logins []string, already map[string]struct{}) []string {
 		out = append(out, login)
 	}
 	return out
+}
+
+// RequestReviewers 给单个 PR 请求审查者，跳过 PR 作者与已请求者。
+//
+// PR Check 与 automerge 都需要这一步，只有「是否跳过作者」的差异：两边都跳。
+// 名单为空、PR 已无可请求对象或 API 失败时只记日志，不返回错误 —— 请求审查是尽力而为，
+// 调用方的流程不应因此中断。
+func RequestReviewers(ctx context.Context, client *github.Client, owner, repo string, pr *github.PullRequest, logins []string) {
+	if client == nil || pr == nil || len(logins) == 0 {
+		return
+	}
+	number := pr.GetNumber()
+	users := FilterLogin(logins, pr.GetUser().GetLogin())
+
+	requested, _, err := client.PullRequests.ListReviewers(ctx, owner, repo, number)
+	if err != nil {
+		logger.Errorf("PR #%d: list reviewers failed: %s", number, err)
+		return
+	}
+	already := make(map[string]struct{}, len(requested.Users))
+	for _, u := range requested.Users {
+		already[strings.ToLower(u.GetLogin())] = struct{}{}
+	}
+	users = FilterLoginSet(users, already)
+	if len(users) == 0 {
+		logger.Infof("PR #%d: reviewers already requested", number)
+		return
+	}
+	if _, _, err := client.PullRequests.RequestReviewers(ctx, owner, repo, number,
+		github.ReviewersRequest{Reviewers: users}); err != nil {
+		logger.Errorf("PR #%d: request reviewers failed: %s", number, err)
+		return
+	}
+	logger.Infof("PR #%d: requested reviewers %v", number, users)
 }
