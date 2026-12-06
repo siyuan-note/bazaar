@@ -13,4 +13,3 @@ This PR passed the checks but doesn't meet the automerge conditions right now, s
 This PR passed the checks but doesn't meet the automerge conditions right now and needs a maintainer. Requesting reviewers didn't reach anyone (the list is empty or the request failed), so a maintainer has to pick this up manually.
 {{ end -}}
 - 原因 / Reason: `{{ .Reason }}`
-- 规则版本 / Rules: `{{ .RuleTag }}`

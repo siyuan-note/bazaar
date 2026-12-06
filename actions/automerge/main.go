@@ -41,7 +41,6 @@ const (
 	maxPushAttempts = 3
 
 	auditCommentMarker = "<!-- bazaar-automerge -->"
-	automergeRuleTag   = "automerge/v1"
 )
 
 var (

@@ -58,7 +58,6 @@ type mergeAuditData struct {
 	DryRun         bool
 	AlreadyApplied bool
 	Verdict        reason
-	RuleTag        string
 	HeadSHA        string
 	CommitSHA      string
 	Entries        []util.MergeIntentEntry
@@ -73,7 +72,6 @@ func mergeAuditBody(dryRun bool, intent *util.MergeIntent, sha string, verdict r
 		DryRun:         dryRun,
 		AlreadyApplied: verdict == reasonAlreadyApplied,
 		Verdict:        verdict,
-		RuleTag:        automergeRuleTag,
 		HeadSHA:        intent.HeadSHA,
 		CommitSHA:      sha,
 		Entries:        intent.Entries,
@@ -89,7 +87,6 @@ type escalateData struct {
 	Marker   string
 	Notified bool
 	Reason   reason
-	RuleTag  string
 	HeadSHA  string
 }
 
@@ -101,7 +98,6 @@ func escalateBody(pr *github.PullRequest, verdict reason, notified bool) (string
 		Marker:   escalateCommentMarker + " " + pr.GetHead().GetSHA() + " -->",
 		Notified: notified,
 		Reason:   verdict,
-		RuleTag:  automergeRuleTag,
 		HeadSHA:  pr.GetHead().GetSHA(),
 	})
 	if err != nil {

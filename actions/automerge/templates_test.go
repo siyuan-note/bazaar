@@ -27,7 +27,6 @@ func TestMergeAuditBody(t *testing.T) {
 			auditCommentMarker,
 			"### 已自动合并 / Merged automatically",
 			"- 判定 / Decision: `add`",
-			"- 规则版本 / Rules: `" + automergeRuleTag + "`",
 			"- PR head: `" + testHeadSHA + "`",
 			"- 合并提交 / Commit: `abc1234`",
 			"- `plugin`: `alice/new`",
@@ -111,7 +110,6 @@ func TestEscalateBody(t *testing.T) {
 			escalateCommentMarker + " " + testHeadSHA + " -->",
 			"### 已转人工审查 / Sent for manual review",
 			"- 原因 / Reason: `add-name-occupied`",
-			"- 规则版本 / Rules: `" + automergeRuleTag + "`",
 		} {
 			if !strings.Contains(body, want) {
 				t.Fatalf("escalation body missing %q:\n%s", want, body)

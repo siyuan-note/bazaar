@@ -10,7 +10,6 @@
 
 {{ end -}}
 - 判定 / Decision: `{{ .Verdict }}`
-- 规则版本 / Rules: `{{ .RuleTag }}`
 - PR head: `{{ .HeadSHA }}`
 {{ if .CommitSHA -}}
 - 合并提交 / Commit: `{{ .CommitSHA }}`
