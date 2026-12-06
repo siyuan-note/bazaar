@@ -28,9 +28,29 @@ var (
 	//go:embed escalate.md.tpl
 	escalateTemplateText string
 
+	//go:embed thanks.md.tpl
+	thanksTemplateText string
+
 	mergeAuditTemplate = template.Must(template.New("merge-audit.md.tpl").Parse(util.NormalizeNewlines(mergeAuditTemplateText)))
 	escalateTemplate   = template.Must(template.New("escalate.md.tpl").Parse(util.NormalizeNewlines(escalateTemplateText)))
+	thanksTemplate     = template.Must(template.New("thanks.md.tpl").Parse(util.NormalizeNewlines(thanksTemplateText)))
 )
+
+// thanksData 是感谢评论的可变部分。
+type thanksData struct {
+	CommitSHA string
+}
+
+// thanksBody 渲染感谢评论正文；commit 为空时省略「已合并为」那一行。
+//
+// 文案与人向合并时由 pr-thanks.yml 发出的评论一致，修改时需同步那边。
+func thanksBody(commitSHA string) (string, error) {
+	var buf bytes.Buffer
+	if err := thanksTemplate.Execute(&buf, thanksData{CommitSHA: commitSHA}); err != nil {
+		return "", fmt.Errorf("render thank-you comment: %w", err)
+	}
+	return buf.String(), nil
+}
 
 // mergeAuditData 是审计评论的可变部分。
 type mergeAuditData struct {

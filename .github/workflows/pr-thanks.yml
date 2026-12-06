@@ -1,36 +1,26 @@
 name: PR Thanks
 
-# PR 合并到 main 后发送感谢评论。
+# PR 被人向合并到 main 后发送感谢评论。
 #
-# 两个触发源共用同一份文案，避免出现「两处用不同措辞道谢」：
-#   - pull_request_target: closed → 人工 squash 合并（merged == true）
-#   - workflow_dispatch → 自动合并（automerge 用 GITHUB_TOKEN 关闭 PR，closed 事件会被
-#     GitHub 的防递归规则抑制，因此由 automerge 显式 dispatch）
+# 只处理 pull_request_target：自动合并（automerge）用 GITHUB_TOKEN 关闭 PR，closed 事件会被
+# GitHub 的防递归规则抑制，因此那边改为在自己的流程里直接发同样的感谢评论
+# （文案在 actions/automerge/thanks.md.tpl，修改时需与本文件同步）。
+#
+# 不要给本文件加 workflow_dispatch：仓库的 Actions 事件策略不放行这种组合，dispatch 出来的
+# 运行会直接 startup_failure（Event 'workflow_dispatch' is not allowed to trigger Actions workflows），
+# 而手动合并已经能走下面的 closed 事件。
 on:
   pull_request_target:
     types:
       - closed
     branches:
       - main
-  workflow_dispatch:
-    inputs:
-      pr:
-        description: 'PR number'
-        required: true
-        type: string
-      commit:
-        description: '提交到 main 的提交 SHA（可选，用于合并说明）'
-        required: false
-        type: string
 
 jobs:
   thanks:
     if: |
       github.repository_owner == 'siyuan-note' &&
-      (
-        (github.event_name == 'pull_request_target' && github.event.pull_request.merged == true) ||
-        (github.event_name == 'workflow_dispatch' && github.event.inputs.pr != '')
-      )
+      github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
@@ -38,15 +28,10 @@ jobs:
       - name: Comment thank-you
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.number || github.event.inputs.pr }}
-          COMMIT_SHA: ${{ github.event.inputs.commit }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
           [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
-          body="$(printf '%s\n%s' \
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$(printf '%s\n%s' \
             '感谢你的贡献，思源有你更精彩！' \
             'Thank you for your contribution. SiYuan will be more wonderful with you!')"
-          if [[ -n "${COMMIT_SHA}" ]]; then
-            body="${body}"$'\n\n'"已由工作流自动合并为 \`${COMMIT_SHA}\`。"$'\n\n'"Merged automatically by a workflow as \`${COMMIT_SHA}\`."
-          fi
-          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$body"

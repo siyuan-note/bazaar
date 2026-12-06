@@ -12,7 +12,6 @@ package main
 
 import (
 	"errors"
-	"strconv"
 	"strings"
 	"time"
 
@@ -151,22 +150,33 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 	return false
 }
 
-// finish 在推送成功后收尾：审计评论、关闭 PR、唤醒 PR Thanks。
+// finish 在推送成功后收尾：审计评论、感谢评论、关闭 PR。
 // Stage 由调用方在整批结束后统一唤醒（见 dispatchStage），避免每合并一个就排一轮增量。
 func (s *session) finish(pr *github.PullRequest, intent *util.MergeIntent, sha string, verdict reason) {
 	number := pr.GetNumber()
 	s.audit(pr, intent, sha, verdict, false)
+	s.thank(pr, sha)
 
 	state := "closed"
 	if _, _, err := s.client.PullRequests.Edit(githubContext, s.owner, s.repo, number, &github.PullRequest{State: &state}); err != nil {
 		logger.Errorf("PR #%d: close failed: %s", number, err)
 	}
+}
 
-	// 用 GITHUB_TOKEN 关闭 PR 不会产生 closed 事件，PR Thanks 需要显式唤醒。
-	s.dispatch("pr-thanks.yml", map[string]any{
-		"pr":     strconv.Itoa(number),
-		"commit": sha,
-	})
+// thank 在 PR 上发感谢评论。
+//
+// 不 dispatch 给人向合并用的 pr-thanks.yml：用 GITHUB_TOKEN 关闭 PR 不会产生 closed 事件，
+// 只能靠 workflow_dispatch，而该仓的 Actions 事件策略不放行这个触发（dispatch 会 startup_failure）。
+// 直接发评论既少一个工作流，也不再依赖任何策略白名单。
+func (s *session) thank(pr *github.PullRequest, sha string) {
+	body, err := thanksBody(sha)
+	if err != nil {
+		logger.Errorf("PR #%d: %s", pr.GetNumber(), err)
+		return
+	}
+	if _, _, err := s.client.Issues.CreateComment(githubContext, s.owner, s.repo, pr.GetNumber(), &github.IssueComment{Body: &body}); err != nil {
+		logger.Errorf("PR #%d: post thank-you comment failed: %s", pr.GetNumber(), err)
+	}
 }
 
 // audit 在 PR 上留下审计评论：判定原因、PR head、写入 main 的提交。

@@ -15,8 +15,9 @@
 //     artifact 只能由本仓库 workflow 产生，贡献者无法伪造；评论、PR 正文一律不采信。
 //   - 合并内容由可信侧重建：从 origin/main 重新解析列表，插入或删除一行后写回，
 //     不复制 PR 的字节（行尾、空行、BOM 都不会进入 main）。
-//   - 先 push 成功，再评论、关闭 PR；整批结束后再 dispatch Stage 与 PR Thanks。
-//     用 GITHUB_TOKEN 推送不会触发 push 事件，因此主动 dispatch（workflow_dispatch 是官方例外）。
+//   - 先 push 成功，再评论、关闭 PR；整批结束后再 dispatch Stage。
+//     dispatch 只用于 Stage：用 GITHUB_TOKEN 推送不会触发 push 事件，而 workflow_dispatch
+//     是官方例外；感谢评论则直接在这里发（该仓事件策略不放行 pr-thanks 的 dispatch）。
 package main
 
 import (

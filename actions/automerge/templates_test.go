@@ -64,6 +64,39 @@ func TestMergeAuditBody(t *testing.T) {
 	})
 }
 
+func TestThanksBody(t *testing.T) {
+	t.Parallel()
+
+	// 文案必须与 pr-thanks.yml 里的同一句一致：人向合并与自动合并两种路径不能道谢道得不一样。
+	const greeting = "感谢你的贡献，思源有你更精彩！\nThank you for your contribution. SiYuan will be more wonderful with you!"
+
+	t.Run("with commit", func(t *testing.T) {
+		body, err := thanksBody("abc1234")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.HasPrefix(body, greeting+"\n\n") {
+			t.Fatalf("thanks body missing greeting:\n%s", body)
+		}
+		if !strings.Contains(body, "`abc1234`") {
+			t.Fatalf("thanks body missing commit:\n%s", body)
+		}
+		if strings.Count(body, "abc1234") != 2 {
+			t.Fatalf("commit should appear once per language:\n%s", body)
+		}
+	})
+
+	t.Run("without commit", func(t *testing.T) {
+		body, err := thanksBody("")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.TrimSpace(body) != greeting {
+			t.Fatalf("thanks body should be just the greeting when commit is unknown:\n%q", body)
+		}
+	})
+}
+
 func TestEscalateBody(t *testing.T) {
 	t.Parallel()
 
