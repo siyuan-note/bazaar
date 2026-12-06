@@ -3,7 +3,12 @@ name: PR Check
 # REF https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#pull_request_target
 #
 # 触发：
-# - pull_request_target：PR 打开 / 同步 / 重开 / 打 Check 标签时检查
+# - pull_request_target：PR 转为 ready / 同步 / 重开 / 打 Check 标签时检查
+#   草稿默认不检查（与 select / close_stale 同为「只处理非草稿」的不变式）：
+#   draft 阶段没有检查结论，也就不会出现「检查通过但 automerge 拒 draft」的僵局；
+#   作者点 Ready for review 时才跑第一次检查，随后照常产出意图并请求审查。
+#   例外：维护者打 Check 标签是对「现在就跑一次」的显式要求，草稿也照跑（仍受 ci-skip 优先）。
+#   草稿上的检查即使通过也只留在评论与标签里：automerge 拒 draft，不会写入 main。
 # - schedule / workflow_dispatch：复检开放中非 ci-passed 的 PR（作者常只改包仓库 Release；亦覆盖尚无 CI 标签者）
 #   schedule 按评论 meta 指纹变更 / 退避到期筛选；workflow_dispatch 强制全选（仍受 SELECT_LIMIT）
 #   select 顺带关闭开立超过 30 天且仍为下列之一的 PR（先评论再关；ci-skip 除外）：
@@ -11,12 +16,15 @@ name: PR Check
 #   - 同时带 ci-passed 与 manual-review（维护者已要求修改，作者未跟进）
 #
 # 标签：
-# - Check：维护者打标以立即重跑本检查（本 run 结束时一定会去掉，即使分析失败、跳过或未产出报告；后续成功发布的检查也会清掉残留的 Check）
+# - Check：维护者打标以立即重跑本检查，草稿也可用（本 run 结束时一定会去掉，即使分析失败、跳过或未产出报告；后续成功发布的检查也会清掉残留的 Check）
 # - ci-skip：维护者打标则跳过检查（与 Check 同时存在时以 ci-skip 为准）；亦跳过超龄自动关闭
 on:
   pull_request_target:
     types:
+      # opened / synchronize / reopened：草稿会被 prepare 过滤，ready_for_review 才是首次可查的时机
+      # labeled：仅 Check 触发，且可绕过草稿过滤（见 prepare 的准入说明）
       - opened
+      - ready_for_review
       - synchronize
       - reopened
       - labeled
@@ -45,6 +53,11 @@ concurrency:
 
 jobs:
   # 产出待检 PR 矩阵：事件 PR 一条，或定时/手动筛选开放非 ci-passed
+  #
+  # 事件路径的准入：
+  # - 打 Check 标签：维护者显式要求现在就跑，绕过草稿过滤
+  # - 其余事件（opened / ready_for_review / synchronize / reopened）：草稿不检查
+  # - ci-skip 始终优先（与 Check 同时存在时也不跑）
   prepare:
     if: |
       github.repository == 'siyuan-note/bazaar' && github.ref == 'refs/heads/main' &&
@@ -52,7 +65,10 @@ jobs:
         (
           github.event_name == 'pull_request_target' &&
           !contains(toJSON(github.event.pull_request.labels.*.name), '"ci-skip"') &&
-          (github.event.action != 'labeled' || github.event.label.name == 'Check')
+          (
+            (github.event.action == 'labeled' && github.event.label.name == 'Check') ||
+            (github.event.action != 'labeled' && github.event.pull_request.draft == false)
+          )
         ) ||
         github.event_name == 'schedule' ||
         github.event_name == 'workflow_dispatch'
