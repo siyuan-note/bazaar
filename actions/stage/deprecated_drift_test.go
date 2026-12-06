@@ -11,6 +11,7 @@
 package main
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
 	"slices"
@@ -41,6 +42,33 @@ func deprecatedFixture() *util.DeprecatedRegistry {
 				Alternatives: []string{"alice/two"},
 			},
 		},
+	}
+}
+
+// TestStageFilesSurviveStructRoundTrip 守卫漂移检测的前提：真实索引解析回结构体再序列化后
+// 必须逐字节复原。若 StageRepo 缺少 JSON 里的某个字段，往返会丢数据，漂移检测就会永久误报，
+// 每小时重建一次索引。
+func TestStageFilesSurviveStructRoundTrip(t *testing.T) {
+	root := bazaarRoot(t)
+	for _, name := range stageJSONFiles {
+		t.Run(name, func(t *testing.T) {
+			raw, err := os.ReadFile(filepath.Join(root, "stage", name))
+			if err != nil {
+				t.Fatal(err)
+			}
+			parsed, err := util.ParseStageFile(raw)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := util.MarshalSortedIndentedJSON(parsed)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want := normalizeNewlinesBytes(raw)
+			if !bytes.Equal(got, want) {
+				t.Fatalf("struct round trip changed %s: got %d bytes, want %d; a field is missing from util.StageRepo", name, len(got), len(want))
+			}
+		})
 	}
 }
 
@@ -170,9 +198,14 @@ func TestAddDeprecatedDriftJobs(t *testing.T) {
 		t.Fatal("an existing job must not be replaced")
 	}
 
-	// 无漂移时不产生 job。
+	// 索引与注册表一致时不产生 job。
+	consistent := driftFixture(t)
+	registry := deprecatedFixture()
+	if err := applyDeprecatedRegistry(consistent, []rules.PackageType{rules.TypePlugin}, registry); err != nil {
+		t.Fatal(err)
+	}
 	clean := make(stageJobs)
-	addDeprecatedDriftJobs(root, clean, nil, reposByType)
+	addDeprecatedDriftJobs(consistent, clean, registry, reposByType)
 	if len(clean) != 0 {
 		t.Fatalf("jobs=%#v, want empty", clean)
 	}

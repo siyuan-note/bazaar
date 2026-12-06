@@ -47,8 +47,8 @@ func (s *session) escalate(pr *github.PullRequest, verdict reason) {
 	if len(logins) == 0 {
 		logger.Errorf("PR #%d needs manual review (%s) but BAZAAR_REVIEWERS is empty", number, verdict)
 	}
-	nothing := util.RequestReviewers(githubContext, s.client, s.owner, s.repo, pr, logins)
-	s.postEscalationComment(pr, verdict, nothing.Notified())
+	request := util.RequestReviewers(githubContext, s.client, s.owner, s.repo, pr, logins)
+	s.postEscalationComment(pr, verdict, request.Notified())
 }
 
 // postEscalationComment 说明该 PR 检查已通过但未自动合并的原因；notified 决定能否说「已转给维护者」。
