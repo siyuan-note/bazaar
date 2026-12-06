@@ -11,7 +11,6 @@
 package main
 
 import (
-	"fmt"
 	"os"
 	"strings"
 
@@ -54,24 +53,17 @@ func (s *session) escalate(pr *github.PullRequest, verdict reason) {
 }
 
 // postEscalationComment 说明该 PR 检查已通过但未自动合并的原因。
+// 文案固定部分在 escalate.md.tpl，这里只传会变的值。
 func (s *session) postEscalationComment(pr *github.PullRequest, verdict reason) {
 	number := pr.GetNumber()
-	var b strings.Builder
-	fmt.Fprintf(&b, "%s %s -->\n", escalateCommentMarker, pr.GetHead().GetSHA())
-	b.WriteString("### 已转人工审查 / Sent for manual review\n\n")
-	b.WriteString("本 PR 通过了检查，但当前不满足自动合并条件，已转给维护者审阅。\n\n")
-	b.WriteString("This PR passed the checks but doesn't meet the automerge conditions right now, so it has been sent to maintainers for review.\n\n")
-	fmt.Fprintf(&b, "- 原因 / Reason: `%s`\n", verdict)
-	b.WriteString("- 规则版本 / Rules: `" + automergeRuleTag + "`\n")
-	body := b.String()
+	body, err := escalateBody(pr, verdict)
+	if err != nil {
+		logger.Errorf("PR #%d: %s", number, err)
+		return
+	}
 	if _, _, err := s.client.Issues.CreateComment(githubContext, s.owner, s.repo, number, &github.IssueComment{Body: &body}); err != nil {
 		logger.Errorf("PR #%d: post escalation comment failed: %s", number, err)
 	}
-}
-
-// requestReviewers 按 BAZAAR_REVIEWERS 请求审查，跳过 PR 作者与已请求者。
-func (s *session) requestReviewers(pr *github.PullRequest) {
-	util.RequestReviewers(githubContext, s.client, s.owner, s.repo, pr, util.ParseLoginList(BAZAAR_REVIEWERS))
 }
 
 // alreadyEscalated 判断该 head SHA 是否已经发过退回人工的评论。

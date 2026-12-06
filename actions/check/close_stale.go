@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/google/go-github/v89/github"
+	"github.com/siyuan-note/bazaar/actions/util"
 )
 
 const (
@@ -79,7 +80,7 @@ func closeStalePRs(ctx context.Context, client *github.Client, owner, repo strin
 	if len(prs) == 0 {
 		return prs
 	}
-	tmpl, err := template.New("close-stale.md.tpl").Parse(closeStaleTemplateText)
+	tmpl, err := template.New("close-stale.md.tpl").Parse(util.NormalizeNewlines(closeStaleTemplateText))
 	if err != nil {
 		logger.Errorf("parse close-stale template failed: %s", err)
 		return prs

@@ -11,6 +11,7 @@
 package main
 
 import (
+	"encoding/json"
 	"os"
 	"strings"
 
@@ -31,7 +32,7 @@ func writeMergeIntent(checkResult *CheckResult, plans []typeCheckPlan) error {
 	if intent == nil {
 		return nil
 	}
-	data, err := util.MarshalMergeIntent(intent)
+	data, err := json.Marshal(intent)
 	if err != nil {
 		return err
 	}

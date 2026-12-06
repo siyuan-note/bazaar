@@ -152,7 +152,7 @@ func parseCheckResultTemplate(ctx context.Context) (*template.Template, error) {
 			return bazaarDocURL(bazaarHeadSHA, file, anchor)
 		},
 		"installPageURL": installPageURL,
-	}).Parse(checkResultTemplateText)
+	}).Parse(util.NormalizeNewlines(checkResultTemplateText))
 }
 
 // typeCheckPlan 单类型 diff 与后续包检查所需上下文。
@@ -380,7 +380,7 @@ func publishResult(checkResult *CheckResult, expectedTypes Set, title string) {
 func seedRateHeaderBaselines() {
 	ctx, cancel := context.WithTimeout(githubContext, 10*time.Second)
 	defer cancel()
-	owner, repo, ok := splitOwnerRepo(GITHUB_REPOSITORY)
+	owner, repo, ok := util.SplitOwnerRepo(GITHUB_REPOSITORY)
 	if !ok {
 		logger.Errorf("seed rate header baselines skipped: invalid GITHUB_REPOSITORY %q", GITHUB_REPOSITORY)
 		return

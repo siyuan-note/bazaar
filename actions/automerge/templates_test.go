@@ -1,0 +1,89 @@
+// SiYuan community bazaar.
+// Copyright (c) 2021-present, b3log.org
+//
+// Bazaar is licensed under Mulan PSL v2.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//         http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+package main
+
+import (
+	"strings"
+	"testing"
+)
+
+func TestMergeAuditBody(t *testing.T) {
+	t.Parallel()
+
+	t.Run("merged", func(t *testing.T) {
+		body, err := mergeAuditBody(false, addIntent("alice/new", "new"), "abc1234", reasonAdd)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, want := range []string{
+			auditCommentMarker,
+			"### 已自动合并 / Merged automatically",
+			"- 判定 / Decision: `add`",
+			"- 规则版本 / Rules: `" + automergeRuleTag + "`",
+			"- PR head: `" + testHeadSHA + "`",
+			"- 合并提交 / Commit: `abc1234`",
+			"- `plugin`: `alice/new`",
+			"如需撤销",
+		} {
+			if !strings.Contains(body, want) {
+				t.Fatalf("merged body missing %q:\n%s", want, body)
+			}
+		}
+		if strings.Contains(body, "预演") {
+			t.Fatalf("merged body must not mention dry run:\n%s", body)
+		}
+	})
+
+	t.Run("dry run without commit", func(t *testing.T) {
+		body, err := mergeAuditBody(true, delistIntent("alice/a", "alice/b"), "", reasonDelist)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, want := range []string{
+			"### 自动合并预演 / Automerge dry run",
+			"未写入 `main`",
+			"- `plugin`: `alice/a`",
+			"- `plugin`: `alice/b`",
+		} {
+			if !strings.Contains(body, want) {
+				t.Fatalf("dry-run body missing %q:\n%s", want, body)
+			}
+		}
+		// 没有提交时不应出现空的 Commit 行。
+		if strings.Contains(body, "合并提交") {
+			t.Fatalf("dry-run body must omit the commit line:\n%s", body)
+		}
+	})
+}
+
+func TestEscalateBody(t *testing.T) {
+	t.Parallel()
+
+	pr := testPR(100, "alice", testHeadSHA)
+	body, err := escalateBody(pr, reasonAddNameOccupied)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		escalateCommentMarker + " " + testHeadSHA + " -->",
+		"### 已转人工审查 / Sent for manual review",
+		"- 原因 / Reason: `add-name-occupied`",
+		"- 规则版本 / Rules: `" + automergeRuleTag + "`",
+	} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("escalation body missing %q:\n%s", want, body)
+		}
+	}
+	// 去重标记必须能被 alreadyEscalated 的匹配方式原样找到。
+	if !strings.Contains(body, escalateCommentMarker+" "+testHeadSHA) {
+		t.Fatalf("escalation body lost the dedupe marker:\n%s", body)
+	}
+}

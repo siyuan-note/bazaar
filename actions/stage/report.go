@@ -32,7 +32,13 @@ import (
 //go:embed stage-fail.md.tpl
 var stageFailTemplateText string
 
-var stageFailTemplate = template.Must(parseStageFailTemplate())
+//go:embed stage-fail-close.md.tpl
+var stageFailCloseTemplateText string
+
+var (
+	stageFailTemplate      = template.Must(parseStageFailTemplate())
+	stageFailCloseTemplate = template.Must(template.New("stage-fail-close.md.tpl").Parse(util.NormalizeNewlines(stageFailCloseTemplateText)))
+)
 
 // Stage 失败 Issue 标签，便于按仓检索与同步。
 const stageFailLabel = "stage-fail"
@@ -63,11 +69,27 @@ const (
 type stageFailCloseReason int
 
 const (
-	stageFailClosePass stageFailCloseReason = iota // 本轮成功重新入库
-	stageFailCloseSkip                             // 本轮校验通过且 hash 未变
-	stageFailCloseDuplicate                        // 同仓重复 Issue
-	stageFailCloseDelisted                         // 已不在任一 *s.txt（下架或换维护者旧仓）
+	stageFailClosePass      stageFailCloseReason = iota // 本轮成功重新入库
+	stageFailCloseSkip                                  // 本轮校验通过且 hash 未变
+	stageFailCloseDuplicate                             // 同仓重复 Issue
+	stageFailCloseDelisted                              // 已不在任一 *s.txt（下架或换维护者旧仓）
 )
+
+// key 是模板分支使用的稳定标识；新增原因时必须同步 stage-fail-close.md.tpl。
+func (r stageFailCloseReason) key() string {
+	switch r {
+	case stageFailClosePass:
+		return "pass"
+	case stageFailCloseSkip:
+		return "skip"
+	case stageFailCloseDuplicate:
+		return "duplicate"
+	case stageFailCloseDelisted:
+		return "delisted"
+	default:
+		return ""
+	}
+}
 
 // stageReport 单仓本轮 Stage 结果，供失败同步到按仓独立 Issue。
 type stageReport struct {
@@ -178,7 +200,7 @@ func parseStageFailTemplate() (*template.Template, error) {
 		"issueIndex": formatStageIssueIndex,
 		"repoURL":    util.GitHubRepoURL,
 		"repoOwner":  stageFailRepoOwner,
-	}).Parse(stageFailTemplateText)
+	}).Parse(util.NormalizeNewlines(stageFailTemplateText))
 }
 
 // stageFailIssueView 为 stage-fail.md.tpl 的渲染数据。
@@ -297,35 +319,31 @@ func listOpenStageFailIssues(ctx context.Context, client *github.Client, owner, 
 }
 
 // stageFailCloseComment 生成关闭 Issue 前的说明评论（中英双语）。
-func stageFailCloseComment(reason stageFailCloseReason) string {
-	var zh, en string
-	switch reason {
-	case stageFailClosePass:
-		zh = "本轮 Stage 已成功重新索引该包，问题已修复，因此关闭本 Issue。"
-		en = "This package was successfully re-indexed in this Stage run, so this issue is being closed as fixed."
-	case stageFailCloseSkip:
-		zh = "本轮 Stage 已能正常获取该包的 Latest Release，且入库内容未变化（package hash 未变），视为已恢复，因此关闭本 Issue。"
-		en = "This Stage run could fetch the package's Latest Release successfully, and the staged content is unchanged (package hash unchanged), so this issue is being closed as recovered."
-	case stageFailCloseDuplicate:
-		zh = "关闭重复的 stage-fail Issue；请以同仓库的主 Issue 为准。"
-		en = "Closing a duplicate stage-fail issue; please follow the primary issue for this repository."
-	case stageFailCloseDelisted:
-		zh = "该仓库已不在集市包列表中（已下架或更换维护者），因此关闭本 Issue。"
-		en = "This repository is no longer in the bazaar package lists (delisted or maintainer changed), so this issue is being closed."
-	default:
-		zh = "本轮 Stage 已确认该包无需继续跟踪，因此关闭本 Issue。"
-		en = "This Stage run confirmed the package no longer needs tracking, so this issue is being closed."
+// 固定文案在 stage-fail-close.md.tpl；这里只传关闭原因、被检查的 Release 与工作流日志地址。
+func stageFailCloseComment(reason stageFailCloseReason, release util.LatestRelease) string {
+	var buf bytes.Buffer
+	err := stageFailCloseTemplate.Execute(&buf, struct {
+		Reason         string
+		ReleaseTag     string
+		ReleaseURL     string
+		WorkflowRunURL string
+	}{
+		Reason:         reason.key(),
+		ReleaseTag:     release.Tag,
+		ReleaseURL:     release.URL,
+		WorkflowRunURL: workflowRunURL(),
+	})
+	if err != nil {
+		logger.Errorf("render stage-fail close comment failed: %s", err)
+		return ""
 	}
-	body := zh + "\n\n" + en
-	if runURL := workflowRunURL(); runURL != "" {
-		body += "\n\n工作流日志 / Workflow log: " + runURL
-	}
-	return body
+	return buf.String()
 }
 
 // closeStageFailIssue 先评论关闭原因，再将 Issue 设为 closed。
-func closeStageFailIssue(ctx context.Context, client *github.Client, owner, repo string, number int, reason stageFailCloseReason) error {
-	comment := stageFailCloseComment(reason)
+// release 为本次判定的 Release；duplicate / delisted 没有对应 Release 时留空即可。
+func closeStageFailIssue(ctx context.Context, client *github.Client, owner, repo string, number int, reason stageFailCloseReason, release util.LatestRelease) error {
+	comment := stageFailCloseComment(reason, release)
 	_, _, err := client.Issues.CreateComment(ctx, owner, repo, number, &github.IssueComment{Body: &comment})
 	if err != nil {
 		return fmt.Errorf("comment before close: %w", err)
@@ -384,9 +402,9 @@ func syncStageFailReports(ctx context.Context, client *github.Client, reports []
 		issuesByRepo[issue.OwnerRepo] = append(issuesByRepo[issue.OwnerRepo], issue)
 	}
 
-	closeRepoIssues := func(ownerRepo string, reason stageFailCloseReason) error {
+	closeRepoIssues := func(ownerRepo string, reason stageFailCloseReason, release util.LatestRelease) error {
 		for _, issue := range issuesByRepo[ownerRepo] {
-			if err := closeStageFailIssue(ctx, client, owner, repo, issue.Number, reason); err != nil {
+			if err := closeStageFailIssue(ctx, client, owner, repo, issue.Number, reason, release); err != nil {
 				if util.IsGitHubRateLimit(err) {
 					return fmt.Errorf("close issue #%d for [%s]: GitHub API rate limited, stop syncing remaining issues: %w", issue.Number, ownerRepo, err)
 				}
@@ -403,12 +421,13 @@ func syncStageFailReports(ctx context.Context, client *github.Client, reports []
 		switch r.Kind {
 		case stageReportSkip:
 			skipped++
-			if err := closeRepoIssues(r.OwnerRepo, stageFailCloseSkip); err != nil {
+			// hash 未变时同样带 Release 链接：作者能直接确认是哪个版本已入库。
+			if err := closeRepoIssues(r.OwnerRepo, stageFailCloseSkip, r.Release); err != nil {
 				return err
 			}
 		case stageReportPass:
 			passCount++
-			if err := closeRepoIssues(r.OwnerRepo, stageFailClosePass); err != nil {
+			if err := closeRepoIssues(r.OwnerRepo, stageFailClosePass, r.Release); err != nil {
 				return err
 			}
 		case stageReportFail:
@@ -460,7 +479,7 @@ func syncStageFailReports(ctx context.Context, client *github.Client, reports []
 				logger.Infof("updated stage-fail issue #%d for [%s]", primary.Number, r.OwnerRepo)
 			}
 			for _, issue := range issues[1:] {
-				if err := closeStageFailIssue(ctx, client, owner, repo, issue.Number, stageFailCloseDuplicate); err != nil {
+				if err := closeStageFailIssue(ctx, client, owner, repo, issue.Number, stageFailCloseDuplicate, util.LatestRelease{}); err != nil {
 					if util.IsGitHubRateLimit(err) {
 						return fmt.Errorf("close duplicate issue #%d for [%s]: GitHub API rate limited, stop syncing remaining issues: %w", issue.Number, r.OwnerRepo, err)
 					}
@@ -472,7 +491,7 @@ func syncStageFailReports(ctx context.Context, client *github.Client, reports []
 		}
 	}
 	for _, ownerRepo := range stageFailDelistedRepos(issuesByRepo, listed) {
-		if err := closeRepoIssues(ownerRepo, stageFailCloseDelisted); err != nil {
+		if err := closeRepoIssues(ownerRepo, stageFailCloseDelisted, util.LatestRelease{}); err != nil {
 			return err
 		}
 		delisted++

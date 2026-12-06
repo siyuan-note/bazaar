@@ -77,7 +77,7 @@ func main() {
 	githubContext, stop = signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	owner, repo, ok := splitRepo(GITHUB_REPOSITORY)
+	owner, repo, ok := util.SplitOwnerRepo(GITHUB_REPOSITORY)
 	if !ok {
 		logger.Fatalf("invalid GITHUB_REPOSITORY %q", GITHUB_REPOSITORY)
 	}
@@ -193,10 +193,6 @@ func listFilesFor(intent *util.MergeIntent) []string {
 		files = append(files, name)
 	}
 	return files
-}
-
-func splitRepo(full string) (owner, repo string, ok bool) {
-	return util.SplitOwnerRepo(full)
 }
 
 func envOr(name, fallback string) string {

@@ -102,11 +102,6 @@ func ValidateMergeIntent(m *MergeIntent) error {
 	return nil
 }
 
-// MarshalMergeIntent 序列化意图文件（紧凑 JSON，供 artifact 使用）。
-func MarshalMergeIntent(m *MergeIntent) ([]byte, error) {
-	return json.Marshal(m)
-}
-
 // ParseMergeIntent 解析意图文件内容。
 func ParseMergeIntent(data []byte) (*MergeIntent, error) {
 	var m MergeIntent

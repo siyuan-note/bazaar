@@ -15,12 +15,14 @@ import (
 	_ "embed"
 	"strings"
 	"text/template"
+
+	"github.com/siyuan-note/bazaar/actions/util"
 )
 
 //go:embed flow-error.md.tpl
 var flowErrorTemplateText string
 
-var flowErrorTemplate = template.Must(template.New("flow-error.md.tpl").Parse(flowErrorTemplateText))
+var flowErrorTemplate = template.Must(template.New("flow-error.md.tpl").Parse(util.NormalizeNewlines(flowErrorTemplateText)))
 
 // flowRepoGroup 流程错误模板中按列表文件分组的仓库。
 type flowRepoGroup struct {

@@ -72,13 +72,13 @@ func runSelect() {
 	}
 	seedRateHeaderBaselines()
 
-	owner, repo, ok := splitOwnerRepo(GITHUB_REPOSITORY)
+	owner, repo, ok := util.SplitOwnerRepo(GITHUB_REPOSITORY)
 	if !ok {
 		logger.Fatalf("invalid GITHUB_REPOSITORY %q", GITHUB_REPOSITORY)
 	}
 
-	forceAll := envTruthy("SELECT_FORCE_ALL")
-	limit := envIntDefault("SELECT_LIMIT", selectPRLimitDefault)
+	forceAll := util.IsTruthy(os.Getenv("SELECT_FORCE_ALL"))
+	limit := util.EnvIntDefault("SELECT_LIMIT", selectPRLimitDefault)
 	now := time.Now().UTC()
 
 	prs, err := listOpenPRsForSelect(githubContext, githubRepoClient, owner, repo)
@@ -120,23 +120,6 @@ func runSelect() {
 	logger.Infof("%s", util.FormatRateHeaderObservation("PAT", patRateObs))
 	logger.Infof("%s", util.FormatRateHeaderObservation("GITHUB_TOKEN", repoRateObs))
 	logger.Infof("PR Check select completed: %d PRs", len(include))
-}
-
-func envTruthy(key string) bool {
-	return util.IsTruthy(os.Getenv(key))
-}
-
-func envIntDefault(key string, defaultVal int) int {
-	if s := os.Getenv(key); s != "" {
-		if n, err := strconv.Atoi(s); err == nil && n > 0 {
-			return n
-		}
-	}
-	return defaultVal
-}
-
-func splitOwnerRepo(s string) (owner, repo string, ok bool) {
-	return util.SplitOwnerRepo(s)
 }
 
 // listOpenPRsForSelect 列出开放中、非草稿、无 ci-skip，且需参与复检或超龄关闭的 PR：

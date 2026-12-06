@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/google/go-github/v89/github"
+	"github.com/siyuan-note/bazaar/actions/util"
 )
 
 func TestStaleCloseReason(t *testing.T) {
@@ -122,7 +123,7 @@ func TestStaleCloseReason(t *testing.T) {
 }
 
 func TestCloseStaleTemplate(t *testing.T) {
-	tmpl, err := template.New("close-stale.md.tpl").Parse(closeStaleTemplateText)
+	tmpl, err := template.New("close-stale.md.tpl").Parse(util.NormalizeNewlines(closeStaleTemplateText))
 	if err != nil {
 		t.Fatal(err)
 	}

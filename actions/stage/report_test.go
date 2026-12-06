@@ -172,22 +172,28 @@ func TestStageFailCloseComment(t *testing.T) {
 	})
 
 	tests := []struct {
-		reason stageFailCloseReason
-		want   []string
+		reason  stageFailCloseReason
+		release util.LatestRelease
+		want    []string
+		absent  []string
 	}{
 		{
-			reason: stageFailClosePass,
+			reason:  stageFailClosePass,
+			release: util.LatestRelease{Tag: "v1.2.3", URL: "https://github.com/alice/plugin/releases/tag/v1.2.3"},
 			want: []string{
 				"已成功重新索引该包",
 				"successfully re-indexed",
+				"检查的 Release / Checked release: [v1.2.3](https://github.com/alice/plugin/releases/tag/v1.2.3)",
 				"工作流日志 / Workflow log: https://github.com/siyuan-note/bazaar/actions/runs/123",
 			},
 		},
 		{
-			reason: stageFailCloseSkip,
+			reason:  stageFailCloseSkip,
+			release: util.LatestRelease{Tag: "v1.2.3", URL: "https://github.com/alice/plugin/releases/tag/v1.2.3"},
 			want: []string{
 				"package hash 未变",
 				"package hash unchanged",
+				"检查的 Release / Checked release: [v1.2.3](https://github.com/alice/plugin/releases/tag/v1.2.3)",
 				"工作流日志 / Workflow log: https://github.com/siyuan-note/bazaar/actions/runs/123",
 			},
 		},
@@ -197,6 +203,8 @@ func TestStageFailCloseComment(t *testing.T) {
 				"重复的 stage-fail Issue",
 				"duplicate stage-fail issue",
 			},
+			// 没有对应 Release 时不得渲染空的 Release 行。
+			absent: []string{"检查的 Release"},
 		},
 		{
 			reason: stageFailCloseDelisted,
@@ -204,13 +212,19 @@ func TestStageFailCloseComment(t *testing.T) {
 				"已不在集市包列表中",
 				"no longer in the bazaar package lists",
 			},
+			absent: []string{"检查的 Release"},
 		},
 	}
 	for _, tt := range tests {
-		body := stageFailCloseComment(tt.reason)
+		body := stageFailCloseComment(tt.reason, tt.release)
 		for _, want := range tt.want {
 			if !strings.Contains(body, want) {
 				t.Fatalf("reason %d missing %q\nbody:\n%s", tt.reason, want, body)
+			}
+		}
+		for _, absent := range tt.absent {
+			if strings.Contains(body, absent) {
+				t.Fatalf("reason %d must not contain %q\nbody:\n%s", tt.reason, absent, body)
 			}
 		}
 	}

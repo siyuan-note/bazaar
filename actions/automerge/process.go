@@ -12,7 +12,6 @@ package main
 
 import (
 	"errors"
-	"fmt"
 	"strconv"
 	"strings"
 	"time"
@@ -174,33 +173,13 @@ func (s *session) finish(pr *github.PullRequest, intent *util.MergeIntent, sha s
 }
 
 // audit 在 PR 上留下审计评论：判定原因、PR head、写入 main 的提交。
+// 文案固定部分在 merge-audit.md.tpl，这里只传会变的值。
 func (s *session) audit(pr *github.PullRequest, intent *util.MergeIntent, sha string, verdict reason, dryRun bool) {
-	var b strings.Builder
-	b.WriteString(auditCommentMarker)
-	b.WriteString("\n")
-	if dryRun {
-		b.WriteString("### 自动合并预演 / Automerge dry run\n\n")
-	} else {
-		b.WriteString("### 已自动合并 / Merged automatically\n\n")
+	body, err := mergeAuditBody(dryRun, intent, sha, verdict)
+	if err != nil {
+		logger.Errorf("PR #%d: %s", pr.GetNumber(), err)
+		return
 	}
-	fmt.Fprintf(&b, "- 判定 / Decision: `%s`\n", verdict)
-	fmt.Fprintf(&b, "- 规则版本 / Rules: `%s`\n", automergeRuleTag)
-	fmt.Fprintf(&b, "- PR head: `%s`\n", intent.HeadSHA)
-	if sha != "" {
-		fmt.Fprintf(&b, "- 合并提交 / Commit: `%s`\n", sha)
-	}
-	b.WriteString("\n")
-	for _, entry := range intent.Entries {
-		fmt.Fprintf(&b, "- `%s`: `%s`\n", entry.Type, entry.Repo)
-	}
-	b.WriteString("\n")
-	if dryRun {
-		b.WriteString("本 PR 满足自动合并条件，但当前为预演模式，未写入 `main`。\n\nThis PR meets the automerge conditions, but this run was a dry run — nothing was written to `main`.\n")
-	} else {
-		b.WriteString("本 PR 属于「已上架作者新增自己的包 / 下架自己的包」，检查通过后由工作流直接写入 `main`，未经过人工审阅。索引随后会自动重建；如需撤销，请提一个下架 PR 或由维护者 revert 该提交。\n\n")
-		b.WriteString("This PR adds or delists packages owned by an already-listed author. It was written to `main` by a workflow after checks passed, without manual review. The index rebuilds automatically; to undo, open a delisting PR or ask a maintainer to revert the commit.\n")
-	}
-	body := b.String()
 	if _, _, err := s.client.Issues.CreateComment(githubContext, s.owner, s.repo, pr.GetNumber(), &github.IssueComment{Body: &body}); err != nil {
 		logger.Errorf("PR #%d: post audit comment failed: %s", pr.GetNumber(), err)
 	}

@@ -54,10 +54,6 @@ func stageModeFromEnv() string {
 	}
 }
 
-func stageBeforeSHAFromEnv() string {
-	return strings.TrimSpace(os.Getenv("STAGE_BEFORE_SHA"))
-}
-
 // isZeroGitSHA 判断是否为 GitHub 对「新 ref 首次 push」使用的全零占位 SHA。
 func isZeroGitSHA(sha string) bool {
 	return strings.Trim(sha, "0") == ""
@@ -151,7 +147,7 @@ func resolveStageJobs(ctx context.Context, repoRoot string, reposByType map[rule
 		return buildFullStageJobs(reposByType), stageModeFull
 	}
 
-	beforeSHA := stageBeforeSHAFromEnv()
+	beforeSHA := strings.TrimSpace(os.Getenv("STAGE_BEFORE_SHA"))
 	if isZeroGitSHA(beforeSHA) {
 		logger.Errorf("stage mode incremental requested but STAGE_BEFORE_SHA empty/zero; falling back to full")
 		return buildFullStageJobs(reposByType), stageModeFull

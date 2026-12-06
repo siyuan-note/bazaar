@@ -20,7 +20,6 @@ import (
 	"os/signal"
 	"path/filepath"
 	"slices"
-	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -66,7 +65,7 @@ var (
 	BAZAAR_ROOT_PATH = "."                       // bazaar 仓库根目录（stage 工作区）
 	PAT              = os.Getenv("PAT")          // 个人访问令牌（跨仓 Release / repoStats）
 	GITHUB_TOKEN     = os.Getenv("GITHUB_TOKEN") // Actions 令牌（本仓 Stage 失败 Issue）
-	STAGE_POOL_SIZE  = envIntDefault("STAGE_POOL_SIZE", 80)
+	STAGE_POOL_SIZE  = util.EnvIntDefault("STAGE_POOL_SIZE", 80)
 
 	REQUEST_TIMEOUT = 30 * time.Second // 请求超时时间
 
@@ -77,15 +76,6 @@ var (
 	patRateObs       *util.RateHeaderObserver
 	repoRateObs      *util.RateHeaderObserver
 )
-
-func envIntDefault(key string, defaultVal int) int {
-	if s := os.Getenv(key); s != "" {
-		if n, err := strconv.Atoi(s); err == nil && n > 0 {
-			return n
-		}
-	}
-	return defaultVal
-}
 
 func main() {
 	logger.Infof("Stage started")

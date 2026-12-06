@@ -12,6 +12,7 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -36,18 +37,8 @@ const (
 // 并从其中的 HTML 注释读取调度 meta。若不校验作者，贡献者只要自己发一条带标记的评论，
 // 就能让机器人改写它，或用伪造的 next_due_at 操纵复检时机。因此只接受本流程自身的身份：
 // GITHUB_TOKEN 创建评论时恒为 github-actions[bot]；回退到 PAT 时可显式配置 BAZAAR_CHECK_BOT_LOGINS。
-var checkCommentBotLogins = util.ParseLoginList(firstNonEmpty(
-	os.Getenv("BAZAAR_CHECK_BOT_LOGINS"), "github-actions[bot]"))
-
-// firstNonEmpty 返回第一个非空字符串。
-func firstNonEmpty(values ...string) string {
-	for _, v := range values {
-		if strings.TrimSpace(v) != "" {
-			return v
-		}
-	}
-	return ""
-}
+var checkCommentBotLogins = util.ParseLoginList(cmp.Or(
+	strings.TrimSpace(os.Getenv("BAZAAR_CHECK_BOT_LOGINS")), "github-actions[bot]"))
 
 // isTrustedCheckCommentAuthor 判断评论是否由本流程自身的身份发布。
 func isTrustedCheckCommentAuthor(c *github.IssueComment) bool {
