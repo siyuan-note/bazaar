@@ -108,7 +108,12 @@ func RequestReviewers(ctx context.Context, client *github.Client, owner, repo st
 	fresh, pending := planReviewRequest(logins, pr.GetUser().GetLogin(), already)
 	result.Pending = pending
 	if len(fresh) == 0 {
-		logger.Infof("PR #%d: reviewers already requested", number)
+		// 两种「没有可请求对象」的原因要分开记：名单里只有作者时，说「已经请求过」会误导排查。
+		if len(pending) > 0 {
+			logger.Infof("PR #%d: reviewers already requested: %v", number, pending)
+		} else {
+			logger.Infof("PR #%d: no reviewer left after excluding the PR author %q", number, pr.GetUser().GetLogin())
+		}
 		return result
 	}
 	if _, _, err := client.PullRequests.RequestReviewers(ctx, owner, repo, number,
