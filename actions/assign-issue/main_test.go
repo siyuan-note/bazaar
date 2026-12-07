@@ -79,14 +79,25 @@ func TestPickMaintainers(t *testing.T) {
 func TestAssigneeCandidates(t *testing.T) {
 	t.Parallel()
 
-	t.Run("excludes author and existing assignees", func(t *testing.T) {
+	t.Run("keeps everyone when nobody is assigned yet", func(t *testing.T) {
 		t.Parallel()
 		got := assigneeCandidates(
 			[]string{"Alice", "bob", "carol", "dave"},
-			"alice",
+			map[string]struct{}{},
+		)
+		want := []string{"Alice", "bob", "carol", "dave"}
+		if !slices.Equal(got, want) {
+			t.Fatalf("assigneeCandidates = %v, want %v", got, want)
+		}
+	})
+
+	t.Run("drops already assigned logins case-insensitively", func(t *testing.T) {
+		t.Parallel()
+		got := assigneeCandidates(
+			[]string{"Alice", "bob", "carol", "dave"},
 			map[string]struct{}{"carol": {}},
 		)
-		want := []string{"bob", "dave"}
+		want := []string{"Alice", "bob", "dave"}
 		if !slices.Equal(got, want) {
 			t.Fatalf("assigneeCandidates = %v, want %v", got, want)
 		}
@@ -98,17 +109,9 @@ func TestAssigneeCandidates(t *testing.T) {
 		for i := 0; i < maxAssignees+2; i++ {
 			logins = append(logins, string(rune('a'+i)))
 		}
-		got := assigneeCandidates(logins, "", nil)
+		got := assigneeCandidates(logins, nil)
 		if len(got) != maxAssignees {
 			t.Fatalf("len(assigneeCandidates) = %d, want %d", len(got), maxAssignees)
-		}
-	})
-
-	t.Run("empty author does not exclude anyone", func(t *testing.T) {
-		t.Parallel()
-		got := assigneeCandidates([]string{"alice"}, "", nil)
-		if !slices.Equal(got, []string{"alice"}) {
-			t.Fatalf("assigneeCandidates = %v, want [alice]", got)
 		}
 	})
 }
@@ -171,7 +174,7 @@ func TestAssignMaintainers(t *testing.T) {
 		if err := assignMaintainers(ctx, newTestGitHubClient(t, mux), "o", "r", 7, []string{"author", "alice", "bob"}); err != nil {
 			t.Fatalf("assignMaintainers: %v", err)
 		}
-		want := []string{"alice", "bob"}
+		want := []string{"author", "alice", "bob"}
 		if !slices.Equal(posted, want) {
 			t.Fatalf("posted assignees = %v, want %v", posted, want)
 		}

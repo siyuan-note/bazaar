@@ -23,7 +23,7 @@ Stage 会为每个入库失败的包创建带 `stage-fail` 标签的 Issue，正
   - 带 stage-fail 标签
   - 已有 assignee（不覆盖人工指派）
 
-名单解析、跳过 author、去重与 10 人上限都是纯函数，便于单测。
+名单解析、去重与 10 人上限都是纯函数，便于单测。
 
 GitHub 限制：用 GITHUB_TOKEN 创建 Issue 不会触发 issues 事件（防递归规则）。
 其它工作流若用 GITHUB_TOKEN 创建 Issue，需要在创建后直接执行本 action
@@ -122,16 +122,16 @@ func hasLabel(issue *github.Issue, name string) bool {
 	return false
 }
 
-// assigneeCandidates 从名单里去掉 Issue 作者与已有 assignee，并截到 GitHub 的 10 人上限。
-// 已经指派过的用户不重复添加；author 为空时不做排除。
-func assigneeCandidates(logins []string, author string, existing map[string]struct{}) []string {
-	authorKey := strings.ToLower(strings.TrimSpace(author))
+// assigneeCandidates 从名单里去掉已有 assignee，并截到 GitHub 的 10 人上限。
+// 已经指派过的用户不重复添加。
+//
+// 不排除 Issue 作者：PR 请求审查时跳过作者是因为「自己审自己」无意义，而 Issue 的
+// 指派常落在维护者自己提的 Issue 上（维护者即名单成员），跳过作者会让它无人负责。
+// 作者若不是名单成员则本来就不在候选里；若是名单成员但非仓库协作者，由 422 回退跳过。
+func assigneeCandidates(logins []string, existing map[string]struct{}) []string {
 	out := make([]string, 0, min(len(logins), maxAssignees))
 	for _, login := range logins {
 		key := strings.ToLower(login)
-		if key != "" && key == authorKey {
-			continue
-		}
 		if _, ok := existing[key]; ok {
 			continue
 		}
@@ -193,9 +193,9 @@ func assignMaintainers(ctx context.Context, client *github.Client, owner, repo s
 		return nil
 	}
 
-	candidates := assigneeCandidates(logins, issue.GetUser().GetLogin(), existing)
+	candidates := assigneeCandidates(logins, existing)
 	if len(candidates) == 0 {
-		logger.Infof("skip assign: #%d has no candidate after excluding the author and existing assignees", number)
+		logger.Infof("skip assign: #%d has no candidate after excluding existing assignees", number)
 		return nil
 	}
 

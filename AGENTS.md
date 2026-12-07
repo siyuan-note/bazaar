@@ -75,8 +75,10 @@ Stage 侧有一条自愈不变式：增量与定时 heal 都把「列表」与�
 
 - 带 `stage-fail` 标签的 issue 不处理：那是 Stage 为单个包创建的 Issue，正文已 @ 包作者，再 assign 维护者只会制造重复通知
 - 已有 assignee 的 issue 不处理，不覆盖人工指派
+- 不跳过 issue 作者：维护者自己提的 issue 正是要 assign 给自己的；PR 那边「跳过作者」是因为自己审自己没意义，不适用于 issue
 - 名单里混入非仓库协作者时，整批指派失败会退回逐个添加，只跳过无效用户名
 - 单个 issue 最多 10 个 assignee（GitHub 限制），名单超出部分会被截断
+- 回填已有 issue 用手动触发（`workflow_dispatch` + `issue` 输入）：`issues` 事件不会为旧 issue 重放
 
 限制：用 `GITHUB_TOKEN` 创建 issue 不会触发 `issues` 事件（GitHub 防递归规则）。其它工作流若要用 `GITHUB_TOKEN` 创建需要指派的 issue，须在创建后直接执行同一 action（设置 `ISSUE_NUMBER` 后 `go run ./actions/assign-issue`），或改用 PAT 创建。
 

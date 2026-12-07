@@ -12,11 +12,19 @@ name: Assign Issue
 # 注意：用 GITHUB_TOKEN 创建的 Issue 不会触发 issues 事件（GitHub 的防递归规则）。
 # 其它工作流若用 GITHUB_TOKEN 创建 Issue，需要在创建后直接执行本 action
 # （设置 ISSUE_NUMBER 后 `go run ./actions/assign-issue`），或改用 PAT 创建。
+#
+# workflow_dispatch 用于回填已存在的 Issue（事件不会为旧 Issue 重放）。
 on:
   issues:
     types:
       - opened
       - reopened
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: '要指派维护者的 Issue 编号'
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -42,7 +50,7 @@ jobs:
       - name: Assign maintainers
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_NUMBER: ${{ github.event.inputs.issue || github.event.issue.number }}
           BAZAAR_MAINTAINERS: ${{ vars.BAZAAR_MAINTAINERS }}
           BAZAAR_REVIEWERS: ${{ vars.BAZAAR_REVIEWERS }}
         run: go run ./actions/assign-issue
