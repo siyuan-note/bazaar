@@ -80,6 +80,8 @@ Stage 侧有一条自愈不变式：增量与定时 heal 都把「列表」与�
 - 单个 issue 最多 10 个 assignee（GitHub 限制），名单超出部分会被截断
 - 回填已有 issue 用手动触发（`workflow_dispatch` + `issue` 输入）：`issues` 事件不会为旧 issue 重放
 
+GitHub 的 Issue Statuses（预览）会自行维护 status：新 issue 是 `Backlog`，**指派真人时从「无 status / Backlog」提到 `Todo`**，关闭时按结束原因置 `Done` / `Not planned`。自动指派因此会让被指派的 issue 显示为 Todo；本 action 不写 status，这是 GitHub 侧的行为，不要当成 bug（也无需在代码里回避）。
+
 限制：用 `GITHUB_TOKEN` 创建 issue 不会触发 `issues` 事件（GitHub 防递归规则）。其它工作流若要用 `GITHUB_TOKEN` 创建需要指派的 issue，须在创建后直接执行同一 action（设置 `ISSUE_NUMBER` 后 `go run ./actions/assign-issue`），或改用 PAT 创建。
 
 ## 弃用集市包
