@@ -17,16 +17,8 @@ import (
 	"testing"
 
 	"github.com/google/go-github/v89/github"
+	"github.com/siyuan-note/bazaar/actions/internal/githubtest"
 )
-
-func writeJSON(t *testing.T, w http.ResponseWriter, status int, v any) {
-	t.Helper()
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(status)
-	if err := json.NewEncoder(w).Encode(v); err != nil {
-		t.Errorf("encode response: %v", err)
-	}
-}
 
 func TestHasLabel(t *testing.T) {
 	t.Parallel()
@@ -54,14 +46,14 @@ func TestEnsureRepoLabel(t *testing.T) {
 		var created bool
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v3/repos/o/r/labels/Auto-merge", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(t, w, http.StatusOK, map[string]any{"name": "Auto-merge"})
+			githubtest.WriteJSON(t, w, http.StatusOK, map[string]any{"name": "Auto-merge"})
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/labels", func(w http.ResponseWriter, r *http.Request) {
 			created = true
-			writeJSON(t, w, http.StatusCreated, map[string]any{"name": "Auto-merge"})
+			githubtest.WriteJSON(t, w, http.StatusCreated, map[string]any{"name": "Auto-merge"})
 		})
 
-		got, err := EnsureRepoLabel(ctx, newTestGitHubClient(t, mux), "o", "r", "Auto-merge", "32f445", "desc")
+		got, err := EnsureRepoLabel(ctx, githubtest.NewClient(t, mux), "o", "r", "Auto-merge", "32f445", "desc")
 		if err != nil {
 			t.Fatalf("EnsureRepoLabel: %v", err)
 		}
@@ -76,7 +68,7 @@ func TestEnsureRepoLabel(t *testing.T) {
 		var label github.Label
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v3/repos/o/r/labels/Auto-merge", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(t, w, http.StatusNotFound, map[string]any{"message": "Not Found"})
+			githubtest.WriteJSON(t, w, http.StatusNotFound, map[string]any{"message": "Not Found"})
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/labels", func(w http.ResponseWriter, r *http.Request) {
 			if r.Method != http.MethodPost {
@@ -85,10 +77,10 @@ func TestEnsureRepoLabel(t *testing.T) {
 			if err := json.NewDecoder(r.Body).Decode(&label); err != nil {
 				t.Errorf("decode label: %v", err)
 			}
-			writeJSON(t, w, http.StatusCreated, map[string]any{"name": label.GetName()})
+			githubtest.WriteJSON(t, w, http.StatusCreated, map[string]any{"name": label.GetName()})
 		})
 
-		got, err := EnsureRepoLabel(ctx, newTestGitHubClient(t, mux), "o", "r", "Auto-merge", "32f445", "auto merged")
+		got, err := EnsureRepoLabel(ctx, githubtest.NewClient(t, mux), "o", "r", "Auto-merge", "32f445", "auto merged")
 		if err != nil {
 			t.Fatalf("EnsureRepoLabel: %v", err)
 		}
@@ -106,16 +98,16 @@ func TestEnsureRepoLabel(t *testing.T) {
 		var raw map[string]any
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v3/repos/o/r/labels/Auto-merge", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(t, w, http.StatusNotFound, map[string]any{"message": "Not Found"})
+			githubtest.WriteJSON(t, w, http.StatusNotFound, map[string]any{"message": "Not Found"})
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/labels", func(w http.ResponseWriter, r *http.Request) {
 			if err := json.NewDecoder(r.Body).Decode(&raw); err != nil {
 				t.Errorf("decode label: %v", err)
 			}
-			writeJSON(t, w, http.StatusCreated, map[string]any{"name": "Auto-merge"})
+			githubtest.WriteJSON(t, w, http.StatusCreated, map[string]any{"name": "Auto-merge"})
 		})
 
-		if _, err := EnsureRepoLabel(ctx, newTestGitHubClient(t, mux), "o", "r", "Auto-merge", "32f445", ""); err != nil {
+		if _, err := EnsureRepoLabel(ctx, githubtest.NewClient(t, mux), "o", "r", "Auto-merge", "32f445", ""); err != nil {
 			t.Fatalf("EnsureRepoLabel: %v", err)
 		}
 		if _, ok := raw["description"]; ok {
@@ -132,16 +124,16 @@ func TestEnsureRepoLabel(t *testing.T) {
 		mux.HandleFunc("/api/v3/repos/o/r/labels/Auto-merge", func(w http.ResponseWriter, r *http.Request) {
 			gets++
 			if gets == 1 {
-				writeJSON(t, w, http.StatusNotFound, map[string]any{"message": "Not Found"})
+				githubtest.WriteJSON(t, w, http.StatusNotFound, map[string]any{"message": "Not Found"})
 				return
 			}
-			writeJSON(t, w, http.StatusOK, map[string]any{"name": "Auto-merge"})
+			githubtest.WriteJSON(t, w, http.StatusOK, map[string]any{"name": "Auto-merge"})
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/labels", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(t, w, http.StatusUnprocessableEntity, map[string]any{"message": "already_exists"})
+			githubtest.WriteJSON(t, w, http.StatusUnprocessableEntity, map[string]any{"message": "already_exists"})
 		})
 
-		got, err := EnsureRepoLabel(ctx, newTestGitHubClient(t, mux), "o", "r", "Auto-merge", "32f445", "")
+		got, err := EnsureRepoLabel(ctx, githubtest.NewClient(t, mux), "o", "r", "Auto-merge", "32f445", "")
 		if err != nil {
 			t.Fatalf("EnsureRepoLabel: %v", err)
 		}
@@ -156,14 +148,14 @@ func TestEnsureRepoLabel(t *testing.T) {
 		var created bool
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v3/repos/o/r/labels/Auto-merge", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(t, w, http.StatusInternalServerError, map[string]any{"message": "boom"})
+			githubtest.WriteJSON(t, w, http.StatusInternalServerError, map[string]any{"message": "boom"})
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/labels", func(w http.ResponseWriter, r *http.Request) {
 			created = true
-			writeJSON(t, w, http.StatusCreated, map[string]any{"name": "Auto-merge"})
+			githubtest.WriteJSON(t, w, http.StatusCreated, map[string]any{"name": "Auto-merge"})
 		})
 
-		if _, err := EnsureRepoLabel(ctx, newTestGitHubClient(t, mux), "o", "r", "Auto-merge", "32f445", ""); err == nil {
+		if _, err := EnsureRepoLabel(ctx, githubtest.NewClient(t, mux), "o", "r", "Auto-merge", "32f445", ""); err == nil {
 			t.Fatal("expected error")
 		}
 		if created {

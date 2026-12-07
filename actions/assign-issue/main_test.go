@@ -14,29 +14,11 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
-	"net/http/httptest"
 	"slices"
 	"testing"
 
-	"github.com/google/go-github/v89/github"
+	"github.com/siyuan-note/bazaar/actions/internal/githubtest"
 )
-
-func newTestGitHubClient(t *testing.T, handler http.Handler) *github.Client {
-	t.Helper()
-	srv := httptest.NewServer(handler)
-	t.Cleanup(srv.Close)
-	client, err := github.NewClient(github.WithEnterpriseURLs(srv.URL, srv.URL))
-	if err != nil {
-		t.Fatalf("NewClient: %v", err)
-	}
-	return client
-}
-
-func writeJSON(w http.ResponseWriter, status int, v any) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(v)
-}
 
 func TestPickMaintainers(t *testing.T) {
 	t.Parallel()
@@ -145,7 +127,7 @@ func TestAssignMaintainers(t *testing.T) {
 		var posted []string
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(w, http.StatusOK, issueJSON("open", "author", nil, nil))
+			githubtest.WriteJSON(t, w, http.StatusOK, issueJSON("open", "author", nil, nil))
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7/assignees", func(w http.ResponseWriter, r *http.Request) {
 			var payload struct {
@@ -153,10 +135,10 @@ func TestAssignMaintainers(t *testing.T) {
 			}
 			_ = json.NewDecoder(r.Body).Decode(&payload)
 			posted = payload.Assignees
-			writeJSON(w, http.StatusCreated, issueJSON("open", "author", nil, posted))
+			githubtest.WriteJSON(t, w, http.StatusCreated, issueJSON("open", "author", nil, posted))
 		})
 
-		if err := assignMaintainers(ctx, newTestGitHubClient(t, mux), "o", "r", 7, []string{"author", "alice", "bob"}); err != nil {
+		if err := assignMaintainers(ctx, githubtest.NewClient(t, mux), "o", "r", 7, []string{"author", "alice", "bob"}); err != nil {
 			t.Fatalf("assignMaintainers: %v", err)
 		}
 		want := []string{"author", "alice", "bob"}
@@ -171,14 +153,14 @@ func TestAssignMaintainers(t *testing.T) {
 		assigned := false
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(w, http.StatusOK, issueJSON("open", "author", []string{stageFailLabel}, nil))
+			githubtest.WriteJSON(t, w, http.StatusOK, issueJSON("open", "author", []string{stageFailLabel}, nil))
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7/assignees", func(w http.ResponseWriter, r *http.Request) {
 			assigned = true
-			writeJSON(w, http.StatusCreated, issueJSON("open", "author", nil, nil))
+			githubtest.WriteJSON(t, w, http.StatusCreated, issueJSON("open", "author", nil, nil))
 		})
 
-		if err := assignMaintainers(ctx, newTestGitHubClient(t, mux), "o", "r", 7, []string{"alice"}); err != nil {
+		if err := assignMaintainers(ctx, githubtest.NewClient(t, mux), "o", "r", 7, []string{"alice"}); err != nil {
 			t.Fatalf("assignMaintainers: %v", err)
 		}
 		if assigned {
@@ -192,14 +174,14 @@ func TestAssignMaintainers(t *testing.T) {
 		assigned := false
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(w, http.StatusOK, issueJSON("open", "author", nil, []string{"someone"}))
+			githubtest.WriteJSON(t, w, http.StatusOK, issueJSON("open", "author", nil, []string{"someone"}))
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7/assignees", func(w http.ResponseWriter, r *http.Request) {
 			assigned = true
-			writeJSON(w, http.StatusCreated, issueJSON("open", "author", nil, nil))
+			githubtest.WriteJSON(t, w, http.StatusCreated, issueJSON("open", "author", nil, nil))
 		})
 
-		if err := assignMaintainers(ctx, newTestGitHubClient(t, mux), "o", "r", 7, []string{"alice"}); err != nil {
+		if err := assignMaintainers(ctx, githubtest.NewClient(t, mux), "o", "r", 7, []string{"alice"}); err != nil {
 			t.Fatalf("assignMaintainers: %v", err)
 		}
 		if assigned {
@@ -213,14 +195,14 @@ func TestAssignMaintainers(t *testing.T) {
 		assigned := false
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(w, http.StatusOK, issueJSON("closed", "author", nil, nil))
+			githubtest.WriteJSON(t, w, http.StatusOK, issueJSON("closed", "author", nil, nil))
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7/assignees", func(w http.ResponseWriter, r *http.Request) {
 			assigned = true
-			writeJSON(w, http.StatusCreated, issueJSON("closed", "author", nil, nil))
+			githubtest.WriteJSON(t, w, http.StatusCreated, issueJSON("closed", "author", nil, nil))
 		})
 
-		if err := assignMaintainers(ctx, newTestGitHubClient(t, mux), "o", "r", 7, []string{"alice"}); err != nil {
+		if err := assignMaintainers(ctx, githubtest.NewClient(t, mux), "o", "r", 7, []string{"alice"}); err != nil {
 			t.Fatalf("assignMaintainers: %v", err)
 		}
 		if assigned {
@@ -234,7 +216,7 @@ func TestAssignMaintainers(t *testing.T) {
 		var attempted [][]string
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(w, http.StatusOK, issueJSON("open", "author", nil, nil))
+			githubtest.WriteJSON(t, w, http.StatusOK, issueJSON("open", "author", nil, nil))
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7/assignees", func(w http.ResponseWriter, r *http.Request) {
 			var payload struct {
@@ -244,13 +226,13 @@ func TestAssignMaintainers(t *testing.T) {
 			logins := payload.Assignees
 			attempted = append(attempted, logins)
 			if slices.Contains(logins, "ghost") {
-				writeJSON(w, http.StatusUnprocessableEntity, map[string]any{"message": "Validation Failed"})
+				githubtest.WriteJSON(t, w, http.StatusUnprocessableEntity, map[string]any{"message": "Validation Failed"})
 				return
 			}
-			writeJSON(w, http.StatusCreated, issueJSON("open", "author", nil, logins))
+			githubtest.WriteJSON(t, w, http.StatusCreated, issueJSON("open", "author", nil, logins))
 		})
 
-		if err := assignMaintainers(ctx, newTestGitHubClient(t, mux), "o", "r", 7, []string{"alice", "ghost"}); err != nil {
+		if err := assignMaintainers(ctx, githubtest.NewClient(t, mux), "o", "r", 7, []string{"alice", "ghost"}); err != nil {
 			t.Fatalf("assignMaintainers: %v", err)
 		}
 		want := [][]string{{"alice", "ghost"}, {"alice"}, {"ghost"}}

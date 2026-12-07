@@ -15,22 +15,10 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
-	"net/http/httptest"
 	"testing"
 
-	"github.com/google/go-github/v89/github"
+	"github.com/siyuan-note/bazaar/actions/internal/githubtest"
 )
-
-func newTestGitHubClient(t *testing.T, handler http.Handler) *github.Client {
-	t.Helper()
-	srv := httptest.NewServer(handler)
-	t.Cleanup(srv.Close)
-	client, err := github.NewClient(github.WithEnterpriseURLs(srv.URL, srv.URL))
-	if err != nil {
-		t.Fatalf("NewClient: %v", err)
-	}
-	return client
-}
 
 func TestCheckRepoPublic(t *testing.T) {
 	t.Run("公开通过", func(t *testing.T) {
@@ -39,7 +27,7 @@ func TestCheckRepoPublic(t *testing.T) {
 			w.Header().Set("Content-Type", "application/json")
 			_ = json.NewEncoder(w).Encode(map[string]any{"private": false})
 		})
-		err := CheckRepoPublic(context.Background(), newTestGitHubClient(t, mux), "o", "r")
+		err := CheckRepoPublic(context.Background(), githubtest.NewClient(t, mux), "o", "r")
 		if err != nil {
 			t.Fatalf("CheckRepoPublic: %v", err)
 		}
@@ -51,7 +39,7 @@ func TestCheckRepoPublic(t *testing.T) {
 			w.Header().Set("Content-Type", "application/json")
 			_ = json.NewEncoder(w).Encode(map[string]any{"private": true})
 		})
-		err := CheckRepoPublic(context.Background(), newTestGitHubClient(t, mux), "o", "r")
+		err := CheckRepoPublic(context.Background(), githubtest.NewClient(t, mux), "o", "r")
 		if err == nil {
 			t.Fatal("expected error")
 		}
@@ -66,7 +54,7 @@ func TestCheckRepoPublic(t *testing.T) {
 			w.WriteHeader(http.StatusNotFound)
 			_, _ = w.Write([]byte(`{"message":"Not Found"}`))
 		})
-		err := CheckRepoPublic(context.Background(), newTestGitHubClient(t, mux), "o", "r")
+		err := CheckRepoPublic(context.Background(), githubtest.NewClient(t, mux), "o", "r")
 		if err == nil {
 			t.Fatal("expected error")
 		}
@@ -118,7 +106,7 @@ func TestCheckRepoLicenseFile(t *testing.T) {
 		mux.HandleFunc("/api/v3/repos/o/r/contents/", func(w http.ResponseWriter, r *http.Request) {
 			writeRootListing(w, file("README.md", 10), file("LICENSE", 1200), file("plugin.json", 50))
 		})
-		err := CheckRepoLicenseFile(context.Background(), newTestGitHubClient(t, mux), "o", "r")
+		err := CheckRepoLicenseFile(context.Background(), githubtest.NewClient(t, mux), "o", "r")
 		if err != nil {
 			t.Fatalf("CheckRepoLicenseFile: %v", err)
 		}
@@ -129,7 +117,7 @@ func TestCheckRepoLicenseFile(t *testing.T) {
 		mux.HandleFunc("/api/v3/repos/o/r/contents/", func(w http.ResponseWriter, r *http.Request) {
 			writeRootListing(w, file("LICENSE.txt", 800))
 		})
-		err := CheckRepoLicenseFile(context.Background(), newTestGitHubClient(t, mux), "o", "r")
+		err := CheckRepoLicenseFile(context.Background(), githubtest.NewClient(t, mux), "o", "r")
 		if err != nil {
 			t.Fatalf("CheckRepoLicenseFile: %v", err)
 		}
@@ -140,7 +128,7 @@ func TestCheckRepoLicenseFile(t *testing.T) {
 		mux.HandleFunc("/api/v3/repos/o/r/contents/", func(w http.ResponseWriter, r *http.Request) {
 			writeRootListing(w, file("License", 100), file("readme.md", 20))
 		})
-		err := CheckRepoLicenseFile(context.Background(), newTestGitHubClient(t, mux), "o", "r")
+		err := CheckRepoLicenseFile(context.Background(), githubtest.NewClient(t, mux), "o", "r")
 		if err != nil {
 			t.Fatalf("CheckRepoLicenseFile: %v", err)
 		}
@@ -151,7 +139,7 @@ func TestCheckRepoLicenseFile(t *testing.T) {
 		mux.HandleFunc("/api/v3/repos/o/r/contents/", func(w http.ResponseWriter, r *http.Request) {
 			writeRootListing(w, file("LICENSE", 0))
 		})
-		err := CheckRepoLicenseFile(context.Background(), newTestGitHubClient(t, mux), "o", "r")
+		err := CheckRepoLicenseFile(context.Background(), githubtest.NewClient(t, mux), "o", "r")
 		if err == nil {
 			t.Fatal("expected error")
 		}
@@ -165,7 +153,7 @@ func TestCheckRepoLicenseFile(t *testing.T) {
 		mux.HandleFunc("/api/v3/repos/o/r/contents/", func(w http.ResponseWriter, r *http.Request) {
 			writeRootListing(w, file("LICENSE.md", 500), file("licence", 500))
 		})
-		err := CheckRepoLicenseFile(context.Background(), newTestGitHubClient(t, mux), "o", "r")
+		err := CheckRepoLicenseFile(context.Background(), githubtest.NewClient(t, mux), "o", "r")
 		if err == nil {
 			t.Fatal("expected error")
 		}
@@ -179,7 +167,7 @@ func TestCheckRepoLicenseFile(t *testing.T) {
 		mux.HandleFunc("/api/v3/repos/o/r/contents/", func(w http.ResponseWriter, r *http.Request) {
 			writeRootListing(w, file("README.md", 10))
 		})
-		err := CheckRepoLicenseFile(context.Background(), newTestGitHubClient(t, mux), "o", "r")
+		err := CheckRepoLicenseFile(context.Background(), githubtest.NewClient(t, mux), "o", "r")
 		if !errors.Is(err, ErrRepoNoLicense) {
 			t.Fatalf("errors.Is(ErrRepoNoLicense) = false, err=%v", err)
 		}
@@ -191,7 +179,7 @@ func TestCheckRepoLicenseFile(t *testing.T) {
 			w.WriteHeader(http.StatusInternalServerError)
 			_, _ = w.Write([]byte(`{"message":"boom"}`))
 		})
-		err := CheckRepoLicenseFile(context.Background(), newTestGitHubClient(t, mux), "o", "r")
+		err := CheckRepoLicenseFile(context.Background(), githubtest.NewClient(t, mux), "o", "r")
 		if !errors.Is(err, ErrRepoNoLicense) {
 			t.Fatalf("errors.Is(ErrRepoNoLicense) = false, err=%v", err)
 		}

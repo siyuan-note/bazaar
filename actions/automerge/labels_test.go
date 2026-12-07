@@ -14,28 +14,11 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
-	"net/http/httptest"
 	"testing"
 
 	"github.com/google/go-github/v89/github"
+	"github.com/siyuan-note/bazaar/actions/internal/githubtest"
 )
-
-func newTestGitHubClient(t *testing.T, handler http.Handler) *github.Client {
-	t.Helper()
-	srv := httptest.NewServer(handler)
-	t.Cleanup(srv.Close)
-	client, err := github.NewClient(github.WithEnterpriseURLs(srv.URL, srv.URL))
-	if err != nil {
-		t.Fatalf("NewClient: %v", err)
-	}
-	return client
-}
-
-func writeJSON(w http.ResponseWriter, status int, v any) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(v)
-}
 
 func TestAddAutoMergeLabel(t *testing.T) {
 	t.Parallel()
@@ -57,9 +40,9 @@ func TestAddAutoMergeLabel(t *testing.T) {
 				t.Errorf("posted labels = %v", names)
 			}
 			added = true
-			writeJSON(w, http.StatusOK, []any{map[string]any{"name": autoMergeLabel}})
+			githubtest.WriteJSON(t, w, http.StatusOK, []any{map[string]any{"name": autoMergeLabel}})
 		})
-		if err := addAutoMergeLabel(ctx, newTestGitHubClient(t, mux), "o", "r", 7); err != nil {
+		if err := addAutoMergeLabel(ctx, githubtest.NewClient(t, mux), "o", "r", 7); err != nil {
 			t.Fatalf("addAutoMergeLabel: %v", err)
 		}
 		if !added {
@@ -75,11 +58,11 @@ func TestAddAutoMergeLabel(t *testing.T) {
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7/labels", func(w http.ResponseWriter, r *http.Request) {
 			if !created {
 				// 首次打标：仓库没有该标签
-				writeJSON(w, http.StatusNotFound, map[string]any{"message": "Label does not exist"})
+				githubtest.WriteJSON(t, w, http.StatusNotFound, map[string]any{"message": "Label does not exist"})
 				return
 			}
 			added = true
-			writeJSON(w, http.StatusOK, []any{map[string]any{"name": autoMergeLabel}})
+			githubtest.WriteJSON(t, w, http.StatusOK, []any{map[string]any{"name": autoMergeLabel}})
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/labels", func(w http.ResponseWriter, r *http.Request) {
 			var label github.Label
@@ -88,9 +71,9 @@ func TestAddAutoMergeLabel(t *testing.T) {
 				t.Errorf("created label = %q/%q", label.GetName(), label.GetColor())
 			}
 			created = true
-			writeJSON(w, http.StatusCreated, map[string]any{"name": autoMergeLabel})
+			githubtest.WriteJSON(t, w, http.StatusCreated, map[string]any{"name": autoMergeLabel})
 		})
-		if err := addAutoMergeLabel(ctx, newTestGitHubClient(t, mux), "o", "r", 7); err != nil {
+		if err := addAutoMergeLabel(ctx, githubtest.NewClient(t, mux), "o", "r", 7); err != nil {
 			t.Fatalf("addAutoMergeLabel: %v", err)
 		}
 		if !created || !added {
@@ -107,19 +90,19 @@ func TestAddAutoMergeLabel(t *testing.T) {
 			posts++
 			if posts == 1 {
 				// 首次打标：仓库还没有该标签
-				writeJSON(w, http.StatusNotFound, map[string]any{"message": "Label does not exist"})
+				githubtest.WriteJSON(t, w, http.StatusNotFound, map[string]any{"message": "Label does not exist"})
 				return
 			}
-			writeJSON(w, http.StatusOK, []any{map[string]any{"name": autoMergeLabel}})
+			githubtest.WriteJSON(t, w, http.StatusOK, []any{map[string]any{"name": autoMergeLabel}})
 		})
 		// 并发场景：创建时发现已被别的运行建好
 		mux.HandleFunc("/api/v3/repos/o/r/labels", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(w, http.StatusUnprocessableEntity, map[string]any{"message": "already_exists"})
+			githubtest.WriteJSON(t, w, http.StatusUnprocessableEntity, map[string]any{"message": "already_exists"})
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/labels/"+autoMergeLabel, func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(w, http.StatusOK, map[string]any{"name": autoMergeLabel})
+			githubtest.WriteJSON(t, w, http.StatusOK, map[string]any{"name": autoMergeLabel})
 		})
-		if err := addAutoMergeLabel(ctx, newTestGitHubClient(t, mux), "o", "r", 7); err != nil {
+		if err := addAutoMergeLabel(ctx, githubtest.NewClient(t, mux), "o", "r", 7); err != nil {
 			t.Fatalf("addAutoMergeLabel: %v", err)
 		}
 		if posts != 2 {
@@ -133,13 +116,13 @@ func TestAddAutoMergeLabel(t *testing.T) {
 		var created bool
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7/labels", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(w, http.StatusInternalServerError, map[string]any{"message": "boom"})
+			githubtest.WriteJSON(t, w, http.StatusInternalServerError, map[string]any{"message": "boom"})
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/labels", func(w http.ResponseWriter, r *http.Request) {
 			created = true
-			writeJSON(w, http.StatusCreated, map[string]any{"name": autoMergeLabel})
+			githubtest.WriteJSON(t, w, http.StatusCreated, map[string]any{"name": autoMergeLabel})
 		})
-		if err := addAutoMergeLabel(ctx, newTestGitHubClient(t, mux), "o", "r", 7); err == nil {
+		if err := addAutoMergeLabel(ctx, githubtest.NewClient(t, mux), "o", "r", 7); err == nil {
 			t.Fatal("expected error")
 		}
 		if created {

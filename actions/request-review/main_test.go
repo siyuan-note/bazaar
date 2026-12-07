@@ -15,29 +15,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
-	"net/http/httptest"
 	"slices"
 	"testing"
 
 	"github.com/google/go-github/v89/github"
+	"github.com/siyuan-note/bazaar/actions/internal/githubtest"
 )
-
-func newTestGitHubClient(t *testing.T, handler http.Handler) *github.Client {
-	t.Helper()
-	srv := httptest.NewServer(handler)
-	t.Cleanup(srv.Close)
-	client, err := github.NewClient(github.WithEnterpriseURLs(srv.URL, srv.URL))
-	if err != nil {
-		t.Fatalf("NewClient: %v", err)
-	}
-	return client
-}
-
-func writeJSON(w http.ResponseWriter, status int, v any) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(v)
-}
 
 func prJSON(draft bool, state string, labels []string, author string) map[string]any {
 	labelItems := make([]any, 0, len(labels))
@@ -136,14 +119,14 @@ func TestListChangedFilesPaginates(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/v3/repos/o/r/pulls/7/files", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Query().Get("page") == "2" {
-			writeJSON(w, http.StatusOK, filePage("two.go"))
+			githubtest.WriteJSON(t, w, http.StatusOK, filePage("two.go"))
 			return
 		}
 		w.Header().Set("Link", fmt.Sprintf(`<%s%s?page=2>; rel="next"`, "http://"+r.Host, r.URL.Path))
-		writeJSON(w, http.StatusOK, filePage("one.go"))
+		githubtest.WriteJSON(t, w, http.StatusOK, filePage("one.go"))
 	})
 
-	files, err := listChangedFiles(context.Background(), newTestGitHubClient(t, mux), "o", "r", 7)
+	files, err := listChangedFiles(context.Background(), githubtest.NewClient(t, mux), "o", "r", 7)
 	if err != nil {
 		t.Fatalf("listChangedFiles: %v", err)
 	}
@@ -176,13 +159,13 @@ func TestRunWith(t *testing.T) {
 		var posted [][]string
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v3/repos/o/r/pulls/7", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(w, http.StatusOK, stub.prBody)
+			githubtest.WriteJSON(t, w, http.StatusOK, stub.prBody)
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/pulls/7/files", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(w, http.StatusOK, stub.files)
+			githubtest.WriteJSON(t, w, http.StatusOK, stub.files)
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/issues/7/timeline", func(w http.ResponseWriter, r *http.Request) {
-			writeJSON(w, http.StatusOK, stub.timeline)
+			githubtest.WriteJSON(t, w, http.StatusOK, stub.timeline)
 		})
 		mux.HandleFunc("/api/v3/repos/o/r/pulls/7/requested_reviewers", func(w http.ResponseWriter, r *http.Request) {
 			if r.Method == http.MethodGet {
@@ -194,13 +177,13 @@ func TestRunWith(t *testing.T) {
 				for _, name := range stub.teams {
 					teams = append(teams, map[string]any{"name": name})
 				}
-				writeJSON(w, http.StatusOK, map[string]any{"users": users, "teams": teams})
+				githubtest.WriteJSON(t, w, http.StatusOK, map[string]any{"users": users, "teams": teams})
 				return
 			}
 			var payload github.ReviewersRequest
 			_ = json.NewDecoder(r.Body).Decode(&payload)
 			posted = append(posted, payload.Reviewers)
-			writeJSON(w, http.StatusCreated, map[string]any{"users": []any{}, "teams": []any{}})
+			githubtest.WriteJSON(t, w, http.StatusCreated, map[string]any{"users": []any{}, "teams": []any{}})
 		})
 		return mux, &posted
 	}
@@ -208,7 +191,7 @@ func TestRunWith(t *testing.T) {
 	run := func(t *testing.T, stub prStub, logins []string) *[][]string {
 		t.Helper()
 		mux, posted := newMux(t, stub)
-		if err := runWith(ctx, newTestGitHubClient(t, mux), "o", "r", 7, logins); err != nil {
+		if err := runWith(ctx, githubtest.NewClient(t, mux), "o", "r", 7, logins); err != nil {
 			t.Fatalf("runWith: %v", err)
 		}
 		return posted
@@ -329,18 +312,18 @@ func TestInspectReviewerList(t *testing.T) {
 	// 分页：removed 事件在第二页也要被发现。
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/v3/repos/o/r/pulls/7/requested_reviewers", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, http.StatusOK, map[string]any{"users": []any{}, "teams": []any{}})
+		githubtest.WriteJSON(t, w, http.StatusOK, map[string]any{"users": []any{}, "teams": []any{}})
 	})
 	mux.HandleFunc("/api/v3/repos/o/r/issues/7/timeline", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Query().Get("page") == "2" {
-			writeJSON(w, http.StatusOK, []any{map[string]any{"event": "review_request_removed"}})
+			githubtest.WriteJSON(t, w, http.StatusOK, []any{map[string]any{"event": "review_request_removed"}})
 			return
 		}
 		w.Header().Set("Link", fmt.Sprintf(`<%s%s?page=2>; rel="next"`, "http://"+r.Host, r.URL.Path))
-		writeJSON(w, http.StatusOK, []any{map[string]any{"event": "labeled"}})
+		githubtest.WriteJSON(t, w, http.StatusOK, []any{map[string]any{"event": "labeled"}})
 	})
 
-	got, err := inspectReviewerList(ctx, newTestGitHubClient(t, mux), "o", "r", 7)
+	got, err := inspectReviewerList(ctx, githubtest.NewClient(t, mux), "o", "r", 7)
 	if err != nil {
 		t.Fatalf("inspectReviewerList: %v", err)
 	}
