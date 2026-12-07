@@ -22,27 +22,22 @@ import (
 
 // normalizeRepoRelPath 将变更路径规范为仓库根相对、正斜杠形式，便于黑白名单匹配。
 func normalizeRepoRelPath(p string) string {
-	return strings.TrimPrefix(strings.ReplaceAll(strings.TrimSpace(p), "\\", "/"), "./")
+	return util.NormalizeRepoRelPath(p)
 }
 
 // isWhitelistedPath 判断是否为社区可改的集市包列表文件（五个根目录 *.txt）。p 须已 normalize。
 func isWhitelistedPath(p string) bool {
-	for _, typ := range rules.AllPackageTypes() {
-		if p == typ.ReposListFile() {
-			return true
-		}
-	}
-	return false
+	return util.IsPackageListPath(p)
 }
 
 // isDeprecationRegistryPath 判断是否为维护者集中管理的弃用注册表。
 func isDeprecationRegistryPath(p string) bool {
-	return p == util.DeprecatedRegistryRelPath
+	return util.IsDeprecatedRegistryPath(p)
 }
 
 // isBlacklistedPath 判断是否为社区不可直接改动的路径（stage 索引、theme.js allowlist）。p 须已 normalize。
 func isBlacklistedPath(p string) bool {
-	return p == util.ThemeJsAllowlistRelPath || p == "stage" || strings.HasPrefix(p, "stage/")
+	return util.IsBlacklistedPRPath(p)
 }
 
 // classifyPRFiles 将本 PR 变更路径分为黑名单、包列表、弃用注册表与灰区；黑名单优先。

@@ -18,6 +18,9 @@ name: PR Check
 # 标签：
 # - Check：维护者打标以立即重跑本检查，草稿也可用（本 run 结束时一定会去掉，即使分析失败、跳过或未产出报告；后续成功发布的检查也会清掉残留的 Check）
 # - ci-skip：维护者打标则跳过检查（与 Check 同时存在时以 ci-skip 为准）；亦跳过超龄自动关闭
+#
+# 本工作流只看包列表 / 弃用注册表 / 黑名单路径。其余 PR（改 actions/、工作流、文档等）
+# 不触发这里，审查请求由 pr-review.yml 负责（判定见 actions/request-review）。
 on:
   pull_request_target:
     types:

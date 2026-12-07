@@ -1,0 +1,68 @@
+name: PR Review Request
+
+# 给「PR Check 不负责」的 PR 请求集市维护者审查。
+#
+# PR Check 只在 PR 涉及五个包列表、deprecated.json 或黑名单路径时触发（见其 paths）。
+# 这些 PR 的审查请求由 PR Check 自己决定：检查通过后请求，会被自动合并的形态则抑制。
+# 其余 PR（改 actions/、.github/、文档等）原本没有任何工作流盯着，这里补上。
+#
+# 判定在 actions/request-review：
+# - draft 不处理（与 PR Check 同一不变式；转 ready 时事件再次触发）
+# - PR 已关闭或合并则跳过（排队期间被合并的竞态）
+# - 带 ci-skip 标签则跳过（维护者的刹车）
+# - 触及 PR Check 负责的路径则跳过（否则会与「自动合并形态不请求审查」冲突）
+# - 审查名单已被人为安排则跳过：已有待审者，或出现过 review_request_removed。
+#   本工作流只做初始分配，维护者手动增删 reviewer 后不会被自动改回去。
+#   是否有人提交过 review 不参与判断——提交 review 会让该用户从待审列表消失，
+#   若据此跳过，CHANGES_REQUESTED 后作者推修复提交就等不到复检请求。
+#
+# 因此 synchronize 只为「首轮失败」兜底（例如名单当时未配置、API 抖动），
+# 不会在每次 push 时重复打扰。
+#
+# 不要给本文件加 workflow_dispatch：含 pull_request_target 的工作流上，仓库的
+# Actions 事件策略会拒绝 dispatch（run 直接 startup_failure，见 pr-thanks.yml 的头注释）。
+# 回填旧 PR 只能由维护者在 PR 页面手动请求，或推动一次新提交触发 synchronize。
+on:
+  pull_request_target:
+    types:
+      - opened
+      - ready_for_review
+      - reopened
+      - synchronize
+    branches:
+      - main
+
+# 同一 PR 连续 push 时只保留最后一次，避免重复请求审查
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  request:
+    if: github.repository == 'siyuan-note/bazaar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out bazaar (base branch)
+        uses: actions/checkout@v7
+        with:
+          # 只跑 main 上的 action：pull_request_target 下绝不执行 PR 自己的代码
+          ref: main
+          persist-credentials: false
+
+      - name: Setup Golang
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: 'go.mod'
+          cache: false
+
+      - name: Request reviewers
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BAZAAR_REVIEWERS: ${{ vars.BAZAAR_REVIEWERS }}
+        run: go run ./actions/request-review
