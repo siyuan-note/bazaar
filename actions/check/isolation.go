@@ -66,7 +66,7 @@ func preparePRSnapshots(ctx context.Context) (cleanup func(), listProblems []lis
 		for _, name := range names {
 			if err := copyRegularBlob(ctx, BAZAAR_HEAD_PATH, side.sha, name, target); err != nil {
 				var blobErr *prDataBlobError
-				if isWhitelistedPath(name) && errors.As(err, &blobErr) {
+				if util.IsPackageListPath(name) && errors.As(err, &blobErr) {
 					listProblems = append(listProblems, listFileProblem{
 						Name: name,
 						Side: side.name,

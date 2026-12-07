@@ -61,19 +61,6 @@ func filePage(names ...string) []any {
 	return out
 }
 
-func TestParsePRNumber(t *testing.T) {
-	t.Parallel()
-
-	for _, raw := range []string{"", "0", "-1", "abc", "  "} {
-		if _, err := parsePRNumber(raw); err == nil {
-			t.Errorf("parsePRNumber(%q) should fail", raw)
-		}
-	}
-	if n, err := parsePRNumber(" 42 "); err != nil || n != 42 {
-		t.Fatalf("parsePRNumber(\" 42 \") = %d, %v", n, err)
-	}
-}
-
 func TestSkipReason(t *testing.T) {
 	t.Parallel()
 

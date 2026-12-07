@@ -10,7 +10,23 @@
 
 package util
 
-import "strings"
+import (
+	"fmt"
+	"strconv"
+	"strings"
+)
+
+// ParsePositiveInt 解析 GitHub Actions 注入的编号（PR_NUMBER / ISSUE_NUMBER 等）。
+// name 仅用于错误文案。缺失、非法或非正时返回错误。
+//
+// 各工作流都需要「把环境变量里的编号转成正整数」，集中在此以免每个 action 各写一份。
+func ParsePositiveInt(name, raw string) (int, error) {
+	n, err := strconv.Atoi(strings.TrimSpace(raw))
+	if err != nil || n <= 0 {
+		return 0, fmt.Errorf("%s %q is not a positive integer", name, raw)
+	}
+	return n, nil
+}
 
 // IsTruthy 判断「是否启用」类配置值：1 / true / yes / y / on（大小写不敏感，忽略首尾空白）视为开启。
 //

@@ -13,9 +13,20 @@ package util
 import (
 	"context"
 	"net/http"
+	"strings"
 
 	"github.com/google/go-github/v89/github"
 )
+
+// HasLabel 判断标签集合里是否有 name。GitHub 标签名大小写不敏感，比较时忽略大小写。
+func HasLabel(labels []*github.Label, name string) bool {
+	for _, label := range labels {
+		if strings.EqualFold(label.GetName(), name) {
+			return true
+		}
+	}
+	return false
+}
 
 // EnsureRepoLabel 确保仓库存在指定标签；不存在时按给定颜色与说明创建，返回本次是否新建。
 //

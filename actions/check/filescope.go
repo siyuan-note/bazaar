@@ -20,39 +20,20 @@ import (
 	"github.com/siyuan-note/bazaar/rules"
 )
 
-// normalizeRepoRelPath 将变更路径规范为仓库根相对、正斜杠形式，便于黑白名单匹配。
-func normalizeRepoRelPath(p string) string {
-	return util.NormalizeRepoRelPath(p)
-}
-
-// isWhitelistedPath 判断是否为社区可改的集市包列表文件（五个根目录 *.txt）。p 须已 normalize。
-func isWhitelistedPath(p string) bool {
-	return util.IsPackageListPath(p)
-}
-
-// isDeprecationRegistryPath 判断是否为维护者集中管理的弃用注册表。
-func isDeprecationRegistryPath(p string) bool {
-	return util.IsDeprecatedRegistryPath(p)
-}
-
-// isBlacklistedPath 判断是否为社区不可直接改动的路径（stage 索引、theme.js allowlist）。p 须已 normalize。
-func isBlacklistedPath(p string) bool {
-	return util.IsBlacklistedPRPath(p)
-}
-
 // classifyPRFiles 将本 PR 变更路径分为黑名单、包列表、弃用注册表与灰区；黑名单优先。
+// 路径分类定义在 actions/util/prpaths.go，pr-review 工作流也用它判断「是否由 PR Check 负责」。
 func classifyPRFiles(paths []string) (black, white, deprecated, other []string) {
 	for _, raw := range paths {
-		p := normalizeRepoRelPath(raw)
+		p := util.NormalizeRepoRelPath(raw)
 		if p == "" {
 			continue
 		}
 		switch {
-		case isBlacklistedPath(p):
+		case util.IsBlacklistedPRPath(p):
 			black = append(black, p)
-		case isWhitelistedPath(p):
+		case util.IsPackageListPath(p):
 			white = append(white, p)
-		case isDeprecationRegistryPath(p):
+		case util.IsDeprecatedRegistryPath(p):
 			deprecated = append(deprecated, p)
 		default:
 			other = append(other, p)
@@ -65,7 +46,7 @@ func classifyPRFiles(paths []string) (black, white, deprecated, other []string) 
 func typeLabelsFromListPaths(paths []string) Set {
 	expected := make(Set)
 	for _, raw := range paths {
-		p := normalizeRepoRelPath(raw)
+		p := util.NormalizeRepoRelPath(raw)
 		for _, typ := range rules.AllPackageTypes() {
 			if p == typ.ReposListFile() {
 				expected[typ.String()] = struct{}{}
@@ -133,7 +114,7 @@ func diffPRFiles(ctx context.Context, baseSHA, headSHA string) ([]string, error)
 	}
 	var paths []string
 	for line := range strings.SplitSeq(string(out), "\x00") {
-		if p := normalizeRepoRelPath(line); p != "" {
+		if p := util.NormalizeRepoRelPath(line); p != "" {
 			paths = append(paths, p)
 		}
 	}

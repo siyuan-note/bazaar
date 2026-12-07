@@ -36,7 +36,6 @@ import (
 	"fmt"
 	"net/http"
 	"os"
-	"strconv"
 	"strings"
 	"time"
 
@@ -74,7 +73,7 @@ func run(ctx context.Context) error {
 	if !ok {
 		return fmt.Errorf("GITHUB_REPOSITORY %q is not owner/repo", GITHUB_REPOSITORY)
 	}
-	number, err := parseIssueNumber(ISSUE_NUMBER)
+	number, err := util.ParsePositiveInt("ISSUE_NUMBER", ISSUE_NUMBER)
 	if err != nil {
 		return err
 	}
@@ -95,14 +94,6 @@ func run(ctx context.Context) error {
 	return assignMaintainers(ctx, client, owner, repo, number, logins)
 }
 
-func parseIssueNumber(raw string) (int, error) {
-	number, err := strconv.Atoi(strings.TrimSpace(raw))
-	if err != nil || number <= 0 {
-		return 0, fmt.Errorf("ISSUE_NUMBER %q is not a positive integer", raw)
-	}
-	return number, nil
-}
-
 // pickMaintainers 优先使用维护者名单；未设置时回退到审查者名单，
 // 让本工作流在只配置了 BAZAAR_REVIEWERS 的仓库里也能直接工作。
 func pickMaintainers(primary, fallback string) []string {
@@ -110,16 +101,6 @@ func pickMaintainers(primary, fallback string) []string {
 		return logins
 	}
 	return util.ParseLoginList(fallback)
-}
-
-// hasLabel 判断 Issue 是否带指定标签；GitHub 标签名大小写不敏感。
-func hasLabel(issue *github.Issue, name string) bool {
-	for _, label := range issue.GetLabels() {
-		if strings.EqualFold(label.GetName(), name) {
-			return true
-		}
-	}
-	return false
 }
 
 // assigneeCandidates 从名单里去掉已有 assignee，并截到 GitHub 的 10 人上限。
@@ -183,7 +164,7 @@ func assignMaintainers(ctx context.Context, client *github.Client, owner, repo s
 		logger.Infof("skip assign: #%d is %s", number, issue.GetState())
 		return nil
 	}
-	if hasLabel(issue, stageFailLabel) {
+	if util.HasLabel(issue.GetLabels(), stageFailLabel) {
 		logger.Infof("skip assign: #%d has label %q (created by Stage)", number, stageFailLabel)
 		return nil
 	}

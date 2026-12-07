@@ -38,7 +38,6 @@ import (
 	"context"
 	"fmt"
 	"os"
-	"strconv"
 	"strings"
 	"time"
 
@@ -79,7 +78,7 @@ func run(ctx context.Context) error {
 	if !ok {
 		return fmt.Errorf("GITHUB_REPOSITORY %q is not owner/repo", GITHUB_REPOSITORY)
 	}
-	number, err := parsePRNumber(PR_NUMBER)
+	number, err := util.ParsePositiveInt("PR_NUMBER", PR_NUMBER)
 	if err != nil {
 		return err
 	}
@@ -132,14 +131,6 @@ func runWith(ctx context.Context, client *github.Client, owner, repo string, num
 	return nil
 }
 
-func parsePRNumber(raw string) (int, error) {
-	number, err := strconv.Atoi(strings.TrimSpace(raw))
-	if err != nil || number <= 0 {
-		return 0, fmt.Errorf("PR_NUMBER %q is not a positive integer", raw)
-	}
-	return number, nil
-}
-
 // skipReason 返回跳过原因；空串表示应当继续请求审查。
 // 纯函数，便于单测。
 func skipReason(pr *github.PullRequest) string {
@@ -149,10 +140,8 @@ func skipReason(pr *github.PullRequest) string {
 	if state := pr.GetState(); state != "open" {
 		return "is " + state
 	}
-	for _, label := range pr.GetLabels() {
-		if strings.EqualFold(label.GetName(), skipLabel) {
-			return "has label " + skipLabel
-		}
+	if util.HasLabel(pr.GetLabels(), skipLabel) {
+		return "has label " + skipLabel
 	}
 	return ""
 }

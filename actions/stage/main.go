@@ -187,7 +187,7 @@ func checkRateLimitBeforeStage(repoCount int) error {
 	ctx, cancel := context.WithTimeout(githubContext, 10*time.Second)
 	defer cancel()
 
-	owner, repo, ok := bazaarOwnerRepo()
+	owner, repo, ok := util.SplitOwnerRepo(GITHUB_REPOSITORY)
 	if !ok {
 		return fmt.Errorf("probe rate headers: GITHUB_REPOSITORY not set / invalid")
 	}

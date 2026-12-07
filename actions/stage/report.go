@@ -16,7 +16,6 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
-	"net/http"
 	"os"
 	"slices"
 	"strconv"
@@ -124,14 +123,6 @@ func (c *stageReportCollector) snapshot() []stageReport {
 	out := make([]stageReport, len(c.reports))
 	copy(out, c.reports)
 	return out
-}
-
-func bazaarOwnerRepo() (owner, repo string, ok bool) {
-	owner, repo, cutOK := strings.Cut(GITHUB_REPOSITORY, "/")
-	if !cutOK || owner == "" || repo == "" {
-		return "", "", false
-	}
-	return owner, repo, true
 }
 
 func stageFailIssueTitle(packageType rules.PackageType, ownerRepo string) string {
@@ -255,33 +246,6 @@ func stageFailIssueContentEqual(a, b string) bool {
 	return stageFailIssueComparableBody(a) == stageFailIssueComparableBody(b)
 }
 
-func ensureStageFailLabel(ctx context.Context, client *github.Client, owner, repo string) error {
-	_, resp, err := client.Issues.GetLabel(ctx, owner, repo, stageFailLabel)
-	if err == nil {
-		return nil
-	}
-	if resp == nil || resp.StatusCode != http.StatusNotFound {
-		return err
-	}
-	name := stageFailLabel
-	color := "D73A4A"
-	desc := "Stage indexing failed for a bazaar package repo"
-	_, _, err = client.Issues.CreateLabel(ctx, owner, repo, &github.Label{
-		Name:        &name,
-		Color:       &color,
-		Description: &desc,
-	})
-	if err != nil {
-		// 并发创建时可能已存在
-		if _, _, getErr := client.Issues.GetLabel(ctx, owner, repo, stageFailLabel); getErr == nil {
-			return nil
-		}
-		return err
-	}
-	logger.Infof("created repo label %q", stageFailLabel)
-	return nil
-}
-
 func listOpenStageFailIssues(ctx context.Context, client *github.Client, owner, repo string) ([]stageFailIssue, error) {
 	var out []stageFailIssue
 	opts := &github.IssueListByRepoOptions{
@@ -385,13 +349,17 @@ func stageFailDelistedRepos(issuesByRepo map[string][]stageFailIssue, listed Set
 // 仍有 open Issue 但已不在任一 *s.txt 的仓（下架 / 换维护者旧仓）按 delisted 关闭。
 // listed 须为当前完整包列表：不得用「本轮未出现在 reports」判断下架（增量跳过类型、限流中止时会误关）。
 func syncStageFailReports(ctx context.Context, client *github.Client, reports []stageReport, listed Set) error {
-	owner, repo, ok := bazaarOwnerRepo()
+	owner, repo, ok := util.SplitOwnerRepo(GITHUB_REPOSITORY)
 	if !ok {
 		logger.Errorf("skip stage-fail issue sync: GITHUB_REPOSITORY not set / invalid")
 		return nil
 	}
-	if err := ensureStageFailLabel(ctx, client, owner, repo); err != nil {
+	created, err := util.EnsureRepoLabel(ctx, client, owner, repo, stageFailLabel, "D73A4A", "Stage indexing failed for a bazaar package repo")
+	if err != nil {
 		return fmt.Errorf("ensure label %q: %w", stageFailLabel, err)
+	}
+	if created {
+		logger.Infof("created repo label %q", stageFailLabel)
 	}
 	existing, err := listOpenStageFailIssues(ctx, client, owner, repo)
 	if err != nil {

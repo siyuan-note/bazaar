@@ -116,21 +116,6 @@ func TestAssigneeCandidates(t *testing.T) {
 	})
 }
 
-func TestHasLabel(t *testing.T) {
-	t.Parallel()
-
-	issue := &github.Issue{Labels: []*github.Label{{Name: github.Ptr("stage-fail")}}}
-	if !hasLabel(issue, "Stage-Fail") {
-		t.Fatal("label lookup should be case-insensitive")
-	}
-	if hasLabel(issue, "bug") {
-		t.Fatal("unexpected label match")
-	}
-	if hasLabel(&github.Issue{}, "stage-fail") {
-		t.Fatal("empty issue should not match")
-	}
-}
-
 func issueJSON(state string, author string, labels, assignees []string) map[string]any {
 	labelItems := make([]any, 0, len(labels))
 	for _, label := range labels {

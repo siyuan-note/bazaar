@@ -28,6 +28,21 @@ func writeJSON(t *testing.T, w http.ResponseWriter, status int, v any) {
 	}
 }
 
+func TestHasLabel(t *testing.T) {
+	t.Parallel()
+
+	labels := []*github.Label{{Name: github.Ptr("stage-fail")}}
+	if !HasLabel(labels, "Stage-Fail") {
+		t.Fatal("label lookup should be case-insensitive")
+	}
+	if HasLabel(labels, "bug") {
+		t.Fatal("unexpected label match")
+	}
+	if HasLabel(nil, "stage-fail") {
+		t.Fatal("empty label list should not match")
+	}
+}
+
 func TestEnsureRepoLabel(t *testing.T) {
 	t.Parallel()
 
