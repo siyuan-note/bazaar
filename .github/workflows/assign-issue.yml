@@ -1,0 +1,48 @@
+name: Assign Issue
+
+# 给非 Stage 工作流产生的 Issue 自动 assign 维护者。
+#
+# Stage 为每个入库失败的包创建带 `stage-fail` 标签的 Issue（正文已 @ 包作者），
+# 这类 Issue 不在这里处理；其余 Issue（人工提交、其它自动化）在 opened / reopened 时
+# 从 BAZAAR_MAINTAINERS（未设置时回退 BAZAAR_REVIEWERS）assign 维护者。
+#
+# 跳过规则由 actions/assign-issue 实现：带 stage-fail 标签、已有 assignee、
+# 非 open、PR（防御性判断）都不处理。
+#
+# 注意：用 GITHUB_TOKEN 创建的 Issue 不会触发 issues 事件（GitHub 的防递归规则）。
+# 其它工作流若用 GITHUB_TOKEN 创建 Issue，需要在创建后直接执行本 action
+# （设置 ISSUE_NUMBER 后 `go run ./actions/assign-issue`），或改用 PAT 创建。
+on:
+  issues:
+    types:
+      - opened
+      - reopened
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  assign:
+    if: github.repository_owner == 'siyuan-note'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Golang
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: 'go.mod'
+          cache: false
+
+      - name: Assign maintainers
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          BAZAAR_MAINTAINERS: ${{ vars.BAZAAR_MAINTAINERS }}
+          BAZAAR_REVIEWERS: ${{ vars.BAZAAR_REVIEWERS }}
+        run: go run ./actions/assign-issue

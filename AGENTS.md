@@ -69,6 +69,17 @@ Stage 侧有一条自愈不变式：增量与定时 heal 都把「列表」与�
 
 意图只绑 PR head SHA，而包仓库的 Release 可以在 PR 不变的情况下更换。因此只要 PR 最近一次检查是失败的（带 `ci-failed`），即使保留期内仍有旧意图也拒绝合并，等新的通过结论——否则「通过一次、后来换了个不合规的 Release」会被旧意图放行。
 
+## 自动指派 issue 维护者
+
+`.github/workflows/assign-issue.yml` 在 issue `opened` / `reopened` 时运行 `actions/assign-issue`，从仓库 Variables 的 `BAZAAR_MAINTAINERS`（未设置时回退 `BAZAAR_REVIEWERS`）按名单 assign 维护者。
+
+- 带 `stage-fail` 标签的 issue 不处理：那是 Stage 为单个包创建的 Issue，正文已 @ 包作者，再 assign 维护者只会制造重复通知
+- 已有 assignee 的 issue 不处理，不覆盖人工指派
+- 名单里混入非仓库协作者时，整批指派失败会退回逐个添加，只跳过无效用户名
+- 单个 issue 最多 10 个 assignee（GitHub 限制），名单超出部分会被截断
+
+限制：用 `GITHUB_TOKEN` 创建 issue 不会触发 `issues` 事件（GitHub 防递归规则）。其它工作流若要用 `GITHUB_TOKEN` 创建需要指派的 issue，须在创建后直接执行同一 action（设置 `ISSUE_NUMBER` 后 `go run ./actions/assign-issue`），或改用 PAT 创建。
+
 ## 弃用集市包
 
 弃用用于仍上架、仍可安装和更新，但已不建议新用户选用的包。它不承担安全封禁或下架职责；需要移除分发时走下方「下架集市包」流程。
