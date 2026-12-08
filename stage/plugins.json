@@ -1,6 +1,194 @@
 {
   "repos": [
     {
+      "created": "2026-11-22T14:19:09Z",
+      "installSize": 318960,
+      "openIssues": 0,
+      "package": {
+        "author": "chen",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Shows a live child-document and referenced-document tree above every document, plus a right-side H1-H6 heading outline, with per-level pinning, #tags, reading markers (unread/read or custom tags via document custom attributes), temporary name/time sorting, and a sticky toolbar, without writing to the document.",
+          "zh-CN": "在当前文档上方显示真实子文档与逐篇引用目录，右侧显示 H1–H6 标题大纲，支持阅读标记（未读/已读或自定义 tag，存于文档自定义属性）、层级置顶、文档 #标签、引用与被引用关系、拖拽移动、移动确认、多选删除和吸顶工具栏，不写入正文。"
+        },
+        "displayName": {
+          "default": "Auto Directory",
+          "zh-CN": "自动目录"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "目录",
+          "文档树",
+          "子文档",
+          "自动目录",
+          "directory",
+          "outline",
+          "toc",
+          "置顶",
+          "标签",
+          "标题大纲",
+          "排序",
+          "sort",
+          "阅读标记"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-auto-directory",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/chenrongchaogiveme/siyuan-auto-directory",
+        "version": "1.5.0"
+      },
+      "packageZipAssetId": 850996654,
+      "packageZipSha256": "8ef2c62ffcc13fe835991e85ea35bb0c160a4371c2c3a9f8fe5899d6adae3565",
+      "repoRef": "v1.5.0",
+      "size": 116745,
+      "stars": 0,
+      "updated": "2026-12-08T15:15:12Z",
+      "url": "chenrongchaogiveme/siyuan-auto-directory@8ef2c62"
+    },
+    {
+      "created": "2026-07-21T12:17:20Z",
+      "installSize": 496535,
+      "openIssues": 0,
+      "package": {
+        "author": "游夏",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin"
+        ],
+        "description": {
+          "default": "Embed a unified stock block to record trades, view fundamentals and compare normalized price trends.",
+          "zh_CN": "在思源文档中嵌入统一股票块，支持记录交易、查看基本面与归一化走势对比。"
+        },
+        "displayName": {
+          "default": "Stock Block",
+          "zh_CN": "股票块"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "funding": {
+          "custom": [
+            "https://fastly.jsdelivr.net/gh/fujingzhai/stock-block@main/assets/sponsor-wechat.png",
+            "https://fastly.jsdelivr.net/gh/fujingzhai/stock-block@main/assets/sponsor-alipay.jpg"
+          ]
+        },
+        "icon": "icon.png",
+        "keywords": [
+          "stock",
+          "股票",
+          "持仓",
+          "走势",
+          "基本面",
+          "对比"
+        ],
+        "minAppVersion": "3.6.0",
+        "name": "stock-block",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/fujingzhai/stock-block",
+        "version": "0.3.8"
+      },
+      "packageZipAssetId": 850973441,
+      "packageZipSha256": "33888fd797810ac4eaa315a631d6c179db5e673e041736bc7e3619971d35021c",
+      "repoRef": "v0.3.8",
+      "size": 180686,
+      "stars": 1,
+      "updated": "2026-12-08T15:09:15Z",
+      "url": "fujingzhai/stock-block@33888fd"
+    },
+    {
+      "created": "2025-11-26T14:43:52Z",
+      "installSize": 19475217,
+      "openIssues": 7,
+      "package": {
+        "author": "mm-o",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "专业电子书阅读器，支持 EPUB/PDF/MOBI/TXT/在线小说；PDF 支持高亮、墨迹、形状、表单、印章、签名、图片、截图、搜索、打印、导出和回链，并提供标注笔记、词典、翻译、主题与书架管理",
+          "en_US": "Professional eBook reader for EPUB/PDF/MOBI/TXT/online novels. PDFs support highlights, ink, shapes, forms, stamps, signatures, images, screenshots, search, printing, export, and backlinks, with annotation notes, dictionary, translation, themes, and bookshelf management."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiReader",
+          "zh_CN": "思阅-思源 EPUB/PDF 阅读器"
+        },
+        "frontends": [
+          "all"
+        ],
+        "funding": {
+          "custom": [
+            "https://745201.xyz/pay.jpg"
+          ]
+        },
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "阅读",
+          "reading",
+          "电子书",
+          "ebook",
+          "pdf",
+          "epub",
+          "mobi",
+          "txt",
+          "azw3",
+          "fb2",
+          "cbz",
+          "sireader",
+          "思阅",
+          "标注",
+          "annotation",
+          "笔记",
+          "note",
+          "书签",
+          "bookmark",
+          "词典",
+          "dictionary",
+          "书源",
+          "book source",
+          "在线小说",
+          "online novel",
+          "主题",
+          "theme"
+        ],
+        "minAppVersion": "3.6.5",
+        "name": "siyuan-sireader",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/mm-o/siyuan-sireader",
+        "version": "3.1.0"
+      },
+      "packageZipAssetId": 850964858,
+      "packageZipSha256": "238bb0147ca9069cd1426b74786bd3d78fb4606616b4f7f705de0dd8bec9e92b",
+      "repoRef": "v3.1.0",
+      "size": 7561314,
+      "stars": 35,
+      "updated": "2026-12-08T15:07:04Z",
+      "url": "mm-o/siyuan-sireader@238bb01"
+    },
+    {
       "created": "2026-12-06T08:32:47Z",
       "installSize": 770753,
       "openIssues": 0,
@@ -739,83 +927,6 @@
       "stars": 46,
       "updated": "2026-12-08T02:48:23Z",
       "url": "Szerelem0617/siyuan-plugins-index@f06b78e"
-    },
-    {
-      "created": "2025-11-26T14:43:52Z",
-      "installSize": 20013560,
-      "openIssues": 7,
-      "package": {
-        "author": "mm-o",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "专业电子书阅读器，支持 EPUB/PDF/MOBI/TXT/在线小说；PDF 支持高亮、墨迹、形状、表单、印章、签名、图片、截图、搜索、打印、导出和回链，并提供标注笔记、词典、翻译、主题与书架管理",
-          "en_US": "Professional eBook reader for EPUB/PDF/MOBI/TXT/online novels. PDFs support highlights, ink, shapes, forms, stamps, signatures, images, screenshots, search, printing, export, and backlinks, with annotation notes, dictionary, translation, themes, and bookshelf management."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiReader",
-          "zh_CN": "思阅-思源 EPUB/PDF 阅读器"
-        },
-        "frontends": [
-          "all"
-        ],
-        "funding": {
-          "custom": [
-            "https://745201.xyz/pay.jpg"
-          ]
-        },
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "阅读",
-          "reading",
-          "电子书",
-          "ebook",
-          "pdf",
-          "epub",
-          "mobi",
-          "txt",
-          "azw3",
-          "fb2",
-          "cbz",
-          "sireader",
-          "思阅",
-          "标注",
-          "annotation",
-          "笔记",
-          "note",
-          "书签",
-          "bookmark",
-          "词典",
-          "dictionary",
-          "书源",
-          "book source",
-          "在线小说",
-          "online novel",
-          "主题",
-          "theme"
-        ],
-        "minAppVersion": "3.6.5",
-        "name": "siyuan-sireader",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/mm-o/siyuan-sireader",
-        "version": "3.0.0"
-      },
-      "packageZipAssetId": 848175404,
-      "packageZipSha256": "10a3a86ef01dbcdb5701c8fb04f1ba3e239527222d68dc372465370bbe90995e",
-      "repoRef": "v3.0.0",
-      "size": 7722949,
-      "stars": 35,
-      "updated": "2026-12-08T01:23:56Z",
-      "url": "mm-o/siyuan-sireader@10a3a86"
     },
     {
       "created": "2026-09-04T04:34:58Z",
@@ -2002,59 +2113,6 @@
       "stars": 0,
       "updated": "2026-12-06T14:14:43Z",
       "url": "wmy2981/docs-explorer-siyuan@2c10e58"
-    },
-    {
-      "created": "2026-11-22T14:19:09Z",
-      "installSize": 290730,
-      "openIssues": 0,
-      "package": {
-        "author": "chen",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Shows a live child-document and referenced-document tree above every document, plus a right-side H1–H6 heading outline, with per-level pinning, #tags, and temporary name/time sorting, without writing to the document.",
-          "zh-CN": "在当前文档上方显示真实子文档与逐篇引用目录，右侧显示 H1–H6 标题大纲，支持临时排序、层级置顶、文档 #标签、引用与被引用关系、拖拽移动、移动确认和多选删除，不写入正文。"
-        },
-        "displayName": {
-          "default": "Auto Directory",
-          "zh-CN": "自动目录"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "目录",
-          "文档树",
-          "子文档",
-          "自动目录",
-          "directory",
-          "outline",
-          "toc",
-          "置顶",
-          "标签",
-          "标题大纲",
-          "排序",
-          "sort"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-auto-directory",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/chenrongchaogiveme/siyuan-auto-directory",
-        "version": "1.4.0"
-      },
-      "packageZipAssetId": 841183748,
-      "packageZipSha256": "ea4bde340d068576809e973c27395a2984e0c09a1cc7063d81de86e33af63681",
-      "repoRef": "v1.4.0",
-      "size": 109580,
-      "stars": 0,
-      "updated": "2026-12-06T14:10:16Z",
-      "url": "chenrongchaogiveme/siyuan-auto-directory@ea4bde3"
     },
     {
       "created": "2026-10-28T15:33:34Z",
@@ -24825,61 +24883,6 @@
       "stars": 18,
       "updated": "2026-07-21T13:33:13Z",
       "url": "Zuoqiu-Yingyi/siyuan-plugin-custom-block@a1d3fe5"
-    },
-    {
-      "created": "2026-07-21T12:17:20Z",
-      "installSize": 495904,
-      "openIssues": 0,
-      "package": {
-        "author": "游夏",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin"
-        ],
-        "description": {
-          "default": "Embed a unified stock block to record trades, view fundamentals and compare normalized price trends.",
-          "zh_CN": "在思源文档中嵌入统一股票块，支持记录交易、查看基本面与归一化走势对比。"
-        },
-        "displayName": {
-          "default": "Stock Block",
-          "zh_CN": "股票块"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "funding": {
-          "custom": [
-            "https://fastly.jsdelivr.net/gh/fujingzhai/stock-block@main/assets/sponsor-wechat.png",
-            "https://fastly.jsdelivr.net/gh/fujingzhai/stock-block@main/assets/sponsor-alipay.jpg"
-          ]
-        },
-        "keywords": [
-          "stock",
-          "股票",
-          "持仓",
-          "走势",
-          "基本面",
-          "对比"
-        ],
-        "minAppVersion": "3.6.0",
-        "name": "stock-block",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/fujingzhai/stock-block",
-        "version": "0.3.7"
-      },
-      "packageZipAssetId": 484634782,
-      "packageZipSha256": "bd246cd71367911976a13839f28d777f2557a17288e59f260a9612c95ab9c47b",
-      "repoRef": "v0.3.7",
-      "size": 180401,
-      "stars": 1,
-      "updated": "2026-07-21T12:17:16Z",
-      "url": "fujingzhai/stock-block@bd246cd"
     },
     {
       "created": "2026-07-21T12:16:53Z",
