@@ -1,6 +1,106 @@
 {
   "repos": [
     {
+      "created": "2026-12-06T08:32:47Z",
+      "installSize": 770753,
+      "openIssues": 0,
+      "package": {
+        "author": "Masque",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A WeRead dashboard for SiYuan: today&#39;s reading, bookshelf, review calendar, reading wall and stats.",
+          "zh-CN": "在思源笔记里看微信读书：今日阅读、书架、笔记回顾、读书墙、阅读统计。"
+        },
+        "displayName": {
+          "default": "WeRead Dashboard",
+          "zh-CN": "微信读书看板"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "微信读书",
+          "weread",
+          "阅读统计",
+          "读书笔记",
+          "dashboard"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-plugin-weread-dashboard",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/Masque423/siyuan-plugin-weread-dashboard",
+        "version": "1.0.1"
+      },
+      "packageZipAssetId": 850730899,
+      "packageZipSha256": "2d079331a08f59ce304aee3479127d985ca96bf17110385b2eba37261238990f",
+      "repoRef": "v1.0.1",
+      "size": 445391,
+      "stars": 0,
+      "updated": "2026-12-08T14:07:01Z",
+      "url": "Masque423/siyuan-plugin-weread-dashboard@2d07933"
+    },
+    {
+      "created": "2026-11-02T01:20:16Z",
+      "installSize": 1666613,
+      "openIssues": 0,
+      "package": {
+        "author": "ccztao",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Mankeep — relationships, dated organization history, birthdays and notes in SiYuan: one person, one document, backed by a native database.",
+          "en_US": "Mankeep Contacts — manage contacts, relationships, dated organization history, birthdays, interactions and ledgers in SiYuan: one person, one document, backed by a native database.",
+          "zh_CN": "Mankeep：在思源笔记里管理联系人、关系、组织经历、生日与备注；一人一文档，原生数据库作主干。"
+        },
+        "displayName": {
+          "default": "Mankeep人脉",
+          "en_US": "Mankeep Contacts"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "Mankeep",
+          "人脉",
+          "联系人",
+          "通讯录",
+          "CRM",
+          "生日",
+          "关系"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-mankeep",
+        "preview": "preview.jpg",
+        "readme": {
+          "default": "README.md",
+          "en_US": "README.en.md"
+        },
+        "url": "https://github.com/ccztao/siyuan-mankeep",
+        "version": "0.59.6"
+      },
+      "packageZipAssetId": 850700471,
+      "packageZipSha256": "c740ce70391be39a86ce66cf19c02aead851654b8edae1b9fb3e59221e8d8241",
+      "repoRef": "0.59.6",
+      "size": 888235,
+      "stars": 3,
+      "updated": "2026-12-08T13:58:50Z",
+      "url": "ccztao/siyuan-mankeep@c740ce7"
+    },
+    {
       "created": "2026-12-08T13:09:09Z",
       "installSize": 1126615,
       "openIssues": 0,
@@ -1413,59 +1513,6 @@
       "url": "5kyfkr/siyuan-plugin-task-horizon@a09e9c4"
     },
     {
-      "created": "2026-11-02T01:20:16Z",
-      "installSize": 1659313,
-      "openIssues": 0,
-      "package": {
-        "author": "ccztao",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Mankeep — relationships, dated organization history, birthdays and notes in SiYuan: one person, one document, backed by a native database.",
-          "en_US": "Mankeep Contacts — manage contacts, relationships, dated organization history, birthdays, interactions and ledgers in SiYuan: one person, one document, backed by a native database.",
-          "zh_CN": "Mankeep：在思源笔记里管理联系人、关系、组织经历、生日与备注；一人一文档，原生数据库作主干。"
-        },
-        "displayName": {
-          "default": "Mankeep人脉",
-          "en_US": "Mankeep Contacts"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "Mankeep",
-          "人脉",
-          "联系人",
-          "通讯录",
-          "CRM",
-          "生日",
-          "关系"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-mankeep",
-        "preview": "preview.jpg",
-        "readme": {
-          "default": "README.md",
-          "en_US": "README.en.md"
-        },
-        "url": "https://github.com/ccztao/siyuan-mankeep",
-        "version": "0.59.5"
-      },
-      "packageZipAssetId": 846083084,
-      "packageZipSha256": "8ec3818215138be052aacf6c472d475db6ce630937177dbd567b5eec68378df2",
-      "repoRef": "0.59.5",
-      "size": 885904,
-      "stars": 3,
-      "updated": "2026-12-07T15:09:35Z",
-      "url": "ccztao/siyuan-mankeep@8ec3818"
-    },
-    {
       "created": "2026-12-07T12:18:34Z",
       "installSize": 190059,
       "openIssues": 0,
@@ -2120,53 +2167,6 @@
       "stars": 0,
       "updated": "2026-12-06T11:49:27Z",
       "url": "famotime/siyuan-tag-manager@f6fff0c"
-    },
-    {
-      "created": "2026-12-06T08:32:47Z",
-      "installSize": 768477,
-      "openIssues": 0,
-      "package": {
-        "author": "Masque",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A WeRead dashboard for SiYuan: today&#39;s reading, bookshelf, review calendar, reading wall and stats.",
-          "zh-CN": "在思源笔记里看微信读书：今日阅读、书架、笔记回顾、读书墙、阅读统计。"
-        },
-        "displayName": {
-          "default": "WeRead Dashboard",
-          "zh-CN": "微信读书看板"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "微信读书",
-          "weread",
-          "阅读统计",
-          "读书笔记",
-          "dashboard"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-plugin-weread-dashboard",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/Masque423/siyuan-plugin-weread-dashboard",
-        "version": "1.0.0"
-      },
-      "packageZipAssetId": 840072609,
-      "packageZipSha256": "febb6a517f695756188f57116fe74d29efe344861e2d45eaabc9dd2a36b92526",
-      "repoRef": "v1.0.0",
-      "size": 444823,
-      "stars": 0,
-      "updated": "2026-12-06T08:32:47Z",
-      "url": "Masque423/siyuan-plugin-weread-dashboard@febb6a5"
     },
     {
       "created": "2026-11-14T17:20:27Z",
