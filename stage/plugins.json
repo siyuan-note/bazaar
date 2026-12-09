@@ -1,6 +1,165 @@
 {
   "repos": [
     {
+      "created": "2026-11-27T10:02:21Z",
+      "installSize": 534411,
+      "openIssues": 0,
+      "package": {
+        "author": "Paiyunshou",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Insert citations from SiYuan databases and auto-build a reference list: paper library, statute library, three marker styles, GB/T 7714-2015",
+          "zh_CN": "从思源数据库插入引注，文末自动生成参考文献与法规依据：文献库/法规库分开、三种正文标记、GB/T 7714-2015"
+        },
+        "displayName": {
+          "default": "CiteDB",
+          "zh_CN": "引注 CiteDB"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "引注",
+          "参考文献",
+          "法规",
+          "citation",
+          "bibliography",
+          "reference",
+          "财税"
+        ],
+        "minAppVersion": "3.1.13",
+        "name": "siyuan-plugin-citedb",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/Paiyunshou/siyuan-plugin-citedb",
+        "version": "1.1.1"
+      },
+      "packageZipAssetId": 853476352,
+      "packageZipSha256": "3b8f3e06c2d5be828a7c1e8063ec5c560d63159d87280b35c9fc4f1feeea0ff7",
+      "repoRef": "v1.1.1",
+      "size": 406086,
+      "stars": 1,
+      "updated": "2026-12-09T03:14:05Z",
+      "url": "Paiyunshou/siyuan-plugin-citedb@3b8f3e0"
+    },
+    {
+      "created": "2026-12-07T10:22:55Z",
+      "installSize": 477568,
+      "openIssues": 0,
+      "package": {
+        "author": "xwndo",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A traditional 3-pane folder &amp; note navigator for SiYuan Note.",
+          "zh_CN": "书页（Folio）：为思源笔记打造的传统三分栏目录与文档浏览插件（左侧双栏停靠面板 + 原生主编辑区）。"
+        },
+        "displayName": {
+          "default": "Folio",
+          "zh_CN": "书页"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "folio",
+          "书页",
+          "navigator",
+          "folder",
+          "three-pane",
+          "三分栏",
+          "目录",
+          "导航"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "folio",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/xwndo/folio",
+        "version": "0.4.9"
+      },
+      "packageZipAssetId": 853335253,
+      "packageZipSha256": "d024a19e51e5fdae96ca00f900c0cf7c84c0a1ffac1aa08932a781c9407f1f31",
+      "repoRef": "v0.4.9",
+      "size": 239721,
+      "stars": 0,
+      "updated": "2026-12-09T02:29:37Z",
+      "url": "xwndo/folio@d024a19"
+    },
+    {
+      "created": "2026-12-08T09:10:42Z",
+      "installSize": 616930,
+      "openIssues": 0,
+      "package": {
+        "author": "Brian",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "VS Code 风格的文档内查找与替换，支持正则表达式、批量替换、选区搜索和快捷键。"
+        },
+        "displayName": {
+          "default": "页内搜索"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "查找",
+          "搜索",
+          "替换",
+          "搜索替换",
+          "查找替换",
+          "页内查找",
+          "批量替换",
+          "正则表达式",
+          "正则替换",
+          "文档内搜索",
+          "选区搜索",
+          "高亮",
+          "快捷键",
+          "VS Code",
+          "vscode",
+          "Ctrl+F",
+          "find",
+          "replace",
+          "search",
+          "regex"
+        ],
+        "minAppVersion": "3.5.7",
+        "name": "siyuan-plugin-vscode-search",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/bilenth/siyuan-plugin-vscode-search",
+        "version": "1.0.1"
+      },
+      "packageZipAssetId": 853300012,
+      "packageZipSha256": "ba8b63e4366e17c6c9dcf2e7f487cc6fba93871e2d501ede666a1eec884be469",
+      "repoRef": "1.0.1",
+      "size": 347083,
+      "stars": 0,
+      "updated": "2026-12-09T02:18:46Z",
+      "url": "bilenth/siyuan-plugin-vscode-search@ba8b63e"
+    },
+    {
       "created": "2026-10-07T05:01:39Z",
       "installSize": 327860,
       "openIssues": 0,
@@ -846,55 +1005,6 @@
       "url": "egeguenes/siyuan-vault@fdcdcf4"
     },
     {
-      "created": "2026-12-07T10:22:55Z",
-      "installSize": 458152,
-      "openIssues": 0,
-      "package": {
-        "author": "xwndo",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A traditional 3-pane folder &amp; note navigator for SiYuan Note.",
-          "zh_CN": "书页（Folio）：为思源笔记打造的传统三分栏目录与文档浏览插件（左侧双栏停靠面板 + 原生主编辑区）。"
-        },
-        "displayName": {
-          "default": "Folio",
-          "zh_CN": "书页"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "folio",
-          "书页",
-          "navigator",
-          "folder",
-          "three-pane",
-          "三分栏",
-          "目录",
-          "导航"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "folio",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/xwndo/folio",
-        "version": "0.4.8"
-      },
-      "packageZipAssetId": 850246923,
-      "packageZipSha256": "98a2291137e0408343c03f61f6ba1cbffe3e381bc95cbed9567dfbf00bfe22b4",
-      "repoRef": "v0.4.8",
-      "size": 235672,
-      "stars": 0,
-      "updated": "2026-12-08T11:55:37Z",
-      "url": "xwndo/folio@98a2291"
-    },
-    {
       "created": "2026-12-08T10:40:20Z",
       "installSize": 173288,
       "openIssues": 0,
@@ -993,50 +1103,6 @@
       "stars": 0,
       "updated": "2026-12-08T10:11:49Z",
       "url": "symmetriae/siyuan-typst-notes@6c562d7"
-    },
-    {
-      "created": "2026-12-08T09:10:42Z",
-      "installSize": 631397,
-      "openIssues": 0,
-      "package": {
-        "author": "Brian",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "当前文档内的悬浮查找替换，支持正则、选区、历史和可撤销替换。"
-        },
-        "displayName": {
-          "default": "VS Code 风格查找替换"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "搜索",
-          "替换",
-          "VS Code",
-          "find",
-          "replace"
-        ],
-        "minAppVersion": "3.5.7",
-        "name": "siyuan-plugin-vscode-search",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/bilenth/siyuan-plugin-vscode-search",
-        "version": "1.0.0"
-      },
-      "packageZipAssetId": 849647796,
-      "packageZipSha256": "c9316d092707b667a5bfd897cd1eafe0e2ef57991a4482f9309a76edb80d0e0c",
-      "repoRef": "1.0.0",
-      "size": 353245,
-      "stars": 0,
-      "updated": "2026-12-08T09:10:42Z",
-      "url": "bilenth/siyuan-plugin-vscode-search@c9316d0"
     },
     {
       "created": "2026-12-07T10:24:46Z",
@@ -6117,57 +6183,6 @@
       "stars": 0,
       "updated": "2026-11-27T13:12:13Z",
       "url": "JUDESTRAHM/siyuan-heading-tidy@9c864a3"
-    },
-    {
-      "created": "2026-11-27T10:02:21Z",
-      "installSize": 515716,
-      "openIssues": 0,
-      "package": {
-        "author": "Paiyunshou",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Insert citations from SiYuan databases and auto-build a reference list: paper library, statute library, three marker styles, GB/T 7714-2015",
-          "zh_CN": "从思源数据库插入引注，文末自动生成参考文献与法规依据：文献库/法规库分开、三种正文标记、GB/T 7714-2015"
-        },
-        "displayName": {
-          "default": "CiteDB",
-          "zh_CN": "引注 CiteDB"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "引注",
-          "参考文献",
-          "法规",
-          "citation",
-          "bibliography",
-          "reference",
-          "财税"
-        ],
-        "minAppVersion": "3.1.13",
-        "name": "siyuan-plugin-citedb",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/Paiyunshou/siyuan-plugin-citedb",
-        "version": "1.0.0"
-      },
-      "packageZipAssetId": 799305465,
-      "packageZipSha256": "a918701df174139cae866721b930ca8ac5a8ff056801a9a42ca3653ed7655198",
-      "repoRef": "v1.0.0",
-      "size": 400276,
-      "stars": 1,
-      "updated": "2026-11-27T10:02:21Z",
-      "url": "Paiyunshou/siyuan-plugin-citedb@a918701"
     },
     {
       "created": "2026-11-27T10:01:27Z",
