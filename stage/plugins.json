@@ -1,6 +1,157 @@
 {
   "repos": [
     {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 33887705,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker"
+        ],
+        "description": {
+          "default": "为思源提供实验性 Typst 数学公式渲染，支持中文字体与块公式布局修复。",
+          "en": "Experimental Typst math rendering for SiYuan, with CJK fonts and block-layout fixes.",
+          "en-GB": "Experimental Typst math rendering for SiYuan, with CJK fonts and block-layout fixes."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.1.8"
+      },
+      "packageZipAssetId": 858787705,
+      "packageZipSha256": "61dc350e92505663794bc68aa8c582c0b000efbea808e5222940722e01cfd0bd",
+      "repoRef": "v0.1.8",
+      "size": 28791162,
+      "stars": 0,
+      "updated": "2026-12-10T05:13:21Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@61dc350"
+    },
+    {
+      "created": "2026-11-02T01:20:16Z",
+      "installSize": 1668795,
+      "openIssues": 0,
+      "package": {
+        "author": "ccztao",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Mankeep — relationships, dated organization history, birthdays and notes in SiYuan: one person, one document, backed by a native database.",
+          "en_US": "Mankeep Contacts — manage contacts, relationships, dated organization history, birthdays, interactions and ledgers in SiYuan: one person, one document, backed by a native database.",
+          "zh_CN": "Mankeep：在思源笔记里管理联系人、关系、组织经历、生日与备注；一人一文档，原生数据库作主干。"
+        },
+        "displayName": {
+          "default": "Mankeep人脉",
+          "en_US": "Mankeep Contacts"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "Mankeep",
+          "人脉",
+          "联系人",
+          "通讯录",
+          "CRM",
+          "生日",
+          "关系"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-mankeep",
+        "preview": "preview.jpg",
+        "readme": {
+          "default": "README.md",
+          "en_US": "README.en.md"
+        },
+        "url": "https://github.com/ccztao/siyuan-mankeep",
+        "version": "0.59.7"
+      },
+      "packageZipAssetId": 858694921,
+      "packageZipSha256": "5d4361912d0c32aa783de2c2bb802799cecdbe1d2f5283c7f309ed911ed4d6bd",
+      "repoRef": "0.59.7",
+      "size": 889038,
+      "stars": 3,
+      "updated": "2026-12-10T04:40:12Z",
+      "url": "ccztao/siyuan-mankeep@5d43619"
+    },
+    {
+      "created": "2026-12-08T10:40:20Z",
+      "installSize": 270144,
+      "openIssues": 0,
+      "package": {
+        "author": "Pius-x",
+        "backends": [
+          "windows"
+        ],
+        "description": {
+          "default": "A floating desktop todo list backed by a SiYuan database (Windows only)",
+          "zh-CN": "在 Windows 桌面悬浮显示思源数据库中的未完成任务"
+        },
+        "displayName": {
+          "default": "Desktop Todo",
+          "zh-CN": "桌面待办"
+        },
+        "frontends": [
+          "desktop"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "windows"
+        ],
+        "keywords": [
+          "todo",
+          "widget",
+          "desktop",
+          "待办",
+          "桌面"
+        ],
+        "minAppVersion": "3.7.0",
+        "name": "siyuan-todo-widget",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/Pius-x/siyuan-todo-widget",
+        "version": "1.1.3"
+      },
+      "packageZipAssetId": 858643572,
+      "packageZipSha256": "eb76cd7cc591b24d76a39e6e97adb01fc5667789cb36e01e65f1b5e0ef7fd9c2",
+      "repoRef": "v1.1.3",
+      "size": 145357,
+      "stars": 0,
+      "updated": "2026-12-10T04:23:59Z",
+      "url": "Pius-x/siyuan-todo-widget@eb76cd7"
+    },
+    {
       "created": "2026-05-17T04:53:38Z",
       "installSize": 2627324,
       "openIssues": 0,
@@ -50,54 +201,6 @@
       "stars": 17,
       "updated": "2026-12-10T04:12:24Z",
       "url": "QYLexpired/Neo-Plus@32231d7"
-    },
-    {
-      "created": "2026-12-08T10:40:20Z",
-      "installSize": 269992,
-      "openIssues": 0,
-      "package": {
-        "author": "Pius-x",
-        "backends": [
-          "windows"
-        ],
-        "description": {
-          "default": "A floating desktop todo list backed by a SiYuan database (Windows only)",
-          "zh-CN": "在 Windows 桌面悬浮显示思源数据库中的未完成任务"
-        },
-        "displayName": {
-          "default": "Desktop Todo",
-          "zh-CN": "桌面待办"
-        },
-        "frontends": [
-          "desktop"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "windows"
-        ],
-        "keywords": [
-          "todo",
-          "widget",
-          "desktop",
-          "待办",
-          "桌面"
-        ],
-        "minAppVersion": "3.7.0",
-        "name": "siyuan-todo-widget",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/Pius-x/siyuan-todo-widget",
-        "version": "1.1.2"
-      },
-      "packageZipAssetId": 858606759,
-      "packageZipSha256": "2eb3988cef2b54addd5aec2a9f90e2a5c98f2bad0816097d7504b99074ef17cb",
-      "repoRef": "v1.1.2",
-      "size": 145350,
-      "stars": 0,
-      "updated": "2026-12-10T04:12:03Z",
-      "url": "Pius-x/siyuan-todo-widget@2eb3988"
     },
     {
       "created": "2026-12-07T13:49:05Z",
@@ -792,56 +895,6 @@
       "stars": 1,
       "updated": "2026-12-10T02:14:18Z",
       "url": "xiaolv-suite/siyuan-exam@3ded6be"
-    },
-    {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 62516311,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker"
-        ],
-        "description": {
-          "default": "为思源提供实验性 Typst 数学公式渲染，支持中文字体与块公式布局修复。",
-          "en": "Experimental Typst math rendering for SiYuan, with CJK fonts and block-layout fixes.",
-          "en-GB": "Experimental Typst math rendering for SiYuan, with CJK fonts and block-layout fixes."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.1.7"
-      },
-      "packageZipAssetId": 858177909,
-      "packageZipSha256": "a2ea38b48a328f7ec240141784e314957d93fe0d25ad3d7233b0798a779e8417",
-      "repoRef": "v0.1.7",
-      "size": 36044699,
-      "stars": 0,
-      "updated": "2026-12-10T01:49:41Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@a2ea38b"
     },
     {
       "created": "2026-11-06T10:54:51Z",
@@ -2206,59 +2259,6 @@
       "stars": 0,
       "updated": "2026-12-08T14:07:01Z",
       "url": "Masque423/siyuan-plugin-weread-dashboard@2d07933"
-    },
-    {
-      "created": "2026-11-02T01:20:16Z",
-      "installSize": 1666613,
-      "openIssues": 0,
-      "package": {
-        "author": "ccztao",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Mankeep — relationships, dated organization history, birthdays and notes in SiYuan: one person, one document, backed by a native database.",
-          "en_US": "Mankeep Contacts — manage contacts, relationships, dated organization history, birthdays, interactions and ledgers in SiYuan: one person, one document, backed by a native database.",
-          "zh_CN": "Mankeep：在思源笔记里管理联系人、关系、组织经历、生日与备注；一人一文档，原生数据库作主干。"
-        },
-        "displayName": {
-          "default": "Mankeep人脉",
-          "en_US": "Mankeep Contacts"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "Mankeep",
-          "人脉",
-          "联系人",
-          "通讯录",
-          "CRM",
-          "生日",
-          "关系"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-mankeep",
-        "preview": "preview.jpg",
-        "readme": {
-          "default": "README.md",
-          "en_US": "README.en.md"
-        },
-        "url": "https://github.com/ccztao/siyuan-mankeep",
-        "version": "0.59.6"
-      },
-      "packageZipAssetId": 850700471,
-      "packageZipSha256": "c740ce70391be39a86ce66cf19c02aead851654b8edae1b9fb3e59221e8d8241",
-      "repoRef": "0.59.6",
-      "size": 888235,
-      "stars": 3,
-      "updated": "2026-12-08T13:58:50Z",
-      "url": "ccztao/siyuan-mankeep@c740ce7"
     },
     {
       "created": "2026-12-08T13:09:09Z",
