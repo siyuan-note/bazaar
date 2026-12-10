@@ -1,6 +1,224 @@
 {
   "repos": [
     {
+      "created": "2026-12-07T10:24:46Z",
+      "installSize": 656618,
+      "openIssues": 0,
+      "package": {
+        "author": "walkongrass",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker"
+        ],
+        "description": {
+          "default": "A daily-note-native task kanban with four columns, timeline, automatic progress updates and Markdown export.",
+          "zh-CN": "把日记里的原生任务汇总为四列看板，支持时间线、自动进展动态与 Markdown 导出。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Daily Todo Kanban",
+          "zh-CN": "日记任务看板"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker"
+        ],
+        "keywords": [
+          "todo",
+          "task",
+          "daily note",
+          "kanban"
+        ],
+        "minAppVersion": "3.8.3",
+        "name": "daily-todo-kanban",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/walkongrass/daily-todo-kanban",
+        "version": "1.3.1"
+      },
+      "packageZipAssetId": 858437799,
+      "packageZipSha256": "53e1f1318b116b16b33298db907cc844818c77a86d3ae5ac95dd3769cf559273",
+      "repoRef": "1.3.1",
+      "size": 445959,
+      "stars": 0,
+      "updated": "2026-12-10T03:14:42Z",
+      "url": "walkongrass/daily-todo-kanban@53e1f13"
+    },
+    {
+      "created": "2026-01-30T09:20:55Z",
+      "installSize": 2111249,
+      "openIssues": 3,
+      "package": {
+        "author": "Szerelem0617",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "【🔓Permanently open source and free】 One-click index insertion, supports batch data management in attribute view.",
+          "zh_CN": "【🔓永久开源免费】 一键插入目录；创建数据库；批量管理数据。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Index Plugin",
+          "zh_CN": "目录插件"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "index",
+          "目录"
+        ],
+        "name": "siyuan-plugins-index",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/Szerelem0617/siyuan-plugins-index",
+        "version": "1.11.4"
+      },
+      "packageZipAssetId": 858388635,
+      "packageZipSha256": "dc4855f3c222a41bbd3b3f59b89c30c416802661fe809f95ec4fb67c18ea2f7e",
+      "repoRef": "v1.11.4",
+      "size": 812680,
+      "stars": 46,
+      "updated": "2026-12-10T02:58:24Z",
+      "url": "Szerelem0617/siyuan-plugins-index@dc4855f"
+    },
+    {
+      "created": "2026-09-16T16:58:03Z",
+      "installSize": 5075963,
+      "openIssues": 0,
+      "package": {
+        "author": "xiaolv-suite",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A flexible habit and check-in workspace for SiYuan.",
+          "zh-CN": "支持分组、模板、统计与扩展集成的思源打卡工作台。",
+          "zh_CN": "支持分组、模板、统计与扩展集成的思源打卡工作台。"
+        },
+        "displayName": {
+          "default": "Lv Check-in",
+          "zh-CN": "小驴打卡",
+          "zh_CN": "小驴打卡"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "小驴",
+          "小驴打卡",
+          "xiaolv",
+          "lv",
+          "打卡",
+          "习惯",
+          "目标",
+          "check-in",
+          "habit"
+        ],
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-checkin",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en-US": "README_en.md",
+          "en_US": "README_en.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/xiaolv-suite/siyuan-checkin",
+        "version": "2026.12.11"
+      },
+      "packageZipAssetId": 858256178,
+      "packageZipSha256": "dfd9b56b01636aab8eedc1bcdc7b2f33c3bb744eb5087320d39582d92953d8f0",
+      "repoRef": "v2026.12.11",
+      "size": 1632976,
+      "stars": 0,
+      "updated": "2026-12-10T02:15:38Z",
+      "url": "xiaolv-suite/siyuan-checkin@dfd9b56"
+    },
+    {
+      "created": "2026-09-30T07:59:26Z",
+      "installSize": 6101400,
+      "openIssues": 0,
+      "package": {
+        "author": "xiaolv-suite",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Manage people and relationships in SiYuan: one person, one document, backed by a native database.",
+          "zh-CN": "在思源笔记里管理人脉与人际关系：一人一文档，数据库主干，关系图谱与生日提醒。"
+        },
+        "displayName": {
+          "default": "Lv Contacts",
+          "zh-CN": "小驴人脉"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "小驴",
+          "小驴人脉",
+          "xiaolv",
+          "lv",
+          "人脉",
+          "联系人",
+          "人际关系",
+          "CRM",
+          "通讯录",
+          "生日提醒",
+          "关系图谱",
+          "contacts",
+          "people"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-contacts",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en-US": "README.en-US.md",
+          "en_US": "README.en-US.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/xiaolv-suite/siyuan-contacts",
+        "version": "2026.12.11"
+      },
+      "packageZipAssetId": 858255815,
+      "packageZipSha256": "47bc2abc3a0686e2b33611f5fba5d9cb694175dc6c7060c036d8bb6df6ddae44",
+      "repoRef": "v2026.12.11",
+      "size": 2077173,
+      "stars": 0,
+      "updated": "2026-12-10T02:15:24Z",
+      "url": "xiaolv-suite/siyuan-contacts@47bc2ab"
+    },
+    {
       "created": "2026-10-10T01:34:23Z",
       "installSize": 4130659,
       "openIssues": 0,
@@ -1158,124 +1376,6 @@
       "url": "terwer/siyuan-plugin-picgo@8bf2394"
     },
     {
-      "created": "2026-09-30T07:59:26Z",
-      "installSize": 6092401,
-      "openIssues": 0,
-      "package": {
-        "author": "xiaolv-suite",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Manage people and relationships in SiYuan: one person, one document, backed by a native database.",
-          "zh-CN": "在思源笔记里管理人脉与人际关系：一人一文档，数据库主干，关系图谱与生日提醒。"
-        },
-        "displayName": {
-          "default": "Lv Contacts",
-          "zh-CN": "小驴人脉"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "小驴",
-          "小驴人脉",
-          "xiaolv",
-          "lv",
-          "人脉",
-          "联系人",
-          "人际关系",
-          "CRM",
-          "通讯录",
-          "生日提醒",
-          "关系图谱",
-          "contacts",
-          "people"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-contacts",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en-US": "README.en-US.md",
-          "en_US": "README.en-US.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/xiaolv-suite/siyuan-contacts",
-        "version": "2026.12.10"
-      },
-      "packageZipAssetId": 855828966,
-      "packageZipSha256": "7925709906db8d76bbe88438c403ec459eeec2f6b6049fad3451ec5db55890e3",
-      "repoRef": "v2026.12.10",
-      "size": 2074258,
-      "stars": 0,
-      "updated": "2026-12-09T14:51:32Z",
-      "url": "xiaolv-suite/siyuan-contacts@7925709"
-    },
-    {
-      "created": "2026-09-16T16:58:03Z",
-      "installSize": 5071504,
-      "openIssues": 0,
-      "package": {
-        "author": "xiaolv-suite",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A flexible habit and check-in workspace for SiYuan.",
-          "zh-CN": "支持分组、模板、统计与扩展集成的思源打卡工作台。",
-          "zh_CN": "支持分组、模板、统计与扩展集成的思源打卡工作台。"
-        },
-        "displayName": {
-          "default": "Lv Check-in",
-          "zh-CN": "小驴打卡",
-          "zh_CN": "小驴打卡"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "小驴",
-          "小驴打卡",
-          "xiaolv",
-          "lv",
-          "打卡",
-          "习惯",
-          "目标",
-          "check-in",
-          "habit"
-        ],
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-checkin",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en-US": "README_en.md",
-          "en_US": "README_en.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/xiaolv-suite/siyuan-checkin",
-        "version": "2026.12.10"
-      },
-      "packageZipAssetId": 855824556,
-      "packageZipSha256": "fdb09e326125c527505dc539f1dccd6855549755f4932eafac694d0da6193e5f",
-      "repoRef": "v2026.12.10",
-      "size": 1631170,
-      "stars": 0,
-      "updated": "2026-12-09T14:50:37Z",
-      "url": "xiaolv-suite/siyuan-checkin@fdb09e3"
-    },
-    {
       "created": "2026-07-20T10:19:35Z",
       "installSize": 360474,
       "openIssues": 0,
@@ -1547,63 +1647,6 @@
       "url": "frostime/siyuan-dailynote-today@e0bf599"
     },
     {
-      "created": "2026-12-07T10:24:46Z",
-      "installSize": 395005,
-      "openIssues": 0,
-      "package": {
-        "author": "walkongrass",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker"
-        ],
-        "description": {
-          "default": "A daily-note-native task board with four columns, a cross-day strip, descriptions, automatic progress updates, custom priority labels, drag-and-drop status changes and monthly-note aggregation.",
-          "zh-CN": "把各天日记里的原生任务汇总到四列看板，支持跨日任务条、任务描述、自动进展动态、自定义优先级名称、拖拽改状态与月份笔记聚合。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Daily Todo Kanban",
-          "zh-CN": "日记任务看板"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker"
-        ],
-        "keywords": [
-          "todo",
-          "task",
-          "daily note",
-          "kanban"
-        ],
-        "minAppVersion": "3.8.3",
-        "name": "daily-todo-kanban",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/walkongrass/daily-todo-kanban",
-        "version": "1.3.0"
-      },
-      "packageZipAssetId": 854687688,
-      "packageZipSha256": "289b34ff6a954448898a31427ac3514500ff68b5eee4498f2fcebf1111275f9c",
-      "repoRef": "1.3.0",
-      "size": 200341,
-      "stars": 0,
-      "updated": "2026-12-09T09:36:00Z",
-      "url": "walkongrass/daily-todo-kanban@289b34f"
-    },
-    {
       "created": "2026-12-07T13:49:05Z",
       "installSize": 1328044,
       "openIssues": 0,
@@ -1782,49 +1825,6 @@
       "stars": 35,
       "updated": "2026-12-09T05:51:13Z",
       "url": "mm-o/siyuan-sireader@5ca7e5d"
-    },
-    {
-      "created": "2026-01-30T09:20:55Z",
-      "installSize": 2134046,
-      "openIssues": 4,
-      "package": {
-        "author": "Szerelem0617",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "【🔓Permanently open source and free】 One-click index insertion, supports batch data management in attribute view.",
-          "zh_CN": "【🔓永久开源免费】 一键插入目录；创建数据库；批量管理数据。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Index Plugin",
-          "zh_CN": "目录插件"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "index",
-          "目录"
-        ],
-        "name": "siyuan-plugins-index",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/Szerelem0617/siyuan-plugins-index",
-        "version": "1.11.3"
-      },
-      "packageZipAssetId": 853632499,
-      "packageZipSha256": "f892571a15803fbd1ba4c0a726bd4aedf6513d777edae04967849e61a6021132",
-      "repoRef": "v1.11.3",
-      "size": 819135,
-      "stars": 46,
-      "updated": "2026-12-09T04:05:24Z",
-      "url": "Szerelem0617/siyuan-plugins-index@f892571"
     },
     {
       "created": "2026-11-27T10:02:21Z",
