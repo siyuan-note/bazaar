@@ -1,6 +1,51 @@
 {
   "repos": [
     {
+      "created": "2026-12-06T19:45:35Z",
+      "installSize": 238650,
+      "openIssues": 0,
+      "package": {
+        "author": "XinJZhou",
+        "backends": [
+          "windows"
+        ],
+        "description": {
+          "default": "Change the numbering style of a list and carry it over to PDF or Word.",
+          "zh-CN": "通过块标修改有序列表的编号样式，并可应用到 PDF 或 Word 导出。"
+        },
+        "displayName": {
+          "default": "Ordered List Numbering",
+          "zh-CN": "有序列表编号"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "有序列表",
+          "编号",
+          "ordered list",
+          "numbering"
+        ],
+        "minAppVersion": "3.8.12",
+        "name": "sy-list-style",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/XinJZhou/sy-list-style",
+        "version": "0.1.5"
+      },
+      "packageZipAssetId": 869964979,
+      "packageZipSha256": "bfb0e4ada5a40dd96eefca2bf001fc56c7fc4bc918229925505234da82e23d7e",
+      "repoRef": "v0.1.5",
+      "size": 192633,
+      "stars": 0,
+      "updated": "2026-12-12T12:10:50Z",
+      "url": "XinJZhou/sy-list-style@bfb0e4a"
+    },
+    {
       "created": "2026-11-14T15:24:06Z",
       "installSize": 1159493,
       "openIssues": 0,
@@ -203,57 +248,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-15T09:20:05Z",
-      "installSize": 2387795,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
-          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Lite",
-          "zh-CN": "思源语音 Lite"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes-lite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951145,
-      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
-      "repoRef": "v0.9.3",
-      "size": 1456162,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
-    },
-    {
       "created": "2026-11-14T15:22:56Z",
       "installSize": 323856471,
       "openIssues": 0,
@@ -303,6 +297,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes@5226295"
+    },
+    {
+      "created": "2026-11-15T09:20:05Z",
+      "installSize": 2387795,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
+          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Lite",
+          "zh-CN": "思源语音 Lite"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes-lite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951145,
+      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
+      "repoRef": "v0.9.3",
+      "size": 1456162,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
     },
     {
       "created": "2026-11-06T10:54:51Z",
@@ -4146,51 +4191,6 @@
       "stars": 0,
       "updated": "2026-12-07T00:26:13Z",
       "url": "LunaNorth/QingTrail@43db3b8"
-    },
-    {
-      "created": "2026-12-06T19:45:35Z",
-      "installSize": 238662,
-      "openIssues": 0,
-      "package": {
-        "author": "lisontowind",
-        "backends": [
-          "windows"
-        ],
-        "description": {
-          "default": "Change the numbering style of a list and carry it over to PDF or Word.",
-          "zh-CN": "通过块标修改有序列表的编号样式，并可应用到 PDF 或 Word 导出。"
-        },
-        "displayName": {
-          "default": "Ordered List Numbering",
-          "zh-CN": "有序列表编号"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "有序列表",
-          "编号",
-          "ordered list",
-          "numbering"
-        ],
-        "minAppVersion": "3.8.12",
-        "name": "sy-list-style",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/lisontowind/sy-list-style",
-        "version": "0.1.4"
-      },
-      "packageZipAssetId": 842216928,
-      "packageZipSha256": "d6499771923f1b081cc3b63f0f3c214640bcca626baa882ae9d65d5eda43be8d",
-      "repoRef": "v0.1.4",
-      "size": 192631,
-      "stars": 0,
-      "updated": "2026-12-06T19:45:35Z",
-      "url": "lisontowind/sy-list-style@d649977"
     },
     {
       "created": "2026-12-06T13:09:40Z",
