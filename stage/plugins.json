@@ -1,6 +1,124 @@
 {
   "repos": [
     {
+      "created": "2026-09-27T08:27:58Z",
+      "installSize": 1529914,
+      "openIssues": 0,
+      "package": {
+        "author": "Quincy Zou",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker",
+          "android",
+          "ios",
+          "harmony"
+        ],
+        "description": {
+          "default": "源时记：思源笔记全自动时间追踪与深度工作专注分析看板。智能识别文档切换，精准剥离闲置挂机，支持日/周/月多维日历透视、可视化图表与一键 AI 总结复盘。",
+          "en_US": "Automatic time tracking and deep work analytics for SiYuan with smart idle filtering, calendar dashboard, and AI review."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "源时记",
+          "en_US": "Time Spent Dashboard"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.webp",
+        "keywords": [
+          "time-tracking",
+          "focus",
+          "dashboard",
+          "calendar",
+          "analytics",
+          "ai-review",
+          "productivity",
+          "时间统计",
+          "专注看板",
+          "深度工作"
+        ],
+        "minAppVersion": "3.7.3",
+        "name": "siyuan-time-spent",
+        "preview": "preview.webp",
+        "readme": {
+          "default": "README.md",
+          "en_US": "README_en_US.md"
+        },
+        "url": "https://github.com/famotime/siyuan-time-spent",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 870064074,
+      "packageZipSha256": "5718e0003c06f9c32771921b8a46bf35976fa320d21081a4e0f33274191f1927",
+      "repoRef": "v0.9.3",
+      "size": 450267,
+      "stars": 0,
+      "updated": "2026-12-12T12:40:52Z",
+      "url": "famotime/siyuan-time-spent@5718e00"
+    },
+    {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 33942167,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持，未做真机测试。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental and untested on devices.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental and untested on devices."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.1.11"
+      },
+      "packageZipAssetId": 870059925,
+      "packageZipSha256": "9d3c34a1a97b315f8363d112ae8cbe61815677224f23ddf2d24bc8ea46aaba21",
+      "repoRef": "v0.1.11",
+      "size": 28810488,
+      "stars": 0,
+      "updated": "2026-12-12T12:39:39Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@9d3c34a"
+    },
+    {
       "created": "2026-12-06T19:45:35Z",
       "installSize": 238650,
       "openIssues": 0,
@@ -2575,62 +2693,6 @@
       "stars": 13,
       "updated": "2026-12-10T20:35:47Z",
       "url": "shuojie819/siyuan-floating-toc-plugin@d7fd6df"
-    },
-    {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 33942137,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持，未做真机测试。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental and untested on devices.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental and untested on devices."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.1.10"
-      },
-      "packageZipAssetId": 861501824,
-      "packageZipSha256": "5ddbc783f1ca9505bf47ba028341fdf60259b8813d09cb5502c4f163be4fb966",
-      "repoRef": "v0.1.10",
-      "size": 28810337,
-      "stars": 0,
-      "updated": "2026-12-10T17:37:20Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@5ddbc78"
     },
     {
       "created": "2026-11-27T09:59:21Z",
@@ -16317,68 +16379,6 @@
       "stars": 0,
       "updated": "2026-10-19T14:54:03Z",
       "url": "Fly1018/siyuan-doc-toc@6f06ee6"
-    },
-    {
-      "created": "2026-09-27T08:27:58Z",
-      "installSize": 1286390,
-      "openIssues": 0,
-      "package": {
-        "author": "Quincy Zou",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "源时记：思源笔记全自动时间追踪与深度工作专注分析看板。智能识别文档切换，精准剥离闲置挂机，支持日/周/月多维日历透视、可视化图表与一键 AI 总结复盘。",
-          "en_US": "Automatic time tracking and deep work analytics for SiYuan with smart idle filtering, calendar dashboard, and AI review."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "源时记",
-          "en_US": "Time Spent Dashboard"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.webp",
-        "keywords": [
-          "time-tracking",
-          "focus",
-          "dashboard",
-          "calendar",
-          "analytics",
-          "ai-review",
-          "productivity",
-          "时间统计",
-          "专注看板",
-          "深度工作"
-        ],
-        "minAppVersion": "3.7.3",
-        "name": "siyuan-time-spent",
-        "preview": "preview.webp",
-        "readme": {
-          "default": "README.md",
-          "en_US": "README_en_US.md"
-        },
-        "url": "https://github.com/famotime/siyuan-time-spent",
-        "version": "0.9.2"
-      },
-      "packageZipAssetId": 656240996,
-      "packageZipSha256": "d5ad41397b72951708cb61609db95cbfe2057922ecc7572df208668a447a8cab",
-      "repoRef": "v0.9.2",
-      "size": 442836,
-      "stars": 0,
-      "updated": "2026-10-19T12:39:42Z",
-      "url": "famotime/siyuan-time-spent@d5ad413"
     },
     {
       "created": "2023-07-02T09:53:56Z",
