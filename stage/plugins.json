@@ -1,6 +1,128 @@
 {
   "repos": [
     {
+      "created": "2026-08-20T15:13:37Z",
+      "installSize": 1426351,
+      "openIssues": 0,
+      "package": {
+        "author": "ccriss",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "android",
+          "ios",
+          "harmony",
+          "docker"
+        ],
+        "description": {
+          "default": "A GTD task management plugin inspired by Things, for SiYuan Note",
+          "zh-CN": "灵感来自 Things 的 GTD 任务管理插件"
+        },
+        "displayName": {
+          "default": "Things",
+          "zh-CN": "Things 任务管理"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "windows",
+          "linux",
+          "darwin",
+          "android",
+          "ios",
+          "harmony",
+          "docker"
+        ],
+        "keywords": [
+          "things",
+          "task",
+          "gtd",
+          "todo",
+          "任务管理",
+          "待办事项",
+          "人工智能",
+          "AI assistant"
+        ],
+        "minAppVersion": "3.8.8",
+        "name": "siyuan-things",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md"
+        },
+        "url": "https://github.com/chengslog/siyuan-things",
+        "version": "0.13.5"
+      },
+      "packageZipAssetId": 868632388,
+      "packageZipSha256": "7ef35fc1e3732244a072974a21fb854319e287fb0c791be7109413c8de230ec2",
+      "repoRef": "v0.13.5",
+      "size": 624068,
+      "stars": 5,
+      "updated": "2026-12-12T04:50:13Z",
+      "url": "chengslog/siyuan-things@7ef35fc"
+    },
+    {
+      "created": "2026-12-07T10:24:46Z",
+      "installSize": 955101,
+      "openIssues": 0,
+      "package": {
+        "author": "walkongrass",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "A daily-note-native task kanban with four columns, timeline, automatic progress updates and Markdown export. Runs on desktop and the SiYuan mobile app.",
+          "zh-CN": "把日记里的原生任务汇总为四列看板，支持时间线、自动进展动态与 Markdown 导出；支持桌面与思源手机 App。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Daily Todo Kanban",
+          "zh-CN": "日记任务看板"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "todo",
+          "task",
+          "daily note",
+          "kanban"
+        ],
+        "minAppVersion": "3.8.3",
+        "name": "daily-todo-kanban",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/walkongrass/daily-todo-kanban",
+        "version": "1.5.1"
+      },
+      "packageZipAssetId": 868564909,
+      "packageZipSha256": "f67e79ce3555b23d9cfd96d345c3c25a29532bf4016f2d4cb24dd34fd3b1d514",
+      "repoRef": "1.5.1",
+      "size": 529555,
+      "stars": 0,
+      "updated": "2026-12-12T04:24:53Z",
+      "url": "walkongrass/daily-todo-kanban@f67e79c"
+    },
+    {
       "created": "2026-07-23T03:18:14Z",
       "installSize": 276225,
       "openIssues": 2,
@@ -50,61 +172,6 @@
       "stars": 0,
       "updated": "2026-12-12T04:03:39Z",
       "url": "Acetab/auto-favicon@e91d911"
-    },
-    {
-      "created": "2026-12-07T10:24:46Z",
-      "installSize": 948301,
-      "openIssues": 0,
-      "package": {
-        "author": "walkongrass",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "A daily-note-native task kanban with four columns, timeline, automatic progress updates and Markdown export. Runs on desktop and the SiYuan mobile app.",
-          "zh-CN": "把日记里的原生任务汇总为四列看板，支持时间线、自动进展动态与 Markdown 导出；支持桌面与思源手机 App。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Daily Todo Kanban",
-          "zh-CN": "日记任务看板"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "todo",
-          "task",
-          "daily note",
-          "kanban"
-        ],
-        "minAppVersion": "3.8.3",
-        "name": "daily-todo-kanban",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/walkongrass/daily-todo-kanban",
-        "version": "1.5.0"
-      },
-      "packageZipAssetId": 868433871,
-      "packageZipSha256": "1842cae8a6085d3f68fcc2cafe61798a82aa72b129f2764cefa399a13092c62f",
-      "repoRef": "1.5.0",
-      "size": 528034,
-      "stars": 0,
-      "updated": "2026-12-12T03:36:10Z",
-      "url": "walkongrass/daily-todo-kanban@1842cae"
     },
     {
       "created": "2025-11-26T14:43:52Z",
@@ -5246,73 +5313,6 @@
       "stars": 0,
       "updated": "2026-12-02T13:11:13Z",
       "url": "Desearch-ai/desearch-siyuan-plugin@866d575"
-    },
-    {
-      "created": "2026-08-20T15:13:37Z",
-      "installSize": 1425514,
-      "openIssues": 2,
-      "package": {
-        "author": "ccriss",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "android",
-          "ios",
-          "harmony",
-          "docker"
-        ],
-        "description": {
-          "default": "A GTD task management plugin inspired by Things, for SiYuan Note",
-          "zh-CN": "灵感来自 Things 的 GTD 任务管理插件"
-        },
-        "displayName": {
-          "default": "Things",
-          "zh-CN": "Things 任务管理"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "windows",
-          "linux",
-          "darwin",
-          "android",
-          "ios",
-          "harmony",
-          "docker"
-        ],
-        "keywords": [
-          "things",
-          "task",
-          "gtd",
-          "todo",
-          "任务管理",
-          "待办事项",
-          "人工智能",
-          "AI assistant"
-        ],
-        "minAppVersion": "3.8.8",
-        "name": "siyuan-things",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md"
-        },
-        "url": "https://github.com/chengslog/siyuan-things",
-        "version": "0.13.4"
-      },
-      "packageZipAssetId": 821530211,
-      "packageZipSha256": "193a6bb4720990d564499a4cf72dff481baed573908bbde768b99a2557cedc0e",
-      "repoRef": "v0.13.4",
-      "size": 623728,
-      "stars": 5,
-      "updated": "2026-12-02T09:29:18Z",
-      "url": "chengslog/siyuan-things@193a6bb"
     },
     {
       "created": "2026-10-21T14:57:49Z",
