@@ -1,6 +1,164 @@
 {
   "repos": [
     {
+      "created": "2026-11-06T10:54:51Z",
+      "installSize": 3173196,
+      "openIssues": 1,
+      "package": {
+        "author": "jiangeeeeee",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "android",
+          "ios",
+          "harmony"
+        ],
+        "description": {
+          "default": "Write and draw in SiYuan notes, on whiteboards and on PDFs. Add text or images to PDF pages and link excerpts to notes. Customize colors, check references before deleting PDFs and restore backups.",
+          "zh_CN": "在思源正文、白板和 PDF 上手写画图。双击 PDF 空白处打字、贴图，圈住题目就能引用到正文。支持六套新主题和自定义配色。删除 PDF 前先检查引用，整份删除后可从备份恢复。"
+        },
+        "displayName": {
+          "default": "源生笔迹"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-native-handwriting",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
+        "version": "0.17.1"
+      },
+      "packageZipAssetId": 874835739,
+      "packageZipSha256": "da5fd668a23297f8e76c214c22576c1a4369d15a688c06c3c8e976be3366be56",
+      "repoRef": "v0.17.1",
+      "size": 1123026,
+      "stars": 1,
+      "updated": "2026-12-13T13:58:59Z",
+      "url": "jiangeeeeee/siyuan-native-handwriting@da5fd66"
+    },
+    {
+      "created": "2026-11-20T14:15:32Z",
+      "installSize": 2352045,
+      "openIssues": 0,
+      "package": {
+        "author": "ccztao",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A clean task and project manager for SiYuan: tasks bound to blocks, projects, kanban, calendar, Gantt, reminders and optional Mankeep contact mentions.",
+          "zh_CN": "简洁的思源事项与项目管理：任务绑定文档块，支持项目、看板、日历、甘特图、提醒和可选的 Mankeep 联系人提及。"
+        },
+        "displayName": {
+          "default": "Task Manager",
+          "zh_CN": "事项管理"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "task",
+          "todo",
+          "project",
+          "kanban",
+          "calendar",
+          "gantt",
+          "reminder",
+          "mankeep",
+          "事项",
+          "任务",
+          "项目",
+          "看板",
+          "日历",
+          "甘特图",
+          "提醒"
+        ],
+        "minAppVersion": "3.1.0",
+        "name": "sy-task-manage",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/ccztao/sy-task-manage",
+        "version": "0.3.9"
+      },
+      "packageZipAssetId": 874805703,
+      "packageZipSha256": "01c2de4841f296e593cf3d5fb373cf7ef9ade0422f4fc0d2c13bbfd8ca80a539",
+      "repoRef": "v0.3.9",
+      "size": 1581598,
+      "stars": 1,
+      "updated": "2026-12-13T13:48:56Z",
+      "url": "ccztao/sy-task-manage@01c2de4"
+    },
+    {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 34077243,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.1.18"
+      },
+      "packageZipAssetId": 874764453,
+      "packageZipSha256": "2071c37968a530af235ef9dfaac9050fa6cc61a7bbebe6aa8f3b4e5f01d7eb20",
+      "repoRef": "v0.1.18",
+      "size": 28861674,
+      "stars": 0,
+      "updated": "2026-12-13T13:36:51Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@2071c37"
+    },
+    {
       "created": "2026-11-02T01:20:16Z",
       "installSize": 1621529,
       "openIssues": 0,
@@ -177,62 +335,6 @@
       "stars": 6,
       "updated": "2026-12-13T09:37:10Z",
       "url": "famotime/siyuan-sou-easy@4175734"
-    },
-    {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 34046330,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.1.17"
-      },
-      "packageZipAssetId": 873823703,
-      "packageZipSha256": "d987ff78a23aa93ac003a8b6b50d78cfab615bbcdd3b0a1dc365de73afad856b",
-      "repoRef": "v0.1.17",
-      "size": 28851531,
-      "stars": 0,
-      "updated": "2026-12-13T08:55:52Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@d987ff7"
     },
     {
       "created": "2026-12-07T13:49:05Z",
@@ -1305,52 +1407,6 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes@5226295"
-    },
-    {
-      "created": "2026-11-06T10:54:51Z",
-      "installSize": 3129371,
-      "openIssues": 1,
-      "package": {
-        "author": "jiangeeeeee",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "Write and draw in SiYuan notes, on whiteboards and on PDFs. Add text or images to PDF pages and link excerpts to notes. Try six new themes, custom colors and smoother tablet handwriting.",
-          "zh_CN": "在思源正文、白板和 PDF 上手写画图。双击 PDF 空白处打字、贴图，圈住题目就能引用到正文。新增六套主题，支持自定义配色，优化了平板连续书写。"
-        },
-        "displayName": {
-          "default": "源生笔迹"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-native-handwriting",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
-        "version": "0.17.0"
-      },
-      "packageZipAssetId": 869951065,
-      "packageZipSha256": "b0036ef689ec6687e6e8084034a4979aedac2eacb1617cea22cc8601c181f357",
-      "repoRef": "v0.17.0",
-      "size": 1111800,
-      "stars": 1,
-      "updated": "2026-12-12T11:45:19Z",
-      "url": "jiangeeeeee/siyuan-native-handwriting@b0036ef"
     },
     {
       "created": "2025-06-12T01:51:36Z",
@@ -3229,62 +3285,6 @@
       "stars": 0,
       "updated": "2026-12-10T17:20:20Z",
       "url": "mm-o/siyuan-sipage@954028b"
-    },
-    {
-      "created": "2026-11-20T14:15:32Z",
-      "installSize": 2299186,
-      "openIssues": 0,
-      "package": {
-        "author": "ccztao",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A clean task and project manager for SiYuan: tasks bound to blocks, projects, kanban, calendar, Gantt, reminders and optional Mankeep contact mentions.",
-          "zh_CN": "简洁的思源事项与项目管理：任务绑定文档块，支持项目、看板、日历、甘特图、提醒和可选的 Mankeep 联系人提及。"
-        },
-        "displayName": {
-          "default": "Task Manager",
-          "zh_CN": "事项管理"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "task",
-          "todo",
-          "project",
-          "kanban",
-          "calendar",
-          "gantt",
-          "reminder",
-          "mankeep",
-          "事项",
-          "任务",
-          "项目",
-          "看板",
-          "日历",
-          "甘特图",
-          "提醒"
-        ],
-        "minAppVersion": "3.1.0",
-        "name": "sy-task-manage",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/ccztao/sy-task-manage",
-        "version": "0.3.8"
-      },
-      "packageZipAssetId": 860870641,
-      "packageZipSha256": "da3f3e365a2287df0aa4e29a183e889c63538fc8300925e40c4f2f5a410b2e24",
-      "repoRef": "v0.3.8",
-      "size": 1528364,
-      "stars": 1,
-      "updated": "2026-12-10T14:57:01Z",
-      "url": "ccztao/sy-task-manage@da3f3e3"
     },
     {
       "created": "2026-11-26T09:39:19Z",
