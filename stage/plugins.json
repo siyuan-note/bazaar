@@ -1,6 +1,155 @@
 {
   "repos": [
     {
+      "created": "2026-12-07T13:49:05Z",
+      "installSize": 1713392,
+      "openIssues": 0,
+      "package": {
+        "author": "zxbdzh",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Publish SiYuan documents as shareable pages and personal blog posts.",
+          "zh-CN": "将思源文档发布为可分享的网页和个人博客文章。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Publish",
+          "zh-CN": "思源发布站"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "publish",
+          "blog",
+          "sharing",
+          "思源",
+          "发布",
+          "博客"
+        ],
+        "minAppVersion": "3.8.11",
+        "name": "siyuan-publish",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/zxbdzh/siyuan-publish",
+        "version": "0.2.0"
+      },
+      "packageZipAssetId": 873652265,
+      "packageZipSha256": "5960d368cb08bc93eecbdcfa5514e787097a3490f545c0467a738497bc94f609",
+      "repoRef": "v0.2.0",
+      "size": 422955,
+      "stars": 0,
+      "updated": "2026-12-13T07:59:14Z",
+      "url": "zxbdzh/siyuan-publish@5960d36"
+    },
+    {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 34047049,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.1.16"
+      },
+      "packageZipAssetId": 873650837,
+      "packageZipSha256": "27b0ad86a21424aae4c4016b75da6a7b6d2c3bdd8af4ef03e2fd762dbf743b24",
+      "repoRef": "v0.1.16",
+      "size": 28851620,
+      "stars": 0,
+      "updated": "2026-12-13T07:58:47Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@27b0ad8"
+    },
+    {
+      "created": "2026-04-08T11:41:58Z",
+      "installSize": 226687,
+      "openIssues": 0,
+      "package": {
+        "author": "Quincy Zou",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "为思源笔记中的图片提供快速查看、转换、压缩和批量处理能力，缓解你的笔记存储焦虑。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "图片快剪"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "2.10.14",
+        "name": "siyuan-image-quickedit",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/famotime/siyuan-image-quickedit",
+        "version": "1.1.0"
+      },
+      "packageZipAssetId": 873576638,
+      "packageZipSha256": "fb9863f978627698d65928acf7145e8e2cd94f98fffbc3fc7b484affdbf66ffe",
+      "repoRef": "v1.1.0",
+      "size": 149455,
+      "stars": 1,
+      "updated": "2026-12-13T07:34:10Z",
+      "url": "famotime/siyuan-image-quickedit@fb9863f"
+    },
+    {
       "created": "2026-11-23T07:41:17Z",
       "installSize": 1086710,
       "openIssues": 0,
@@ -86,62 +235,6 @@
       "stars": 0,
       "updated": "2026-12-13T07:04:24Z",
       "url": "Forgo7ten/siyuan-plugin-omnikit@bd788d4"
-    },
-    {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 34043449,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持，未做真机测试。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental and untested on devices.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental and untested on devices."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.1.14"
-      },
-      "packageZipAssetId": 873406474,
-      "packageZipSha256": "c16c490b9744bb69b42b096b5c49499c06841e6da4703beac54c41e257218066",
-      "repoRef": "v0.1.14",
-      "size": 28850081,
-      "stars": 0,
-      "updated": "2026-12-13T06:37:05Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@c16c490"
     },
     {
       "created": "2026-01-30T09:20:55Z",
@@ -1015,57 +1108,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 323856471,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
-          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951505,
-      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
-      "repoRef": "v0.9.3",
-      "size": 214339303,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
-    },
-    {
       "created": "2026-11-15T09:20:05Z",
       "installSize": 2387795,
       "openIssues": 0,
@@ -1115,6 +1157,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
+    },
+    {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 323856471,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
+          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951505,
+      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
+      "repoRef": "v0.9.3",
+      "size": 214339303,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
     },
     {
       "created": "2026-11-06T10:54:51Z",
@@ -2863,60 +2956,6 @@
       "stars": 0,
       "updated": "2026-12-11T04:58:00Z",
       "url": "ccztao/sy-homepage@ece4965"
-    },
-    {
-      "created": "2026-12-07T13:49:05Z",
-      "installSize": 1505304,
-      "openIssues": 0,
-      "package": {
-        "author": "zxbdzh",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Publish SiYuan documents as shareable pages and personal blog posts.",
-          "zh-CN": "将思源文档发布为可分享的网页和个人博客文章。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Publish",
-          "zh-CN": "思源发布站"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "publish",
-          "blog",
-          "sharing",
-          "思源",
-          "发布",
-          "博客"
-        ],
-        "minAppVersion": "3.8.11",
-        "name": "siyuan-publish",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/zxbdzh/siyuan-publish",
-        "version": "0.1.16"
-      },
-      "packageZipAssetId": 863489478,
-      "packageZipSha256": "4a56dd645ebfdbbaf26d4382bbf312d8040fe8215ad7d4ba0846a833edf104d7",
-      "repoRef": "v0.1.16",
-      "size": 372121,
-      "stars": 0,
-      "updated": "2026-12-11T03:14:26Z",
-      "url": "zxbdzh/siyuan-publish@4a56dd6"
     },
     {
       "created": "2025-11-24T02:47:39Z",
@@ -19623,45 +19662,6 @@
       "stars": 0,
       "updated": "2026-09-26T14:48:28Z",
       "url": "Fly1018/siyuan-click-counter@6422235"
-    },
-    {
-      "created": "2026-04-08T11:41:58Z",
-      "installSize": 221414,
-      "openIssues": 0,
-      "package": {
-        "author": "Quincy Zou",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "为思源笔记中的图片提供快速查看、转换、压缩和批量处理能力，缓解你的笔记存储焦虑。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "图片快剪"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "2.10.14",
-        "name": "siyuan-image-quickedit",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/famotime/siyuan-image-quickedit",
-        "version": "1.0.9"
-      },
-      "packageZipAssetId": 588025350,
-      "packageZipSha256": "bc1c0bb39191be5b1d3f910216c26d5b7f9a7b133ed58c1d208225839a4f617d",
-      "repoRef": "v1.0.9",
-      "size": 147821,
-      "stars": 1,
-      "updated": "2026-09-25T09:37:51Z",
-      "url": "famotime/siyuan-image-quickedit@bc1c0bb"
     },
     {
       "created": "2026-09-24T10:08:56Z",
