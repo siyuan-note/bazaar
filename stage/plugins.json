@@ -1,6 +1,146 @@
 {
   "repos": [
     {
+      "created": "2026-10-07T05:01:39Z",
+      "installSize": 379553,
+      "openIssues": 0,
+      "package": {
+        "author": "5kyfkr",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Browse notebooks and child documents with a document tree, preview cards, and responsive navigation.",
+          "zh_CN": "通过文档树与卡片浏览笔记本和子文档，支持正文摘要、层级导航与移动端布局。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Card Document Tree",
+          "zh_CN": "卡片文档树"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "cards",
+          "document-tree",
+          "卡片",
+          "文档树"
+        ],
+        "minAppVersion": "3.8.6",
+        "name": "siyuan-plugin-card-tree",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/5kyfkr/siyuan-plugin-card-tree",
+        "version": "1.1.2"
+      },
+      "packageZipAssetId": 875523427,
+      "packageZipSha256": "233410f53fed8dc4aa6be1eafd490780713a8d36411dfc63bd516dbcf0531f34",
+      "repoRef": "v1.1.2",
+      "size": 164153,
+      "stars": 0,
+      "updated": "2026-12-13T17:04:19Z",
+      "url": "5kyfkr/siyuan-plugin-card-tree@233410f"
+    },
+    {
+      "created": "2026-11-07T07:20:52Z",
+      "installSize": 3405045,
+      "openIssues": 0,
+      "package": {
+        "author": "chings-yan",
+        "backends": [
+          "windows"
+        ],
+        "description": {
+          "default": "One workspace to read documents, PDFs, and EPUBs, ask AI as you read, take notes, and review.",
+          "zh-CN": "把读（文档、PDF 和 EPUB），导（边读边问 AI)，记（做笔记和复习）融合在同一个工作区。"
+        },
+        "displayName": {
+          "default": "Hermes Workbench"
+        },
+        "frontends": [
+          "desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "AI",
+          "context",
+          "collaboration"
+        ],
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-ai-collab",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/chings-yan/siyuan-ai-work",
+        "version": "0.4.12"
+      },
+      "packageZipAssetId": 875510556,
+      "packageZipSha256": "026fd85997f1af19af5aaaf90fa322532d3de64a4a13fb56811b2301f4b78e74",
+      "repoRef": "v0.4.12",
+      "size": 909362,
+      "stars": 0,
+      "updated": "2026-12-13T17:01:10Z",
+      "url": "chings-yan/siyuan-ai-work@026fd85"
+    },
+    {
+      "created": "2026-02-08T18:58:44Z",
+      "installSize": 20547989,
+      "openIssues": 0,
+      "package": {
+        "author": "5kyfkr",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Manage SiYuan tasks across documents with checklist, table, timeline, Kanban, calendar and whiteboard views, an AI assistant, quick editing and focus statistics.",
+          "zh-CN": "思源笔记任务管理器：汇总多文档任务，支持AI助手/白板/时间轴/日历/看板/清单/表格视图/四象限分组/悬浮条快速编辑/自定义加权排序。支持与底栏番茄钟联动、移动端原生日程通知"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Task Horizon",
+          "zh-CN": "任务管理器"
+        },
+        "frontends": [
+          "all"
+        ],
+        "funding": {
+          "custom": [
+            "https://free.picui.cn/free/2026/02/25/699f05ad97ce4.png"
+          ]
+        },
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "task",
+          "manager",
+          "filter"
+        ],
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-plugin-task-horizon",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/5kyfkr/siyuan-plugin-task-horizon",
+        "version": "3.7.0"
+      },
+      "packageZipAssetId": 875369465,
+      "packageZipSha256": "14d49167aaccd3724a2831f13f56594669379e75b83c9344e50392abbc99dfd7",
+      "repoRef": "v3.7.0",
+      "size": 4283171,
+      "stars": 38,
+      "updated": "2026-12-13T16:23:12Z",
+      "url": "5kyfkr/siyuan-plugin-task-horizon@14d4916"
+    },
+    {
       "created": "2026-11-14T19:01:11Z",
       "installSize": 594577,
       "openIssues": 0,
@@ -1307,57 +1447,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 323856471,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
-          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951505,
-      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
-      "repoRef": "v0.9.3",
-      "size": 214339303,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
-    },
-    {
       "created": "2026-11-15T09:20:05Z",
       "installSize": 2387795,
       "openIssues": 0,
@@ -1407,6 +1496,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
+    },
+    {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 323856471,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
+          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951505,
+      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
+      "repoRef": "v0.9.3",
+      "size": 214339303,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
     },
     {
       "created": "2025-06-12T01:51:36Z",
@@ -2474,104 +2614,6 @@
       "url": "xiaolv-suite/siyuan-checkin@6883f6a"
     },
     {
-      "created": "2026-10-07T05:01:39Z",
-      "installSize": 369740,
-      "openIssues": 0,
-      "package": {
-        "author": "5kyfkr",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Browse notebooks and child documents with a document tree, preview cards, and responsive navigation.",
-          "zh_CN": "通过文档树与卡片浏览笔记本和子文档，支持正文摘要、层级导航与移动端布局。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Card Document Tree",
-          "zh_CN": "卡片文档树"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "cards",
-          "document-tree",
-          "卡片",
-          "文档树"
-        ],
-        "minAppVersion": "3.8.6",
-        "name": "siyuan-plugin-card-tree",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/5kyfkr/siyuan-plugin-card-tree",
-        "version": "1.1.1"
-      },
-      "packageZipAssetId": 866373506,
-      "packageZipSha256": "d7e937bca56aceda8fc8bf801b7dd34c3b167cce0fbe8fab014dcc81a6cde095",
-      "repoRef": "v1.1.1",
-      "size": 161339,
-      "stars": 0,
-      "updated": "2026-12-11T17:11:06Z",
-      "url": "5kyfkr/siyuan-plugin-card-tree@d7e937b"
-    },
-    {
-      "created": "2026-02-08T18:58:44Z",
-      "installSize": 20492083,
-      "openIssues": 0,
-      "package": {
-        "author": "5kyfkr",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Manage SiYuan tasks across documents with checklist, table, timeline, Kanban, calendar and whiteboard views, an AI assistant, quick editing and focus statistics.",
-          "zh-CN": "思源笔记任务管理器：汇总多文档任务，支持AI助手/白板/时间轴/日历/看板/清单/表格视图/四象限分组/悬浮条快速编辑/自定义加权排序。支持与底栏番茄钟联动、移动端原生日程通知"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Task Horizon",
-          "zh-CN": "任务管理器"
-        },
-        "frontends": [
-          "all"
-        ],
-        "funding": {
-          "custom": [
-            "https://free.picui.cn/free/2026/02/25/699f05ad97ce4.png"
-          ]
-        },
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "task",
-          "manager",
-          "filter"
-        ],
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-plugin-task-horizon",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/5kyfkr/siyuan-plugin-task-horizon",
-        "version": "3.6.9"
-      },
-      "packageZipAssetId": 866261329,
-      "packageZipSha256": "69cf272619c706f0ddd3128babb4ee48e115882e99b392d14fec943d566c1e20",
-      "repoRef": "v3.6.9",
-      "size": 4261543,
-      "stars": 38,
-      "updated": "2026-12-11T16:40:36Z",
-      "url": "5kyfkr/siyuan-plugin-task-horizon@69cf272"
-    },
-    {
       "created": "2026-07-20T12:24:07Z",
       "installSize": 533426,
       "openIssues": 0,
@@ -3069,48 +3111,6 @@
       "stars": 2,
       "updated": "2026-12-11T02:25:07Z",
       "url": "notesynchelper/siyuan-notehelper@4605758"
-    },
-    {
-      "created": "2026-11-07T07:20:52Z",
-      "installSize": 3236798,
-      "openIssues": 0,
-      "package": {
-        "author": "chings-yan",
-        "backends": [
-          "windows"
-        ],
-        "description": {
-          "default": "Read documents, take notes, and connect conversations and materials in one SiYuan workspace.",
-          "zh-CN": "让 Hermes 融入思源，把文档、对话和资料串成一个工作空间。"
-        },
-        "displayName": {
-          "default": "Hermes Workbench"
-        },
-        "frontends": [
-          "desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "AI",
-          "context",
-          "collaboration"
-        ],
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-ai-collab",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/chings-yan/siyuan-ai-work",
-        "version": "0.4.11"
-      },
-      "packageZipAssetId": 863254114,
-      "packageZipSha256": "b73f021670baa2ba3e04e10de5ad0cb31ee9be7cd81366114abde0e4d2e561ae",
-      "repoRef": "v0.4.11",
-      "size": 864758,
-      "stars": 0,
-      "updated": "2026-12-11T01:58:43Z",
-      "url": "chings-yan/siyuan-ai-work@b73f021"
     },
     {
       "created": "2023-11-17T00:43:06Z",
