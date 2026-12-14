@@ -1,6 +1,123 @@
 {
   "repos": [
     {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 34607380,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.1.24"
+      },
+      "packageZipAssetId": 880769526,
+      "packageZipSha256": "f9a807f61e5d79fd212a1cc8e17b6408cd308e446d463f5d42b7f5002e0ea22e",
+      "repoRef": "v0.1.24",
+      "size": 29016557,
+      "stars": 0,
+      "updated": "2026-12-14T17:07:15Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@f9a807f"
+    },
+    {
+      "created": "2026-11-02T01:20:16Z",
+      "installSize": 1396268,
+      "openIssues": 0,
+      "package": {
+        "author": "ccztao",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Mankeep — relationships, dated organization history, birthdays and notes in SiYuan: one person, one document, backed by a native database.",
+          "en_US": "Mankeep Contacts — manage contacts, relationships, dated organization history, birthdays, interactions and ledgers in SiYuan: one person, one document, backed by a native database.",
+          "zh_CN": "Mankeep：在思源笔记里管理联系人、关系、组织经历、生日与备注；一人一文档，原生数据库作主干。"
+        },
+        "displayName": {
+          "default": "Mankeep人脉",
+          "en_US": "Mankeep Contacts"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "Mankeep",
+          "人脉",
+          "联系人",
+          "通讯录",
+          "CRM",
+          "生日",
+          "关系"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-mankeep",
+        "preview": "preview.jpg",
+        "readme": {
+          "default": "README.md",
+          "en_US": "README.en.md"
+        },
+        "url": "https://github.com/ccztao/siyuan-mankeep",
+        "version": "1.1.0"
+      },
+      "packageZipAssetId": 880630810,
+      "packageZipSha256": "0c1f8923b5eb34c6c9eec6de63e89328869ccfcdd39e16f64fc271acb62d6588",
+      "repoRef": "v1.1.0",
+      "size": 764186,
+      "stars": 3,
+      "updated": "2026-12-14T16:36:51Z",
+      "url": "ccztao/siyuan-mankeep@0c1f892"
+    },
+    {
       "created": "2026-12-14T16:25:46Z",
       "installSize": 4438905,
       "openIssues": 0,
@@ -105,59 +222,6 @@
       "url": "wmy2981/bazaar-changelog@e9faf91"
     },
     {
-      "created": "2026-11-02T01:20:16Z",
-      "installSize": 1678762,
-      "openIssues": 0,
-      "package": {
-        "author": "ccztao",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Mankeep — relationships, dated organization history, birthdays and notes in SiYuan: one person, one document, backed by a native database.",
-          "en_US": "Mankeep Contacts — manage contacts, relationships, dated organization history, birthdays, interactions and ledgers in SiYuan: one person, one document, backed by a native database.",
-          "zh_CN": "Mankeep：在思源笔记里管理联系人、关系、组织经历、生日与备注；一人一文档，原生数据库作主干。"
-        },
-        "displayName": {
-          "default": "Mankeep人脉",
-          "en_US": "Mankeep Contacts"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "Mankeep",
-          "人脉",
-          "联系人",
-          "通讯录",
-          "CRM",
-          "生日",
-          "关系"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-mankeep",
-        "preview": "preview.jpg",
-        "readme": {
-          "default": "README.md",
-          "en_US": "README.en.md"
-        },
-        "url": "https://github.com/ccztao/siyuan-mankeep",
-        "version": "1.0.5"
-      },
-      "packageZipAssetId": 880290208,
-      "packageZipSha256": "b1e98f1725d4c416d1665d969e9809b5f50735abf6898362302b9f9fa42823bd",
-      "repoRef": "v1.0.5",
-      "size": 905054,
-      "stars": 3,
-      "updated": "2026-12-14T15:16:35Z",
-      "url": "ccztao/siyuan-mankeep@b1e98f1"
-    },
-    {
       "created": "2026-11-06T10:54:51Z",
       "installSize": 3199647,
       "openIssues": 1,
@@ -202,70 +266,6 @@
       "stars": 1,
       "updated": "2026-12-14T15:09:34Z",
       "url": "jiangeeeeee/siyuan-native-handwriting@d458866"
-    },
-    {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 34567158,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.1.23"
-      },
-      "packageZipAssetId": 879926992,
-      "packageZipSha256": "08c9fe8fb57ee41751c96ed4b5a3aa02486ced90f86afc009790855fd75bb0b1",
-      "repoRef": "v0.1.23",
-      "size": 29003717,
-      "stars": 0,
-      "updated": "2026-12-14T13:53:29Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@08c9fe8"
     },
     {
       "created": "2026-05-04T15:18:38Z",
@@ -2756,57 +2756,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 323856471,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
-          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951505,
-      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
-      "repoRef": "v0.9.3",
-      "size": 214339303,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
-    },
-    {
       "created": "2026-11-15T09:20:05Z",
       "installSize": 2387795,
       "openIssues": 0,
@@ -2856,6 +2805,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
+    },
+    {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 323856471,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
+          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951505,
+      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
+      "repoRef": "v0.9.3",
+      "size": 214339303,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
     },
     {
       "created": "2026-10-24T07:15:28Z",
