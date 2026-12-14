@@ -1,6 +1,191 @@
 {
   "repos": [
     {
+      "created": "2026-05-04T15:18:38Z",
+      "installSize": 1046387,
+      "openIssues": 7,
+      "package": {
+        "author": "Quincy Zou",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Import, edit, and export Obsidian Canvas files inside SiYuan",
+          "zh_CN": "在思源笔记中导入、编辑 Obsidian 画布，支持 canvas 开放文件格式，与 Obsidian 兼容互通。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Canvas",
+          "zh_CN": "无界"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "2.10.14",
+        "name": "siyuan-canvas",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/famotime/siyuan-canvas",
+        "version": "1.5.5"
+      },
+      "packageZipAssetId": 879573460,
+      "packageZipSha256": "b772c3a5406159deffb624cba8c9db7c498a75e28924ec27842d94cfe1696bbe",
+      "repoRef": "v1.5.5",
+      "size": 393994,
+      "stars": 10,
+      "updated": "2026-12-14T12:28:19Z",
+      "url": "famotime/siyuan-canvas@b772c3a"
+    },
+    {
+      "created": "2025-11-26T14:43:52Z",
+      "installSize": 17927834,
+      "openIssues": 2,
+      "package": {
+        "author": "mm-o",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "专业电子书阅读器，支持 EPUB/PDF/MOBI/TXT/在线小说；PDF 支持高亮、墨迹、形状、表单、印章、签名、图片、截图、搜索、打印、导出和回链，并提供标注笔记、划词闪卡、渐进阅读、词典、翻译、主题与书架管理",
+          "en_US": "Professional eBook reader for EPUB/PDF/MOBI/TXT/online novels. PDFs support highlights, ink, shapes, forms, stamps, signatures, images, screenshots, search, printing, export, and backlinks, with annotation notes, selection flashcards, incremental reading, dictionary, translation, themes, and bookshelf management."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiReader",
+          "zh_CN": "思阅-思源 EPUB/PDF 阅读器"
+        },
+        "frontends": [
+          "all"
+        ],
+        "funding": {
+          "custom": [
+            "https://745201.xyz/pay.jpg"
+          ]
+        },
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "阅读",
+          "reading",
+          "电子书",
+          "ebook",
+          "pdf",
+          "epub",
+          "mobi",
+          "txt",
+          "azw3",
+          "fb2",
+          "cbz",
+          "sireader",
+          "思阅",
+          "标注",
+          "annotation",
+          "笔记",
+          "note",
+          "书签",
+          "bookmark",
+          "闪卡",
+          "flashcard",
+          "渐进阅读",
+          "incremental reading",
+          "词典",
+          "dictionary",
+          "书源",
+          "book source",
+          "在线小说",
+          "online novel",
+          "主题",
+          "theme"
+        ],
+        "minAppVersion": "3.6.5",
+        "name": "siyuan-sireader",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/mm-o/siyuan-sireader",
+        "version": "3.2.5"
+      },
+      "packageZipAssetId": 879549617,
+      "packageZipSha256": "3a5bcb5cd6bc2794fef5806f143d2f5a8e2eb2263ec8bc23ecedb277581232c4",
+      "repoRef": "v3.2.5",
+      "size": 6987901,
+      "stars": 35,
+      "updated": "2026-12-14T12:22:18Z",
+      "url": "mm-o/siyuan-sireader@3a5bcb5"
+    },
+    {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 34192528,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.1.22"
+      },
+      "packageZipAssetId": 879532579,
+      "packageZipSha256": "23c0d423224ad75a702133d4fd0d723a9ca94ec1fbec8c0c7a8d2b39091f96f6",
+      "repoRef": "v0.1.22",
+      "size": 28894281,
+      "stars": 0,
+      "updated": "2026-12-14T12:17:59Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@23c0d42"
+    },
+    {
       "created": "2026-08-10T05:11:18Z",
       "installSize": 1106414,
       "openIssues": 1,
@@ -102,62 +287,6 @@
       "stars": 0,
       "updated": "2026-12-14T10:08:09Z",
       "url": "jinghua1126/siyuan-nine-grid@508dbda"
-    },
-    {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 34143532,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.1.21"
-      },
-      "packageZipAssetId": 878957172,
-      "packageZipSha256": "bedb3bc8e14061913d6bce4967c40dee617bc177483940dfbc40dab47616c802",
-      "repoRef": "v0.1.21",
-      "size": 28884765,
-      "stars": 0,
-      "updated": "2026-12-14T09:54:38Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@bedb3bc"
     },
     {
       "created": "2026-02-11T09:45:37Z",
@@ -1725,87 +1854,6 @@
       "stars": 3,
       "updated": "2026-12-13T13:07:40Z",
       "url": "ccztao/siyuan-mankeep@e618be0"
-    },
-    {
-      "created": "2025-11-26T14:43:52Z",
-      "installSize": 17923129,
-      "openIssues": 1,
-      "package": {
-        "author": "mm-o",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "专业电子书阅读器，支持 EPUB/PDF/MOBI/TXT/在线小说；PDF 支持高亮、墨迹、形状、表单、印章、签名、图片、截图、搜索、打印、导出和回链，并提供标注笔记、划词闪卡、渐进阅读、词典、翻译、主题与书架管理",
-          "en_US": "Professional eBook reader for EPUB/PDF/MOBI/TXT/online novels. PDFs support highlights, ink, shapes, forms, stamps, signatures, images, screenshots, search, printing, export, and backlinks, with annotation notes, selection flashcards, incremental reading, dictionary, translation, themes, and bookshelf management."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiReader",
-          "zh_CN": "思阅-思源 EPUB/PDF 阅读器"
-        },
-        "frontends": [
-          "all"
-        ],
-        "funding": {
-          "custom": [
-            "https://745201.xyz/pay.jpg"
-          ]
-        },
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "阅读",
-          "reading",
-          "电子书",
-          "ebook",
-          "pdf",
-          "epub",
-          "mobi",
-          "txt",
-          "azw3",
-          "fb2",
-          "cbz",
-          "sireader",
-          "思阅",
-          "标注",
-          "annotation",
-          "笔记",
-          "note",
-          "书签",
-          "bookmark",
-          "闪卡",
-          "flashcard",
-          "渐进阅读",
-          "incremental reading",
-          "词典",
-          "dictionary",
-          "书源",
-          "book source",
-          "在线小说",
-          "online novel",
-          "主题",
-          "theme"
-        ],
-        "minAppVersion": "3.6.5",
-        "name": "siyuan-sireader",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/mm-o/siyuan-sireader",
-        "version": "3.2.4"
-      },
-      "packageZipAssetId": 874403624,
-      "packageZipSha256": "b70d3e66564fd2feb1ef51d47f8674bfd51c010cecbf9f983d8fe7b91f5a7636",
-      "repoRef": "v3.2.4",
-      "size": 6986334,
-      "stars": 35,
-      "updated": "2026-12-13T11:53:35Z",
-      "url": "mm-o/siyuan-sireader@b70d3e6"
     },
     {
       "created": "2026-03-18T13:10:00Z",
@@ -23668,44 +23716,6 @@
       "stars": 1,
       "updated": "2026-08-10T14:27:53Z",
       "url": "macmullanjed-cell/siyuan-plugin-wordflow@f453ab1"
-    },
-    {
-      "created": "2026-05-04T15:18:38Z",
-      "installSize": 1000280,
-      "openIssues": 3,
-      "package": {
-        "author": "Quincy Zou",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Import, edit, and export Obsidian Canvas files inside SiYuan",
-          "zh_CN": "在思源笔记中导入、编辑 Obsidian 画布，支持 canvas 开放文件格式，与 Obsidian 兼容互通。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Canvas",
-          "zh_CN": "无界"
-        },
-        "frontends": [
-          "all"
-        ],
-        "minAppVersion": "2.10.14",
-        "name": "siyuan-canvas",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/famotime/siyuan-canvas",
-        "version": "1.5.0"
-      },
-      "packageZipAssetId": 507381371,
-      "packageZipSha256": "747b97124eeb80ea3b092c6d38adcf026bfe0d2a64905863e6b8feb0cf3a4285",
-      "repoRef": "v1.5.0",
-      "size": 382663,
-      "stars": 7,
-      "updated": "2026-08-10T12:26:07Z",
-      "url": "famotime/siyuan-canvas@747b971"
     },
     {
       "created": "2026-08-10T10:48:39Z",
