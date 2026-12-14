@@ -1,6 +1,105 @@
 {
   "repos": [
     {
+      "created": "2026-04-27T09:03:32Z",
+      "installSize": 16460183,
+      "openIssues": 12,
+      "package": {
+        "author": "suka233",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A fully redesigned KMind mind mapping plugin for SiYuan. Drag SiYuan documents and blocks directly into your mind maps, with unlimited summary levels, cloze nodes, bidirectional links, and more. Currently in public beta.",
+          "zh_CN": "全新设计的 KMind 思维导图插件，可直接将思源文档和思源块拖入导图，支持无限层级概要、节点挖空、节点双链等能力；当前为公测版。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "KMind Zen Mind Map Plugin",
+          "zh_CN": "KMind Zen 思维导图插件"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "思维导图",
+          "mindmap",
+          "KMind",
+          "KMindZen",
+          "KMind Zen"
+        ],
+        "minAppVersion": "3.1.0",
+        "name": "siyuan-kmind-zen",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/suka233/siyuan-kmind-zen",
+        "version": "0.49.0"
+      },
+      "packageZipAssetId": 878565249,
+      "packageZipSha256": "2368dbd34660fc52db27cb603238b2d171d9d6ab81c372f6de3625c895cf9d9d",
+      "repoRef": "v0.49.0",
+      "size": 11284803,
+      "stars": 10,
+      "updated": "2026-12-14T08:13:06Z",
+      "url": "suka233/siyuan-kmind-zen@2368dbd"
+    },
+    {
+      "created": "2026-12-08T10:11:49Z",
+      "installSize": 49799336,
+      "openIssues": 0,
+      "package": {
+        "author": "Typst Notes contributors",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker"
+        ],
+        "description": {
+          "default": "Write and typeset notes with Typst: local CLI or offline WebAssembly, plus optional TinyMist language intelligence.",
+          "zh-CN": "在思源中用 Typst 书写与排版：支持本地 CLI、离线 WebAssembly 和可选的 TinyMist 智能编辑。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Notes",
+          "zh-CN": "Typst 笔记"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "typst",
+          "pdf",
+          "typesetting",
+          "排版",
+          "笔记"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-typst-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/symmetriae/siyuan-typst-notes",
+        "version": "0.7.1"
+      },
+      "packageZipAssetId": 878353978,
+      "packageZipSha256": "0a9c9622de9030e3badc0308bcfc6f40d8c7affb1b56f34ca19a43444fb747ee",
+      "repoRef": "v0.7.1",
+      "size": 24970959,
+      "stars": 0,
+      "updated": "2026-12-14T07:15:32Z",
+      "url": "symmetriae/siyuan-typst-notes@0a9c962"
+    },
+    {
       "created": "2026-02-14T08:32:58Z",
       "installSize": 819169,
       "openIssues": 3,
@@ -300,58 +399,6 @@
       "stars": 0,
       "updated": "2026-12-14T05:36:18Z",
       "url": "walkongrass/daily-todo-kanban@a6b1a82"
-    },
-    {
-      "created": "2026-12-08T10:11:49Z",
-      "installSize": 49798300,
-      "openIssues": 0,
-      "package": {
-        "author": "Typst Notes contributors",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker"
-        ],
-        "description": {
-          "default": "Write and typeset notes with Typst: local CLI or offline WebAssembly, plus optional TinyMist language intelligence.",
-          "zh-CN": "在思源中用 Typst 书写与排版：支持本地 CLI、离线 WebAssembly 和可选的 TinyMist 智能编辑。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Notes",
-          "zh-CN": "Typst 笔记"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "typst",
-          "pdf",
-          "typesetting",
-          "排版",
-          "笔记"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-typst-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/symmetriae/siyuan-typst-notes",
-        "version": "0.7.0"
-      },
-      "packageZipAssetId": 877998444,
-      "packageZipSha256": "4f545f19dc15802da8326e8574659f1a596cd7e7887bed2bdeec972b5624eeb2",
-      "repoRef": "v0.7.0",
-      "size": 24970548,
-      "stars": 0,
-      "updated": "2026-12-14T05:30:35Z",
-      "url": "symmetriae/siyuan-typst-notes@4f545f1"
     },
     {
       "created": "2024-12-01T16:40:09Z",
@@ -2461,57 +2508,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 323856471,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
-          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951505,
-      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
-      "repoRef": "v0.9.3",
-      "size": 214339303,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
-    },
-    {
       "created": "2026-11-15T09:20:05Z",
       "installSize": 2387795,
       "openIssues": 0,
@@ -2561,6 +2557,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
+    },
+    {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 323856471,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
+          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951505,
+      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
+      "repoRef": "v0.9.3",
+      "size": 214339303,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
     },
     {
       "created": "2026-10-24T07:15:28Z",
@@ -5856,53 +5903,6 @@
       "stars": 21,
       "updated": "2026-12-03T07:23:57Z",
       "url": "LunaNorth/siyuan-lumina@74a3c24"
-    },
-    {
-      "created": "2026-04-27T09:03:32Z",
-      "installSize": 16102434,
-      "openIssues": 12,
-      "package": {
-        "author": "suka233",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A fully redesigned KMind mind mapping plugin for SiYuan. Drag SiYuan documents and blocks directly into your mind maps, with unlimited summary levels, cloze nodes, bidirectional links, and more. Currently in public beta.",
-          "zh_CN": "全新设计的 KMind 思维导图插件，可直接将思源文档和思源块拖入导图，支持无限层级概要、节点挖空、节点双链等能力；当前为公测版。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "KMind Zen Mind Map Plugin",
-          "zh_CN": "KMind Zen 思维导图插件"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "思维导图",
-          "mindmap",
-          "KMind",
-          "KMindZen",
-          "KMind Zen"
-        ],
-        "minAppVersion": "3.1.0",
-        "name": "siyuan-kmind-zen",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/suka233/siyuan-kmind-zen",
-        "version": "0.48.0"
-      },
-      "packageZipAssetId": 825219038,
-      "packageZipSha256": "961060275d9d606d63908981b1c1a8e22d2451eca8f9b4a814b5667a2c63f16d",
-      "repoRef": "v0.48.0",
-      "size": 11185955,
-      "stars": 10,
-      "updated": "2026-12-03T02:54:40Z",
-      "url": "suka233/siyuan-kmind-zen@9610602"
     },
     {
       "created": "2023-08-09T14:35:59Z",
