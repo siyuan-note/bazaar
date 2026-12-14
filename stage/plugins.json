@@ -1,6 +1,126 @@
 {
   "repos": [
     {
+      "created": "2025-06-12T01:51:36Z",
+      "installSize": 9563723,
+      "openIssues": 1,
+      "package": {
+        "author": "Achuan-2",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A plugin for SiYuan Note that implements task management features, developed to practice the Bullet Journal method. It supports document and block reminders, calendar view for scheduling, Pomodoro focus timer, and more.",
+          "zh_CN": "一款在思源笔记里实现任务管理功能的插件，为了践行「防弹笔记法」而开发。支持电脑端和移动端系统通知提醒任务执行、日历视图查看行事历、项目管理、四象限面板、番茄钟专注、习惯打卡等功能"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Task Note Management",
+          "zh_CN": "任务笔记管理"
+        },
+        "frontends": [
+          "all"
+        ],
+        "funding": {
+          "custom": [
+            "https://pancake.waffo.ai/store/achuan-2-fdbho4ye/product/PROD_3F7Aa7c2NQlz9KmxcgxjQ7?type=onetime&amp;currency=USD",
+            "https://fastly.jsdelivr.net/gh/Achuan-2/PicBed/assets/20241128221208-2024-11-28.png"
+          ]
+        },
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "reminder",
+          "time",
+          "calendar",
+          "notification",
+          "提醒",
+          "时间",
+          "日历",
+          "通知",
+          "番茄钟",
+          "四象限",
+          "任务管理",
+          "项目管理",
+          "习惯打卡"
+        ],
+        "minAppVersion": "3.8.11",
+        "name": "siyuan-plugin-task-note-management",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README_en.md",
+          "zh_CN": "README.md"
+        },
+        "url": "https://github.com/Achuan-2/siyuan-plugin-task-note-management",
+        "version": "7.3.4"
+      },
+      "packageZipAssetId": 877457140,
+      "packageZipSha256": "1cc59aa7f0ea6c307a24fd12549b9dc0baed9ed91e89061849f69b593e9d7ac6",
+      "repoRef": "v7.3.4",
+      "size": 4441108,
+      "stars": 235,
+      "updated": "2026-12-14T02:34:37Z",
+      "url": "Achuan-2/siyuan-plugin-task-note-management@1cc59aa"
+    },
+    {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 34077957,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.1.19"
+      },
+      "packageZipAssetId": 877433993,
+      "packageZipSha256": "afc2f2c7521534fac1a0514beac6ee50d5dbb60b122ac9095da6d057bcfc6e5f",
+      "repoRef": "v0.1.19",
+      "size": 28861922,
+      "stars": 0,
+      "updated": "2026-12-14T02:28:07Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@afc2f2c"
+    },
+    {
       "created": "2026-12-06T02:57:59Z",
       "installSize": 370743,
       "openIssues": 0,
@@ -1011,62 +1131,6 @@
       "stars": 1,
       "updated": "2026-12-13T13:48:56Z",
       "url": "ccztao/sy-task-manage@01c2de4"
-    },
-    {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 34077243,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.1.18"
-      },
-      "packageZipAssetId": 874764453,
-      "packageZipSha256": "2071c37968a530af235ef9dfaac9050fa6cc61a7bbebe6aa8f3b4e5f01d7eb20",
-      "repoRef": "v0.1.18",
-      "size": 28861674,
-      "stars": 0,
-      "updated": "2026-12-13T13:36:51Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@2071c37"
     },
     {
       "created": "2026-11-02T01:20:16Z",
@@ -2196,70 +2260,6 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes@5226295"
-    },
-    {
-      "created": "2025-06-12T01:51:36Z",
-      "installSize": 9558184,
-      "openIssues": 1,
-      "package": {
-        "author": "Achuan-2",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A plugin for SiYuan Note that implements task management features, developed to practice the Bullet Journal method. It supports document and block reminders, calendar view for scheduling, Pomodoro focus timer, and more.",
-          "zh_CN": "一款在思源笔记里实现任务管理功能的插件，为了践行「防弹笔记法」而开发。支持电脑端和移动端系统通知提醒任务执行、日历视图查看行事历、项目管理、四象限面板、番茄钟专注、习惯打卡等功能"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Task Note Management",
-          "zh_CN": "任务笔记管理"
-        },
-        "frontends": [
-          "all"
-        ],
-        "funding": {
-          "custom": [
-            "https://pancake.waffo.ai/store/achuan-2-fdbho4ye/product/PROD_3F7Aa7c2NQlz9KmxcgxjQ7?type=onetime&amp;currency=USD",
-            "https://fastly.jsdelivr.net/gh/Achuan-2/PicBed/assets/20241128221208-2024-11-28.png"
-          ]
-        },
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "reminder",
-          "time",
-          "calendar",
-          "notification",
-          "提醒",
-          "时间",
-          "日历",
-          "通知",
-          "番茄钟",
-          "四象限",
-          "任务管理",
-          "项目管理",
-          "习惯打卡"
-        ],
-        "minAppVersion": "3.8.11",
-        "name": "siyuan-plugin-task-note-management",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README_en.md",
-          "zh_CN": "README.md"
-        },
-        "url": "https://github.com/Achuan-2/siyuan-plugin-task-note-management",
-        "version": "7.3.3"
-      },
-      "packageZipAssetId": 869782998,
-      "packageZipSha256": "70586c73f800d0f2a577c7393524b09b6611059140238eb57c7702ffd75894e2",
-      "repoRef": "v7.3.3",
-      "size": 4438834,
-      "stars": 235,
-      "updated": "2026-12-12T11:18:05Z",
-      "url": "Achuan-2/siyuan-plugin-task-note-management@70586c7"
     },
     {
       "created": "2026-10-24T07:15:28Z",
