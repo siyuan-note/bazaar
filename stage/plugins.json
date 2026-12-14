@@ -1,6 +1,312 @@
 {
   "repos": [
     {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 34114888,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.1.20"
+      },
+      "packageZipAssetId": 878113779,
+      "packageZipSha256": "370eef64c3d55d7014b137fa7c32710d3c7d116adf84752de2ccbbee0252e703",
+      "repoRef": "v0.1.20",
+      "size": 28874502,
+      "stars": 0,
+      "updated": "2026-12-14T06:04:49Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@370eef6"
+    },
+    {
+      "created": "2026-02-08T18:58:44Z",
+      "installSize": 20583764,
+      "openIssues": 0,
+      "package": {
+        "author": "5kyfkr",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Manage SiYuan tasks across documents with checklist, table, timeline, Kanban, calendar and whiteboard views, an AI assistant, quick editing and focus statistics.",
+          "zh-CN": "思源笔记任务管理器：汇总多文档任务，支持AI助手/白板/时间轴/日历/看板/清单/表格视图/四象限分组/悬浮条快速编辑/自定义加权排序。支持与底栏番茄钟联动、移动端原生日程通知"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Task Horizon",
+          "zh-CN": "任务管理器"
+        },
+        "frontends": [
+          "all"
+        ],
+        "funding": {
+          "custom": [
+            "https://free.picui.cn/free/2026/02/25/699f05ad97ce4.png"
+          ]
+        },
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "task",
+          "manager",
+          "filter"
+        ],
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-plugin-task-horizon",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/5kyfkr/siyuan-plugin-task-horizon",
+        "version": "3.7.2"
+      },
+      "packageZipAssetId": 878079204,
+      "packageZipSha256": "db630f89d9a5435e840042d8ded73ef34085d2052cad90c2f9eb64f72036803d",
+      "repoRef": "v3.7.2",
+      "size": 4292121,
+      "stars": 38,
+      "updated": "2026-12-14T05:54:31Z",
+      "url": "5kyfkr/siyuan-plugin-task-horizon@db630f8"
+    },
+    {
+      "created": "2026-01-30T09:20:55Z",
+      "installSize": 2006693,
+      "openIssues": 3,
+      "package": {
+        "author": "Szerelem0617",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "【🔓Permanently open source and free】 One-click index insertion; manage commands, attributes, and supertags.",
+          "zh_CN": "【🔓永久开源免费】 一键插入目录；管理命令、属性以及超级标签。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Index Plugin",
+          "zh_CN": "目录插件"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "index",
+          "目录"
+        ],
+        "name": "siyuan-plugins-index",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/Szerelem0617/siyuan-plugins-index",
+        "version": "1.11.6"
+      },
+      "packageZipAssetId": 878037889,
+      "packageZipSha256": "9d26cdb167758b434386acebf09a9772ce7ab5b77e9f0df262a3331e2d960cd1",
+      "repoRef": "v1.11.6",
+      "size": 779857,
+      "stars": 47,
+      "updated": "2026-12-14T05:41:57Z",
+      "url": "Szerelem0617/siyuan-plugins-index@9d26cdb"
+    },
+    {
+      "created": "2026-12-07T10:24:46Z",
+      "installSize": 985475,
+      "openIssues": 0,
+      "package": {
+        "author": "walkongrass",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "A daily-note-native task kanban with four columns, timeline, automatic progress updates and Markdown export. Runs on desktop and the SiYuan mobile app.",
+          "zh-CN": "把日记里的原生任务汇总为四列看板，支持时间线、自动进展动态与 Markdown 导出；支持桌面与思源手机 App。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Daily Todo Kanban",
+          "zh-CN": "日记任务看板"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "todo",
+          "task",
+          "daily note",
+          "kanban"
+        ],
+        "minAppVersion": "3.8.3",
+        "name": "daily-todo-kanban",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/walkongrass/daily-todo-kanban",
+        "version": "1.5.3"
+      },
+      "packageZipAssetId": 878018870,
+      "packageZipSha256": "a6b1a8271c487d5598779db4e0bd87882204b312c7b29b1f1bcf7299fcbd0192",
+      "repoRef": "1.5.3",
+      "size": 536876,
+      "stars": 0,
+      "updated": "2026-12-14T05:36:18Z",
+      "url": "walkongrass/daily-todo-kanban@a6b1a82"
+    },
+    {
+      "created": "2026-12-08T10:11:49Z",
+      "installSize": 49798300,
+      "openIssues": 0,
+      "package": {
+        "author": "Typst Notes contributors",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker"
+        ],
+        "description": {
+          "default": "Write and typeset notes with Typst: local CLI or offline WebAssembly, plus optional TinyMist language intelligence.",
+          "zh-CN": "在思源中用 Typst 书写与排版：支持本地 CLI、离线 WebAssembly 和可选的 TinyMist 智能编辑。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Notes",
+          "zh-CN": "Typst 笔记"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "typst",
+          "pdf",
+          "typesetting",
+          "排版",
+          "笔记"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-typst-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/symmetriae/siyuan-typst-notes",
+        "version": "0.7.0"
+      },
+      "packageZipAssetId": 877998444,
+      "packageZipSha256": "4f545f19dc15802da8326e8574659f1a596cd7e7887bed2bdeec972b5624eeb2",
+      "repoRef": "v0.7.0",
+      "size": 24970548,
+      "stars": 0,
+      "updated": "2026-12-14T05:30:35Z",
+      "url": "symmetriae/siyuan-typst-notes@4f545f1"
+    },
+    {
+      "created": "2024-12-01T16:40:09Z",
+      "installSize": 661889,
+      "openIssues": 0,
+      "package": {
+        "author": "steve",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Advanced database attribute display plugin with field hiding, date formatting, checkbox beautification, and customizable settings. Supports 99% of blocks!",
+          "zh-CN": "数据库属性显示插件，把思源数据库炼化为超级标签！"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Database Display",
+          "zh-CN": "数据库属性展示"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "database",
+          "display",
+          "attribute",
+          "super-tag",
+          "超级标签"
+        ],
+        "minAppVersion": "3.8.3",
+        "name": "siyuan-database-display",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/loonghfut/siyuan-database-display",
+        "version": "5.5.1"
+      },
+      "packageZipAssetId": 877976423,
+      "packageZipSha256": "4d260b669d33568fd038ffd4abc628a4b89cfef4a90f7ef723445b410d2185b2",
+      "repoRef": "v5.5.1",
+      "size": 252783,
+      "stars": 7,
+      "updated": "2026-12-14T05:23:32Z",
+      "url": "loonghfut/siyuan-database-display@4d260b6"
+    },
+    {
       "created": "2026-11-20T14:15:32Z",
       "installSize": 2352089,
       "openIssues": 0,
@@ -110,59 +416,6 @@
       "url": "Pius-x/siyuan-todo-widget@08f17df"
     },
     {
-      "created": "2026-02-08T18:58:44Z",
-      "installSize": 20579783,
-      "openIssues": 0,
-      "package": {
-        "author": "5kyfkr",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Manage SiYuan tasks across documents with checklist, table, timeline, Kanban, calendar and whiteboard views, an AI assistant, quick editing and focus statistics.",
-          "zh-CN": "思源笔记任务管理器：汇总多文档任务，支持AI助手/白板/时间轴/日历/看板/清单/表格视图/四象限分组/悬浮条快速编辑/自定义加权排序。支持与底栏番茄钟联动、移动端原生日程通知"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Task Horizon",
-          "zh-CN": "任务管理器"
-        },
-        "frontends": [
-          "all"
-        ],
-        "funding": {
-          "custom": [
-            "https://free.picui.cn/free/2026/02/25/699f05ad97ce4.png"
-          ]
-        },
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "task",
-          "manager",
-          "filter"
-        ],
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-plugin-task-horizon",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/5kyfkr/siyuan-plugin-task-horizon",
-        "version": "3.7.1"
-      },
-      "packageZipAssetId": 877630251,
-      "packageZipSha256": "34f2308fdef9a236045384676e5586229714c546d69fd4db4a4b3b2eaa3aac4d",
-      "repoRef": "v3.7.1",
-      "size": 4291180,
-      "stars": 38,
-      "updated": "2026-12-14T03:30:58Z",
-      "url": "5kyfkr/siyuan-plugin-task-horizon@34f2308"
-    },
-    {
       "created": "2025-06-12T01:51:36Z",
       "installSize": 9563723,
       "openIssues": 1,
@@ -225,62 +478,6 @@
       "stars": 235,
       "updated": "2026-12-14T02:34:37Z",
       "url": "Achuan-2/siyuan-plugin-task-note-management@1cc59aa"
-    },
-    {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 34077957,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.1.19"
-      },
-      "packageZipAssetId": 877433993,
-      "packageZipSha256": "afc2f2c7521534fac1a0514beac6ee50d5dbb60b122ac9095da6d057bcfc6e5f",
-      "repoRef": "v0.1.19",
-      "size": 28861922,
-      "stars": 0,
-      "updated": "2026-12-14T02:28:07Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@afc2f2c"
     },
     {
       "created": "2026-12-06T02:57:59Z",
@@ -1544,49 +1741,6 @@
       "url": "Forgo7ten/siyuan-plugin-omnikit@bd788d4"
     },
     {
-      "created": "2026-01-30T09:20:55Z",
-      "installSize": 2142053,
-      "openIssues": 3,
-      "package": {
-        "author": "Szerelem0617",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "【🔓Permanently open source and free】 One-click index insertion; manage commands, attributes, and supertags.",
-          "zh_CN": "【🔓永久开源免费】 一键插入目录；管理命令、属性以及超级标签。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Index Plugin",
-          "zh_CN": "目录插件"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "index",
-          "目录"
-        ],
-        "name": "siyuan-plugins-index",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/Szerelem0617/siyuan-plugins-index",
-        "version": "1.11.5"
-      },
-      "packageZipAssetId": 873400435,
-      "packageZipSha256": "2f1092ea1c80f2f3e37a207e5ffc29d38f1e96f7ced587fb01aecc3d287d9136",
-      "repoRef": "v1.11.5",
-      "size": 820299,
-      "stars": 47,
-      "updated": "2026-12-13T06:35:08Z",
-      "url": "Szerelem0617/siyuan-plugins-index@2f1092e"
-    },
-    {
       "created": "2026-09-26T07:04:34Z",
       "installSize": 1674870,
       "openIssues": 0,
@@ -2534,61 +2688,6 @@
       "url": "DNXB-GO/siyuan-ascii-sharks@20b21e1"
     },
     {
-      "created": "2026-12-07T10:24:46Z",
-      "installSize": 970102,
-      "openIssues": 0,
-      "package": {
-        "author": "walkongrass",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "A daily-note-native task kanban with four columns, timeline, automatic progress updates and Markdown export. Runs on desktop and the SiYuan mobile app.",
-          "zh-CN": "把日记里的原生任务汇总为四列看板，支持时间线、自动进展动态与 Markdown 导出；支持桌面与思源手机 App。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Daily Todo Kanban",
-          "zh-CN": "日记任务看板"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "todo",
-          "task",
-          "daily note",
-          "kanban"
-        ],
-        "minAppVersion": "3.8.3",
-        "name": "daily-todo-kanban",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/walkongrass/daily-todo-kanban",
-        "version": "1.5.2"
-      },
-      "packageZipAssetId": 868727317,
-      "packageZipSha256": "0e7ac7eb4d92c09b5d17a75771f16517ac70a6b7b2249544f7b64fd563024dbf",
-      "repoRef": "1.5.2",
-      "size": 532721,
-      "stars": 0,
-      "updated": "2026-12-12T05:22:39Z",
-      "url": "walkongrass/daily-todo-kanban@0e7ac7e"
-    },
-    {
       "created": "2026-08-20T15:13:37Z",
       "installSize": 1426351,
       "openIssues": 0,
@@ -3077,58 +3176,6 @@
       "stars": 3,
       "updated": "2026-12-11T06:16:42Z",
       "url": "fujingzhai/siyuan-finder-plugin@a17569a"
-    },
-    {
-      "created": "2026-12-08T10:11:49Z",
-      "installSize": 49708756,
-      "openIssues": 0,
-      "package": {
-        "author": "Typst Notes contributors",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker"
-        ],
-        "description": {
-          "default": "Write and typeset notes with Typst: a local Typst CLI when available, an offline WebAssembly fallback otherwise.",
-          "zh-CN": "在思源中用 Typst 书写与排版：桌面端优先使用本地 Typst CLI，未安装时回退离线 WebAssembly。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Notes",
-          "zh-CN": "Typst 笔记"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "typst",
-          "pdf",
-          "typesetting",
-          "排版",
-          "笔记"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-typst-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/symmetriae/siyuan-typst-notes",
-        "version": "0.6.10"
-      },
-      "packageZipAssetId": 863942564,
-      "packageZipSha256": "34695f707edd995780e34221cd26dcf3c64e061f38627a9c19618901459caaf1",
-      "repoRef": "v0.6.10",
-      "size": 24942428,
-      "stars": 0,
-      "updated": "2026-12-11T05:56:42Z",
-      "url": "symmetriae/siyuan-typst-notes@34695f7"
     },
     {
       "created": "2026-12-11T05:42:22Z",
@@ -15715,53 +15762,6 @@
       "stars": 0,
       "updated": "2026-10-25T07:46:38Z",
       "url": "Fly1018/siyuan-link-explorer@4d96cb9"
-    },
-    {
-      "created": "2024-12-01T16:40:09Z",
-      "installSize": 634134,
-      "openIssues": 0,
-      "package": {
-        "author": "steve",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Advanced database attribute display plugin with field hiding, date formatting, checkbox beautification, and customizable settings. Supports 99% of blocks!",
-          "zh-CN": "数据库属性显示插件，把思源数据库炼化为超级标签！"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Database Display",
-          "zh-CN": "数据库属性展示"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "database",
-          "display",
-          "attribute",
-          "super-tag",
-          "超级标签"
-        ],
-        "minAppVersion": "3.8.3",
-        "name": "siyuan-database-display",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/loonghfut/siyuan-database-display",
-        "version": "5.4.3"
-      },
-      "packageZipAssetId": 674416415,
-      "packageZipSha256": "c6ce75a98a05cbaf8504f6f20cbf6554db286fa9372594a0c562055bc2731b32",
-      "repoRef": "v5.4.3",
-      "size": 247743,
-      "stars": 7,
-      "updated": "2026-10-25T07:44:02Z",
-      "url": "loonghfut/siyuan-database-display@c6ce75a"
     },
     {
       "created": "2026-10-24T09:29:51Z",
