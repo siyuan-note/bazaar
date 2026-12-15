@@ -1,6 +1,171 @@
 {
   "repos": [
     {
+      "created": "2026-12-14T10:08:09Z",
+      "installSize": 235330,
+      "openIssues": 0,
+      "package": {
+        "author": "jinghua1126",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "ios",
+          "android",
+          "docker"
+        ],
+        "description": {
+          "default": "Native nine-grid card notes stored as SiYuan documents, with PNG/JPG export; works on desktop tabs and mobile full-screen panel.",
+          "zh-CN": "以思源原生文档保存九宫格卡片笔记，支持导出 PNG/JPG；桌面走页签，手机走全屏面板。"
+        },
+        "displayName": {
+          "default": "Nine Grid Cards",
+          "zh-CN": "九宫格卡片"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "九宫格",
+          "卡片笔记",
+          "导出图片",
+          "nine grid",
+          "card notes"
+        ],
+        "minAppVersion": "2.10.0",
+        "name": "siyuan-nine-grid",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/jinghua1126/siyuan-nine-grid",
+        "version": "0.2.3"
+      },
+      "packageZipAssetId": 883423579,
+      "packageZipSha256": "97302fdc00c4145e87b8ed57cce763a2e7320b40b9068091e648ea47becfcb78",
+      "repoRef": "v0.2.3",
+      "size": 110060,
+      "stars": 0,
+      "updated": "2026-12-15T05:14:42Z",
+      "url": "jinghua1126/siyuan-nine-grid@97302fd"
+    },
+    {
+      "created": "2026-12-08T10:40:20Z",
+      "installSize": 869895,
+      "openIssues": 0,
+      "package": {
+        "author": "Pius-x",
+        "backends": [
+          "windows"
+        ],
+        "description": {
+          "default": "A floating desktop todo list backed by a SiYuan database (Windows only)",
+          "zh-CN": "在 Windows 桌面悬浮显示思源数据库中的未完成任务"
+        },
+        "displayName": {
+          "default": "Desktop Todo",
+          "zh-CN": "桌面待办"
+        },
+        "frontends": [
+          "desktop"
+        ],
+        "funding": {
+          "custom": [
+            "https://github.com/Pius-x/siyuan-todo-widget"
+          ]
+        },
+        "icon": "icon.png",
+        "kernels": [
+          "windows"
+        ],
+        "keywords": [
+          "todo",
+          "widget",
+          "desktop",
+          "待办",
+          "桌面"
+        ],
+        "minAppVersion": "3.7.0",
+        "name": "siyuan-todo-widget",
+        "preview": "preview.webp",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/Pius-x/siyuan-todo-widget",
+        "version": "1.2.8"
+      },
+      "packageZipAssetId": 883303265,
+      "packageZipSha256": "97b6aa3003245e99a636f246c3c818fb8d45cdf909bfa64e2ea0e5203b6a8809",
+      "repoRef": "v1.2.8",
+      "size": 689981,
+      "stars": 0,
+      "updated": "2026-12-15T04:39:01Z",
+      "url": "Pius-x/siyuan-todo-widget@97b6aa3"
+    },
+    {
+      "created": "2026-11-14T17:20:27Z",
+      "installSize": 5788287,
+      "openIssues": 0,
+      "package": {
+        "author": "Clymer-git",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "在思源笔记里标注、裁剪图片，支持标准模式 PNG 与轻量模式 WebP；同格式覆盖所有引用，跨格式只换当前链接，可自动清理无引用旧图。",
+          "en": "Annotate and crop images inside SiYuan with Standard PNG or Lightweight WebP output. Matching formats update every reference; format changes relink only the current image, with optional cleanup of unreferenced old files."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "勾画阁·猫抓",
+          "en": "Annotate"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "图片",
+          "标注",
+          "箭头",
+          "马赛克",
+          "裁剪",
+          "annotate",
+          "image",
+          "png",
+          "webp",
+          "annotation",
+          "crop"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-plugin-annotate",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README_en.md"
+        },
+        "url": "https://github.com/Clymer-git/siyuan-plugin-annotate",
+        "version": "1.6.1"
+      },
+      "packageZipAssetId": 883298927,
+      "packageZipSha256": "d86a06f1c49f0062074a8c665f90150a5f2183458797506f7854925d5a0b09ef",
+      "repoRef": "v1.6.1",
+      "size": 2468859,
+      "stars": 4,
+      "updated": "2026-12-15T04:37:31Z",
+      "url": "Clymer-git/siyuan-plugin-annotate@d86a06f"
+    },
+    {
       "created": "2026-12-09T09:04:48Z",
       "installSize": 34637323,
       "openIssues": 0,
@@ -116,59 +281,6 @@
       "stars": 38,
       "updated": "2026-12-15T04:07:53Z",
       "url": "5kyfkr/siyuan-plugin-task-horizon@dc0a734"
-    },
-    {
-      "created": "2026-12-08T10:40:20Z",
-      "installSize": 871986,
-      "openIssues": 0,
-      "package": {
-        "author": "Pius-x",
-        "backends": [
-          "windows"
-        ],
-        "description": {
-          "default": "A floating desktop todo list backed by a SiYuan database (Windows only)",
-          "zh-CN": "在 Windows 桌面悬浮显示思源数据库中的未完成任务"
-        },
-        "displayName": {
-          "default": "Desktop Todo",
-          "zh-CN": "桌面待办"
-        },
-        "frontends": [
-          "desktop"
-        ],
-        "funding": {
-          "custom": [
-            "https://github.com/Pius-x/siyuan-todo-widget"
-          ]
-        },
-        "icon": "icon.png",
-        "kernels": [
-          "windows"
-        ],
-        "keywords": [
-          "todo",
-          "widget",
-          "desktop",
-          "待办",
-          "桌面"
-        ],
-        "minAppVersion": "3.7.0",
-        "name": "siyuan-todo-widget",
-        "preview": "preview.webp",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/Pius-x/siyuan-todo-widget",
-        "version": "1.2.7"
-      },
-      "packageZipAssetId": 883094038,
-      "packageZipSha256": "580dcd446e3f4fc02c6b9c72eb190b5aad20ede3ace5f15ca27b636fc4aca3e8",
-      "repoRef": "v1.2.7",
-      "size": 691066,
-      "stars": 0,
-      "updated": "2026-12-15T03:34:21Z",
-      "url": "Pius-x/siyuan-todo-widget@580dcd4"
     },
     {
       "created": "2026-01-30T09:20:55Z",
@@ -735,60 +847,6 @@
       "stars": 1,
       "updated": "2026-12-14T12:08:30Z",
       "url": "kx1356/siyuan-flashcard-zy@45be926"
-    },
-    {
-      "created": "2026-12-14T10:08:09Z",
-      "installSize": 235326,
-      "openIssues": 0,
-      "package": {
-        "author": "WorkBuddy",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "ios",
-          "android",
-          "docker"
-        ],
-        "description": {
-          "default": "Native nine-grid card notes stored as SiYuan documents, with PNG/JPG export; works on desktop tabs and mobile full-screen panel.",
-          "zh-CN": "以思源原生文档保存九宫格卡片笔记，支持导出 PNG/JPG；桌面走页签，手机走全屏面板。"
-        },
-        "displayName": {
-          "default": "Nine Grid Cards",
-          "zh-CN": "九宫格卡片"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "九宫格",
-          "卡片笔记",
-          "导出图片",
-          "nine grid",
-          "card notes"
-        ],
-        "minAppVersion": "2.10.0",
-        "name": "siyuan-nine-grid",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jinghua1126/siyuan-nine-grid",
-        "version": "0.2.2"
-      },
-      "packageZipAssetId": 878771456,
-      "packageZipSha256": "508dbdacf2026ab6ce9d789723c5fb79ce6b6bfa874a039cdfc323ed582dce72",
-      "repoRef": "v0.2.2",
-      "size": 110064,
-      "stars": 0,
-      "updated": "2026-12-14T10:08:09Z",
-      "url": "jinghua1126/siyuan-nine-grid@508dbda"
     },
     {
       "created": "2026-02-11T09:45:37Z",
@@ -4384,64 +4442,6 @@
       "stars": 0,
       "updated": "2026-12-09T02:18:46Z",
       "url": "bilenth/siyuan-plugin-vscode-search@ba8b63e"
-    },
-    {
-      "created": "2026-11-14T17:20:27Z",
-      "installSize": 5789977,
-      "openIssues": 0,
-      "package": {
-        "author": "Clymer-git",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "在思源笔记里标注、裁剪图片，支持标准模式 PNG 与轻量模式 WebP；同格式覆盖所有引用，跨格式只换当前链接，可自动清理无引用旧图。",
-          "en": "Annotate and crop images inside SiYuan with Standard PNG or Lightweight WebP output. Matching formats update every reference; format changes relink only the current image, with optional cleanup of unreferenced old files."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "勾画阁·猫抓",
-          "en": "Annotate"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "图片",
-          "标注",
-          "箭头",
-          "马赛克",
-          "裁剪",
-          "annotate",
-          "image",
-          "png",
-          "webp",
-          "annotation",
-          "crop"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-plugin-annotate",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README_en.md"
-        },
-        "url": "https://github.com/Clymer-git/siyuan-plugin-annotate",
-        "version": "1.6.0"
-      },
-      "packageZipAssetId": 851974211,
-      "packageZipSha256": "5e369324169457dc19f5fd71075c5f8d7d5b0b27e5cf03408ef33a8b15e04cea",
-      "repoRef": "v1.6.0",
-      "size": 2469198,
-      "stars": 3,
-      "updated": "2026-12-08T19:34:10Z",
-      "url": "Clymer-git/siyuan-plugin-annotate@5e36932"
     },
     {
       "created": "2026-07-21T12:17:20Z",
