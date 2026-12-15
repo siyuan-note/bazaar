@@ -1,6 +1,176 @@
 {
   "repos": [
     {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 34637323,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.1.25"
+      },
+      "packageZipAssetId": 883204564,
+      "packageZipSha256": "85e03e406bf83f775616d1e502f1819470adaca735cbdcf09424cd18386fc933",
+      "repoRef": "v0.1.25",
+      "size": 29026620,
+      "stars": 0,
+      "updated": "2026-12-15T04:08:03Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@85e03e4"
+    },
+    {
+      "created": "2026-02-08T18:58:44Z",
+      "installSize": 20628791,
+      "openIssues": 0,
+      "package": {
+        "author": "5kyfkr",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Manage SiYuan tasks across documents with checklist, table, timeline, Kanban, calendar and whiteboard views, an AI assistant, quick editing and focus statistics.",
+          "zh-CN": "思源笔记任务管理器：汇总多文档任务，支持AI助手/白板/时间轴/日历/看板/清单/表格视图/四象限分组/悬浮条快速编辑/自定义加权排序。支持与底栏番茄钟联动、移动端原生日程通知"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Task Horizon",
+          "zh-CN": "任务管理器"
+        },
+        "frontends": [
+          "all"
+        ],
+        "funding": {
+          "custom": [
+            "https://free.picui.cn/free/2026/02/25/699f05ad97ce4.png"
+          ]
+        },
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "task",
+          "manager",
+          "filter"
+        ],
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-plugin-task-horizon",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/5kyfkr/siyuan-plugin-task-horizon",
+        "version": "3.7.4"
+      },
+      "packageZipAssetId": 883204397,
+      "packageZipSha256": "dc0a734d3153b6173c15724e39153e64ded43ab649359ab2c31048ce4b60b61a",
+      "repoRef": "v3.7.4",
+      "size": 4304158,
+      "stars": 38,
+      "updated": "2026-12-15T04:07:53Z",
+      "url": "5kyfkr/siyuan-plugin-task-horizon@dc0a734"
+    },
+    {
+      "created": "2026-12-08T10:40:20Z",
+      "installSize": 871986,
+      "openIssues": 0,
+      "package": {
+        "author": "Pius-x",
+        "backends": [
+          "windows"
+        ],
+        "description": {
+          "default": "A floating desktop todo list backed by a SiYuan database (Windows only)",
+          "zh-CN": "在 Windows 桌面悬浮显示思源数据库中的未完成任务"
+        },
+        "displayName": {
+          "default": "Desktop Todo",
+          "zh-CN": "桌面待办"
+        },
+        "frontends": [
+          "desktop"
+        ],
+        "funding": {
+          "custom": [
+            "https://github.com/Pius-x/siyuan-todo-widget"
+          ]
+        },
+        "icon": "icon.png",
+        "kernels": [
+          "windows"
+        ],
+        "keywords": [
+          "todo",
+          "widget",
+          "desktop",
+          "待办",
+          "桌面"
+        ],
+        "minAppVersion": "3.7.0",
+        "name": "siyuan-todo-widget",
+        "preview": "preview.webp",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/Pius-x/siyuan-todo-widget",
+        "version": "1.2.7"
+      },
+      "packageZipAssetId": 883094038,
+      "packageZipSha256": "580dcd446e3f4fc02c6b9c72eb190b5aad20ede3ace5f15ca27b636fc4aca3e8",
+      "repoRef": "v1.2.7",
+      "size": 691066,
+      "stars": 0,
+      "updated": "2026-12-15T03:34:21Z",
+      "url": "Pius-x/siyuan-todo-widget@580dcd4"
+    },
+    {
       "created": "2026-01-30T09:20:55Z",
       "installSize": 1174573,
       "openIssues": 3,
@@ -44,59 +214,6 @@
       "url": "Szerelem0617/siyuan-plugins-index@c693fc3"
     },
     {
-      "created": "2026-12-08T10:40:20Z",
-      "installSize": 868777,
-      "openIssues": 0,
-      "package": {
-        "author": "Pius-x",
-        "backends": [
-          "windows"
-        ],
-        "description": {
-          "default": "A floating desktop todo list backed by a SiYuan database (Windows only)",
-          "zh-CN": "在 Windows 桌面悬浮显示思源数据库中的未完成任务"
-        },
-        "displayName": {
-          "default": "Desktop Todo",
-          "zh-CN": "桌面待办"
-        },
-        "frontends": [
-          "desktop"
-        ],
-        "funding": {
-          "custom": [
-            "https://github.com/Pius-x/siyuan-todo-widget"
-          ]
-        },
-        "icon": "icon.png",
-        "kernels": [
-          "windows"
-        ],
-        "keywords": [
-          "todo",
-          "widget",
-          "desktop",
-          "待办",
-          "桌面"
-        ],
-        "minAppVersion": "3.7.0",
-        "name": "siyuan-todo-widget",
-        "preview": "preview.webp",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/Pius-x/siyuan-todo-widget",
-        "version": "1.2.6"
-      },
-      "packageZipAssetId": 882787451,
-      "packageZipSha256": "7ebe2dc051607ffa78b0f744fa1706d8d08f3259f067f78133a612387d3bc326",
-      "repoRef": "v1.2.6",
-      "size": 689017,
-      "stars": 0,
-      "updated": "2026-12-15T02:04:51Z",
-      "url": "Pius-x/siyuan-todo-widget@7ebe2dc"
-    },
-    {
       "created": "2026-11-07T07:20:52Z",
       "installSize": 3536040,
       "openIssues": 0,
@@ -137,59 +254,6 @@
       "stars": 0,
       "updated": "2026-12-15T01:30:37Z",
       "url": "chings-yan/siyuan-ai-work@a490a97"
-    },
-    {
-      "created": "2026-02-08T18:58:44Z",
-      "installSize": 20620721,
-      "openIssues": 0,
-      "package": {
-        "author": "5kyfkr",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Manage SiYuan tasks across documents with checklist, table, timeline, Kanban, calendar and whiteboard views, an AI assistant, quick editing and focus statistics.",
-          "zh-CN": "思源笔记任务管理器：汇总多文档任务，支持AI助手/白板/时间轴/日历/看板/清单/表格视图/四象限分组/悬浮条快速编辑/自定义加权排序。支持与底栏番茄钟联动、移动端原生日程通知"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Task Horizon",
-          "zh-CN": "任务管理器"
-        },
-        "frontends": [
-          "all"
-        ],
-        "funding": {
-          "custom": [
-            "https://free.picui.cn/free/2026/02/25/699f05ad97ce4.png"
-          ]
-        },
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "task",
-          "manager",
-          "filter"
-        ],
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-plugin-task-horizon",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/5kyfkr/siyuan-plugin-task-horizon",
-        "version": "3.7.3"
-      },
-      "packageZipAssetId": 881262542,
-      "packageZipSha256": "2f09c24d052ac0a003cf08c12bf735e30b5f484f68842bbd698994d0a453468f",
-      "repoRef": "v3.7.3",
-      "size": 4301587,
-      "stars": 38,
-      "updated": "2026-12-14T19:04:03Z",
-      "url": "5kyfkr/siyuan-plugin-task-horizon@2f09c24"
     },
     {
       "created": "2026-01-18T23:53:59Z",
@@ -298,70 +362,6 @@
       "stars": 2,
       "updated": "2026-12-14T18:01:04Z",
       "url": "CongSec/MeiDay@586db97"
-    },
-    {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 34607380,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.1.24"
-      },
-      "packageZipAssetId": 880769526,
-      "packageZipSha256": "f9a807f61e5d79fd212a1cc8e17b6408cd308e446d463f5d42b7f5002e0ea22e",
-      "repoRef": "v0.1.24",
-      "size": 29016557,
-      "stars": 0,
-      "updated": "2026-12-14T17:07:15Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@f9a807f"
     },
     {
       "created": "2026-11-02T01:20:16Z",
