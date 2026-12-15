@@ -1,6 +1,104 @@
 {
   "repos": [
     {
+      "created": "2026-11-06T10:54:51Z",
+      "installSize": 3209814,
+      "openIssues": 3,
+      "package": {
+        "author": "jiangeeeeee",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "android",
+          "ios",
+          "harmony"
+        ],
+        "description": {
+          "default": "Write and draw in SiYuan notes, on whiteboards and on PDFs. Organize PDFs by category and click a cover to resume reading. Double-click to type or paste images and drag blocks into place, even on added blank pages. Link excerpts back to your notes and jump to the original page.",
+          "zh_CN": "在思源正文、白板和 PDF 上写字画图。讲义按分类放进「源生笔迹-PDF仓库」，点封面接着上次的位置读。双击页面打字、贴图，拖动块标就能挪位置，插入的空白页也能用。圈住题目引用到正文，点链接跳回原页。"
+        },
+        "displayName": {
+          "default": "源生笔迹"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-native-handwriting",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
+        "version": "0.17.3"
+      },
+      "packageZipAssetId": 885820408,
+      "packageZipSha256": "f3ebbfcb613c78c9ee6b3af9ce001e0fcaa8d31d7c136197593c57321498c3b3",
+      "repoRef": "v0.17.3",
+      "size": 1131278,
+      "stars": 1,
+      "updated": "2026-12-15T15:41:52Z",
+      "url": "jiangeeeeee/siyuan-native-handwriting@f3ebbfc"
+    },
+    {
+      "created": "2026-11-26T11:19:04Z",
+      "installSize": 643681,
+      "openIssues": 0,
+      "package": {
+        "author": "YHL",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "ios",
+          "android",
+          "docker"
+        ],
+        "description": {
+          "default": "Sync SiYuan documents to Juejin drafts (unofficial private API), with local image relocation and reverse import.",
+          "zh_CN": "把思源文档一键同步为掘金草稿（依赖非官方私有接口），自动转存本地图片，并支持反向导入掘金文章。"
+        },
+        "displayName": {
+          "default": "Juejin Sync",
+          "zh_CN": "掘金同步"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "juejin",
+          "掘金",
+          "publish",
+          "blog"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-juejin-sync",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/ZZUGeneral/siyuan-juejin-sync",
+        "version": "0.2.0"
+      },
+      "packageZipAssetId": 885768689,
+      "packageZipSha256": "f55653b335244272ba30b1c3cd3ba386cbe4b174b86fd27103f5f3b57a314bd8",
+      "repoRef": "v0.2.0",
+      "size": 349522,
+      "stars": 0,
+      "updated": "2026-12-15T15:25:59Z",
+      "url": "ZZUGeneral/siyuan-juejin-sync@f55653b"
+    },
+    {
       "created": "2026-11-20T14:15:32Z",
       "installSize": 2346733,
       "openIssues": 0,
@@ -131,72 +229,8 @@
       "url": "mm-o/siyuan-media-player@61b5bc8"
     },
     {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 34825033,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.2.0"
-      },
-      "packageZipAssetId": 885303749,
-      "packageZipSha256": "5030371b8b46e59a03a3a513001638810ff4748ba78f8828e5ed682188fe45cb",
-      "repoRef": "v0.2.0",
-      "size": 29085080,
-      "stars": 0,
-      "updated": "2026-12-15T13:40:28Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@5030371"
-    },
-    {
       "created": "2025-11-26T14:43:52Z",
-      "installSize": 17939051,
+      "installSize": 17909083,
       "openIssues": 4,
       "package": {
         "author": "mm-o",
@@ -265,15 +299,79 @@
           "zh_CN": "README_zh_CN.md"
         },
         "url": "https://github.com/mm-o/siyuan-sireader",
-        "version": "3.2.7"
+        "version": "3.2.8"
       },
-      "packageZipAssetId": 885288654,
-      "packageZipSha256": "c8595670eda444237dd749cf872972094cc87811a74831c2f7fefd63f6b49f2b",
-      "repoRef": "v3.2.7",
-      "size": 6992092,
+      "packageZipAssetId": 885562182,
+      "packageZipSha256": "6df72a9115bc84ebbebfd50a9c62e43783780f7e60f4e13f7b1bbe927ea28c8f",
+      "repoRef": "v3.2.8",
+      "size": 6986696,
       "stars": 35,
-      "updated": "2026-12-15T13:36:24Z",
-      "url": "mm-o/siyuan-sireader@c859567"
+      "updated": "2026-12-15T14:40:41Z",
+      "url": "mm-o/siyuan-sireader@6df72a9"
+    },
+    {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 34825033,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.2.0"
+      },
+      "packageZipAssetId": 885303749,
+      "packageZipSha256": "5030371b8b46e59a03a3a513001638810ff4748ba78f8828e5ed682188fe45cb",
+      "repoRef": "v0.2.0",
+      "size": 29085080,
+      "stars": 0,
+      "updated": "2026-12-15T13:40:28Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@5030371"
     },
     {
       "created": "2026-02-28T12:43:57Z",
@@ -1859,52 +1957,6 @@
       "url": "wmy2981/bazaar-changelog@e9faf91"
     },
     {
-      "created": "2026-11-06T10:54:51Z",
-      "installSize": 3199647,
-      "openIssues": 1,
-      "package": {
-        "author": "jiangeeeeee",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "Write and draw in SiYuan notes, on whiteboards and on PDFs. Organize PDFs by category and open them from their covers. Double-click to add text or images, drag blocks within the page, and link excerpts back to your notes.",
-          "zh_CN": "在思源正文、白板和 PDF 上手写画图。「源生笔迹-PDF仓库」按分类收好讲义，点封面就能打开。双击 PDF 页面打字、贴图，拖动块前的图标就能换位置。圈住题目，引用到正文，点链接跳回原页。"
-        },
-        "displayName": {
-          "default": "源生笔迹"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-native-handwriting",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
-        "version": "0.17.2"
-      },
-      "packageZipAssetId": 880226151,
-      "packageZipSha256": "d458866456ccdd3d4bc3ffa5ffd26235e3064b3d37264fd95e8745d7cc52d377",
-      "repoRef": "v0.17.2",
-      "size": 1131610,
-      "stars": 1,
-      "updated": "2026-12-14T15:09:34Z",
-      "url": "jiangeeeeee/siyuan-native-handwriting@d458866"
-    },
-    {
       "created": "2026-05-04T15:18:38Z",
       "installSize": 1046387,
       "openIssues": 7,
@@ -3342,57 +3394,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 323856471,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
-          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951505,
-      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
-      "repoRef": "v0.9.3",
-      "size": 214339303,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
-    },
-    {
       "created": "2026-11-15T09:20:05Z",
       "installSize": 2387795,
       "openIssues": 0,
@@ -3442,6 +3443,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
+    },
+    {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 323856471,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
+          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951505,
+      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
+      "repoRef": "v0.9.3",
+      "size": 214339303,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
     },
     {
       "created": "2026-10-24T06:07:15Z",
@@ -6869,60 +6921,6 @@
       "stars": 1,
       "updated": "2026-11-30T13:45:40Z",
       "url": "Lreb2006/siyuan-aistudio-paste@732cba0"
-    },
-    {
-      "created": "2026-11-26T11:19:04Z",
-      "installSize": 599763,
-      "openIssues": 0,
-      "package": {
-        "author": "YHL",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "ios",
-          "android",
-          "docker"
-        ],
-        "description": {
-          "default": "Sync SiYuan documents to Juejin drafts (unofficial private API), with local image relocation and reverse import.",
-          "zh_CN": "把思源文档一键同步为掘金草稿（依赖非官方私有接口），自动转存本地图片，并支持反向导入掘金文章。"
-        },
-        "displayName": {
-          "default": "Juejin Sync",
-          "zh_CN": "掘金同步"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "juejin",
-          "掘金",
-          "publish",
-          "blog"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-juejin-sync",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/ZZUGeneral/siyuan-juejin-sync",
-        "version": "0.1.1"
-      },
-      "packageZipAssetId": 812825115,
-      "packageZipSha256": "fa276fe036f2a5e49f8f5705d58dcdec2e8ef4c9a88665ef29bd39b8408de08c",
-      "repoRef": "v0.1.1",
-      "size": 338347,
-      "stars": 0,
-      "updated": "2026-11-30T13:35:07Z",
-      "url": "ZZUGeneral/siyuan-juejin-sync@fa276fe"
     },
     {
       "created": "2026-11-30T09:46:47Z",
