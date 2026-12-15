@@ -1,6 +1,138 @@
 {
   "repos": [
     {
+      "created": "2026-08-24T07:18:51Z",
+      "installSize": 3599576,
+      "openIssues": 0,
+      "package": {
+        "author": "verygoodwu",
+        "backends": [
+          "windows",
+          "linux",
+          "docker",
+          "darwin"
+        ],
+        "description": {
+          "default": "Create, edit, preview, and export documents, text files, spreadsheets, mind maps, and whiteboards in SiYuan.",
+          "zh-CN": "在思源中创建、编辑、预览和导出文档、纯文本文件、表格、脑图与白板。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Cloud Document Suite",
+          "zh-CN": "云文档套件"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "windows",
+          "linux",
+          "docker",
+          "darwin"
+        ],
+        "keywords": [
+          "document",
+          "text",
+          "html",
+          "office",
+          "excel",
+          "word",
+          "pdf",
+          "mindmap",
+          "whiteboard",
+          "云文档",
+          "办公套件",
+          "文本编辑器",
+          "白板",
+          "拖放"
+        ],
+        "minAppVersion": "3.7.4",
+        "name": "siyuan-cloud-document-suite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/verygoodwu/siyuan-cloud-document-suite",
+        "version": "2.3.11"
+      },
+      "packageZipAssetId": 884225134,
+      "packageZipSha256": "e3f920ea20c02c21264d3f8de3e9a8555301cd6f97338a8dad85ba2d2d48fd2b",
+      "repoRef": "v2.3.11",
+      "size": 1061113,
+      "stars": 1,
+      "updated": "2026-12-15T08:59:26Z",
+      "url": "verygoodwu/siyuan-cloud-document-suite@e3f920e"
+    },
+    {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 34652037,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.1.27"
+      },
+      "packageZipAssetId": 884191136,
+      "packageZipSha256": "529ac05ea04efba74525db3914829385063d5d4b314ed44ba2881b94abb85435",
+      "repoRef": "v0.1.27",
+      "size": 29031330,
+      "stars": 0,
+      "updated": "2026-12-15T08:50:10Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@529ac05"
+    },
+    {
       "created": "2026-12-07T10:24:46Z",
       "installSize": 1023442,
       "openIssues": 0,
@@ -320,70 +452,6 @@
       "stars": 0,
       "updated": "2026-12-15T05:27:37Z",
       "url": "jinghua1126/siyuan-nine-grid@8ba9b2b"
-    },
-    {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 34651141,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.1.26"
-      },
-      "packageZipAssetId": 883439426,
-      "packageZipSha256": "0759711653de73a1b5447cad54f6752b4af35dc253b00c5fa065840820fcd964",
-      "repoRef": "v0.1.26",
-      "size": 29030968,
-      "stars": 0,
-      "updated": "2026-12-15T05:19:31Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@0759711"
     },
     {
       "created": "2026-11-14T17:20:27Z",
@@ -3027,57 +3095,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-15T09:20:05Z",
-      "installSize": 2387795,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
-          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Lite",
-          "zh-CN": "思源语音 Lite"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes-lite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951145,
-      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
-      "repoRef": "v0.9.3",
-      "size": 1456162,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
-    },
-    {
       "created": "2026-11-14T15:22:56Z",
       "installSize": 323856471,
       "openIssues": 0,
@@ -3127,6 +3144,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes@5226295"
+    },
+    {
+      "created": "2026-11-15T09:20:05Z",
+      "installSize": 2387795,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
+          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Lite",
+          "zh-CN": "思源语音 Lite"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes-lite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951145,
+      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
+      "repoRef": "v0.9.3",
+      "size": 1456162,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
     },
     {
       "created": "2026-10-24T06:07:15Z",
@@ -7766,74 +7834,6 @@
       "stars": 0,
       "updated": "2026-11-27T09:52:51Z",
       "url": "JUDESTRAHM/siyuan-doc-stats@0e5206b"
-    },
-    {
-      "created": "2026-08-24T07:18:51Z",
-      "installSize": 3593360,
-      "openIssues": 0,
-      "package": {
-        "author": "verygoodwu",
-        "backends": [
-          "windows",
-          "linux",
-          "docker",
-          "darwin"
-        ],
-        "description": {
-          "default": "Create, edit, preview, and export documents, text files, spreadsheets, mind maps, and whiteboards in SiYuan.",
-          "zh-CN": "在思源中创建、编辑、预览和导出文档、纯文本文件、表格、脑图与白板。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Cloud Document Suite",
-          "zh-CN": "云文档套件"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "windows",
-          "linux",
-          "docker",
-          "darwin"
-        ],
-        "keywords": [
-          "document",
-          "text",
-          "html",
-          "office",
-          "excel",
-          "word",
-          "pdf",
-          "mindmap",
-          "whiteboard",
-          "云文档",
-          "办公套件",
-          "文本编辑器",
-          "白板",
-          "拖放"
-        ],
-        "minAppVersion": "3.7.4",
-        "name": "siyuan-cloud-document-suite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/verygoodwu/siyuan-cloud-document-suite",
-        "version": "2.3.10"
-      },
-      "packageZipAssetId": 799722389,
-      "packageZipSha256": "1e4c31800d37e064ecceb183e61c53e382511b1111be99b85aa5c71f30c25163",
-      "repoRef": "v2.3.10",
-      "size": 1059343,
-      "stars": 1,
-      "updated": "2026-11-27T08:55:24Z",
-      "url": "verygoodwu/siyuan-cloud-document-suite@1e4c318"
     },
     {
       "created": "2026-11-11T11:23:12Z",
