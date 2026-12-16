@@ -1,6 +1,70 @@
 {
   "repos": [
     {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 34961773,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.2.1"
+      },
+      "packageZipAssetId": 889800010,
+      "packageZipSha256": "7e6371d2b4a5b024fac7c0fe29dc3baec82a5e9210156c7fa2b2e5d5e141bf9a",
+      "repoRef": "v0.2.1",
+      "size": 29122550,
+      "stars": 0,
+      "updated": "2026-12-16T09:58:18Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@7e6371d"
+    },
+    {
       "created": "2026-12-16T09:50:34Z",
       "installSize": 132725,
       "openIssues": 0,
@@ -50,6 +114,56 @@
       "stars": 0,
       "updated": "2026-12-16T09:50:34Z",
       "url": "Fly1018/siyuan-tree-beautifier@5083342"
+    },
+    {
+      "created": "2026-12-02T10:34:57Z",
+      "installSize": 309828,
+      "openIssues": 0,
+      "package": {
+        "author": "HeathQ",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Adds browser-style tabs to the built-in AI agent panel for quick switching between sessions.",
+          "zh-CN": "为内置 AI 智能体面板添加会话标签栏，快速在多个会话之间切换。"
+        },
+        "displayName": {
+          "default": "Agent Session Tabs",
+          "zh-CN": "智能体会话标签页"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "agent",
+          "ai",
+          "tabs",
+          "session",
+          "智能体",
+          "标签页"
+        ],
+        "minAppVersion": "3.8.12",
+        "name": "siyuan-agent-session-tabs",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/qhmoonlight/siyuan-agent-session-tabs",
+        "version": "0.4.2"
+      },
+      "packageZipAssetId": 889704242,
+      "packageZipSha256": "7a3e63a729548a3e24673b7de75d8e7d7a11ea961fab676828b59e8d09dbbf9c",
+      "repoRef": "0.4.2",
+      "size": 99142,
+      "stars": 1,
+      "updated": "2026-12-16T09:34:08Z",
+      "url": "qhmoonlight/siyuan-agent-session-tabs@7a3e63a"
     },
     {
       "created": "2026-12-16T09:21:35Z",
@@ -105,6 +219,69 @@
       "stars": 0,
       "updated": "2026-12-16T09:21:35Z",
       "url": "chang3m4n/siyuan-ai-redaction@13524f9"
+    },
+    {
+      "created": "2026-09-04T04:34:58Z",
+      "installSize": 3798028,
+      "openIssues": 0,
+      "package": {
+        "author": "xiaolv-suite",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A local-first SiYuan navigation and work-context platform with a unified switcher, desktop snippet lab, and floating-ball actions.",
+          "zh-CN": "本地优先的思源导航与工作上下文平台，集成极速切换器、桌面片段实验室和全局智能悬浮球。",
+          "zh_CN": "本地优先的思源导航与工作上下文平台，集成极速切换器、桌面片段实验室和全局智能悬浮球。"
+        },
+        "displayName": {
+          "default": "Lv Speed Switch",
+          "zh-CN": "小驴雷切",
+          "zh_CN": "小驴雷切"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "小驴",
+          "小驴雷切",
+          "xiaolv",
+          "lv",
+          "页签切换",
+          "tab switch",
+          "标签页",
+          "快捷入口",
+          "speed switch",
+          "lv speed switch",
+          "代码片段",
+          "snippet studio",
+          "悬浮球"
+        ],
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-speed-switch",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en-US.md",
+          "en-US": "README.en-US.md",
+          "en_US": "README.en-US.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/xiaolv-suite/siyuan-speed-switch",
+        "version": "2026.12.19"
+      },
+      "packageZipAssetId": 889652478,
+      "packageZipSha256": "888c5080d627a18c84572805b0d6fc3cd6c3b0c247780a0c4453efcfccce6e0e",
+      "repoRef": "v2026.12.19",
+      "size": 1201554,
+      "stars": 0,
+      "updated": "2026-12-16T09:20:52Z",
+      "url": "xiaolv-suite/siyuan-speed-switch@888c508"
     },
     {
       "created": "2026-09-30T07:59:26Z",
@@ -602,56 +779,6 @@
       "stars": 0,
       "updated": "2026-12-16T08:45:59Z",
       "url": "xiaolv-suite/xiaolv-common@669385e"
-    },
-    {
-      "created": "2026-12-02T10:34:57Z",
-      "installSize": 307729,
-      "openIssues": 0,
-      "package": {
-        "author": "HeathQ",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Adds browser-style tabs to the built-in AI agent panel for quick switching between sessions.",
-          "zh-CN": "为内置 AI 智能体面板添加会话标签栏，快速在多个会话之间切换。"
-        },
-        "displayName": {
-          "default": "Agent Session Tabs",
-          "zh-CN": "智能体会话标签页"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "agent",
-          "ai",
-          "tabs",
-          "session",
-          "智能体",
-          "标签页"
-        ],
-        "minAppVersion": "3.8.12",
-        "name": "siyuan-agent-session-tabs",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/qhmoonlight/siyuan-agent-session-tabs",
-        "version": "0.4.1"
-      },
-      "packageZipAssetId": 889517883,
-      "packageZipSha256": "f7f97553e45f0433e02cfa0d781fa3068e999d2d6010314b0e0111cdaa5f03ef",
-      "repoRef": "0.4.1",
-      "size": 98500,
-      "stars": 1,
-      "updated": "2026-12-16T08:44:08Z",
-      "url": "qhmoonlight/siyuan-agent-session-tabs@f7f9755"
     },
     {
       "created": "2026-10-24T06:07:15Z",
@@ -1796,70 +1923,6 @@
       "url": "mm-o/siyuan-sireader@6df72a9"
     },
     {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 34825033,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.2.0"
-      },
-      "packageZipAssetId": 885303749,
-      "packageZipSha256": "5030371b8b46e59a03a3a513001638810ff4748ba78f8828e5ed682188fe45cb",
-      "repoRef": "v0.2.0",
-      "size": 29085080,
-      "stars": 0,
-      "updated": "2026-12-15T13:40:28Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@5030371"
-    },
-    {
       "created": "2026-02-28T12:43:57Z",
       "installSize": 990384,
       "openIssues": 3,
@@ -1900,69 +1963,6 @@
       "stars": 4,
       "updated": "2026-12-15T12:07:07Z",
       "url": "famotime/siyuan-doc-assist@66b1f49"
-    },
-    {
-      "created": "2026-09-04T04:34:58Z",
-      "installSize": 3778301,
-      "openIssues": 0,
-      "package": {
-        "author": "xiaolv-suite",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A local-first SiYuan navigation and work-context platform with a unified switcher, desktop snippet lab, and floating-ball actions.",
-          "zh-CN": "本地优先的思源导航与工作上下文平台，集成极速切换器、桌面片段实验室和全局智能悬浮球。",
-          "zh_CN": "本地优先的思源导航与工作上下文平台，集成极速切换器、桌面片段实验室和全局智能悬浮球。"
-        },
-        "displayName": {
-          "default": "Lv Speed Switch",
-          "zh-CN": "小驴雷切",
-          "zh_CN": "小驴雷切"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "小驴",
-          "小驴雷切",
-          "xiaolv",
-          "lv",
-          "页签切换",
-          "tab switch",
-          "标签页",
-          "快捷入口",
-          "speed switch",
-          "lv speed switch",
-          "代码片段",
-          "snippet studio",
-          "悬浮球"
-        ],
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-speed-switch",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en-US.md",
-          "en-US": "README.en-US.md",
-          "en_US": "README.en-US.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/xiaolv-suite/siyuan-speed-switch",
-        "version": "2026.12.18"
-      },
-      "packageZipAssetId": 884825786,
-      "packageZipSha256": "a62136f75d833d81d5cd2c433544c1166a9e9448dd5f5663c7960a19e4c1fab4",
-      "repoRef": "v2026.12.18",
-      "size": 1194262,
-      "stars": 0,
-      "updated": "2026-12-15T11:38:37Z",
-      "url": "xiaolv-suite/siyuan-speed-switch@a62136f"
     },
     {
       "created": "2026-10-20T13:24:48Z",
@@ -4072,57 +4072,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 323856471,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
-          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951505,
-      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
-      "repoRef": "v0.9.3",
-      "size": 214339303,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
-    },
-    {
       "created": "2026-11-15T09:20:05Z",
       "installSize": 2387795,
       "openIssues": 0,
@@ -4172,6 +4121,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
+    },
+    {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 323856471,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
+          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951505,
+      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
+      "repoRef": "v0.9.3",
+      "size": 214339303,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
     },
     {
       "created": "2026-12-12T05:44:32Z",
