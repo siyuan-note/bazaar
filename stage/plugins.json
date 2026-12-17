@@ -1,6 +1,108 @@
 {
   "repos": [
     {
+      "created": "2026-01-30T09:20:55Z",
+      "installSize": 1181019,
+      "openIssues": 4,
+      "package": {
+        "author": "Szerelem0617",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "【🔓Permanently open source and free】 One-click index insertion; manage commands, attributes, and supertags.",
+          "zh_CN": "【🔓永久开源免费】 一键插入目录；管理命令、属性以及超级标签。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Index Plugin",
+          "zh_CN": "目录插件"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "index",
+          "目录"
+        ],
+        "name": "siyuan-plugins-index",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/Szerelem0617/siyuan-plugins-index",
+        "version": "1.11.9"
+      },
+      "packageZipAssetId": 894625093,
+      "packageZipSha256": "8fc4de83cf923f70b32c2efb6bd74bf42c7cf21303d3ec01891d77971a30b685",
+      "repoRef": "v1.11.9",
+      "size": 399920,
+      "stars": 47,
+      "updated": "2026-12-17T07:37:44Z",
+      "url": "Szerelem0617/siyuan-plugins-index@8fc4de8"
+    },
+    {
+      "created": "2026-12-17T02:36:49Z",
+      "installSize": 525922,
+      "openIssues": 0,
+      "package": {
+        "author": "walkongrass",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin"
+        ],
+        "description": {
+          "default": "Model UML class diagrams in SiYuan and keep multiple projects (a workspace index plus one file per project; a legacy single model is migrated automatically on first open). Double-click blank canvas space to create a class / interface / package near the pointer without overlapping existing boxes; the ＋ link handle appears on hover; double-click a class / interface name or package tab (or press F2) to rename in place, and double-click the attribute / method section to add rows right on the canvas. Class / interface boxes resize with 8 handles; dragging elements or resizing a sub-package inside a package grows the parent package automatically. Seven class-diagram relations with labels and endpoint multiplicities, including the directed association (solid line + open arrow) and association classes (dashed connector to a third class / interface). Zoom the canvas from 25% to 400%; the live preview shares the exact layout with a one-way, single-page .drawio export using native editable class boxes and draw.io UML 2.5 line styles.",
+          "zh-CN": "在思源里建模 UML 类图并管理多个工程（工程索引 + 每工程一个文件，旧单模型首次打开自动迁移为第一个工程）。双击画布空白处就近新建类 / 接口 / 包（自动避开已有元素）；＋ 连线把手悬停才显示；双击类 / 接口名称或包标签（或选中后按 F2）就地改名，双击属性 / 方法分区就地加一行；类 / 接口框 8 手柄改大小；拖包内元素或改大子包时外层包边界自动扩充。7 种类图关系（继承 / 实现 / 关联 / 有向关联 / 聚合 / 组合 / 依赖，可填标签与起点 / 终点多重度），支持有向关联（实线 + 箭头）与关联类（关系线中段虚线连到第三个类 / 接口）。画布支持 25%–400% 缩放；实时预览与导出共用同一套布局，一键单向导出单页 .drawio（原生可编辑类框、包框与 draw.io UML 2.5 线型箭头）。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "UML-DDD"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "uml",
+          "uml-ddd",
+          "uml class diagram",
+          "class diagram",
+          "drawio",
+          "diagram",
+          "package",
+          "interface",
+          "association class",
+          "directed association",
+          "multi project",
+          "zoom",
+          "drag",
+          "layout"
+        ],
+        "minAppVersion": "3.8.3",
+        "name": "ddd-drawio",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/walkongrass/ddd-drawio",
+        "version": "0.2.0"
+      },
+      "packageZipAssetId": 894593304,
+      "packageZipSha256": "6f3576b6bbdfa2d14ac392d91214b5bc298eb84943fb2a9cd8d2b54822a85519",
+      "repoRef": "0.2.0",
+      "size": 263763,
+      "stars": 0,
+      "updated": "2026-12-17T07:28:54Z",
+      "url": "walkongrass/ddd-drawio@6f3576b"
+    },
+    {
       "created": "2026-11-07T07:20:52Z",
       "installSize": 3700110,
       "openIssues": 0,
@@ -867,62 +969,6 @@
       "stars": 8,
       "updated": "2026-12-17T03:29:43Z",
       "url": "5kyfkr/siyuan-plugin-docktomato@cdb2fe4"
-    },
-    {
-      "created": "2026-12-17T02:36:49Z",
-      "installSize": 480524,
-      "openIssues": 0,
-      "package": {
-        "author": "walkongrass",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin"
-        ],
-        "description": {
-          "default": "Model UML class diagrams in SiYuan: packages (nested; drag to move, 8-handle resize, reset layout), classes and interfaces (drag a box to place it freely and save its manual position), attributes and methods as free-text lines with light parsing, and six class-diagram relations with labels and endpoint multiplicities. Drag a class / interface box to move it freely and change its package by where it is dropped (it stays where you drop it and is saved), drag the ＋ handle on its right edge to link, and zoom the canvas from 25% to 400%. Live preview shares the exact layout with a one-way, single-page .drawio export using native editable class boxes and draw.io UML 2.5 line styles.",
-          "zh-CN": "在思源里建模 UML 类图：包（可嵌套；可拖动、8 手柄改大小、重置布局）、类、接口（可自由拖动定位并保存手动位置），属性 / 方法一行一条自由文本（轻解析、原样显示），以及继承 / 实现 / 关联 / 聚合 / 组合 / 依赖 6 种类图关系（可填标签与起点 / 终点多重度）。拖类 / 接口框本体可自由移动并按落点归入包内（停在落点、位置已保存），拖右缘 ＋ 把手可连线；画布支持 25%–400% 缩放。实时预览与导出共用同一套布局，一键单向导出单页 .drawio（原生可编辑类框、包框与 draw.io UML 2.5 线型箭头）。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "UML-DDD"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "uml",
-          "uml-ddd",
-          "uml class diagram",
-          "class diagram",
-          "drawio",
-          "diagram",
-          "package",
-          "interface",
-          "zoom",
-          "drag",
-          "layout"
-        ],
-        "minAppVersion": "3.8.3",
-        "name": "ddd-drawio",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/walkongrass/ddd-drawio",
-        "version": "0.1.1"
-      },
-      "packageZipAssetId": 893587080,
-      "packageZipSha256": "17613b9b15b1210313dee1eeba70f98c62851a930da00b997f3b30f463a26401",
-      "repoRef": "0.1.1",
-      "size": 253053,
-      "stars": 0,
-      "updated": "2026-12-17T02:36:49Z",
-      "url": "walkongrass/ddd-drawio@17613b9"
     },
     {
       "created": "2026-09-24T10:08:56Z",
@@ -1956,49 +2002,6 @@
       "stars": 2,
       "updated": "2026-12-16T04:09:32Z",
       "url": "wmy2981/docs-explorer-siyuan@5d811f8"
-    },
-    {
-      "created": "2026-01-30T09:20:55Z",
-      "installSize": 1174852,
-      "openIssues": 3,
-      "package": {
-        "author": "Szerelem0617",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "【🔓Permanently open source and free】 One-click index insertion; manage commands, attributes, and supertags.",
-          "zh_CN": "【🔓永久开源免费】 一键插入目录；管理命令、属性以及超级标签。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Index Plugin",
-          "zh_CN": "目录插件"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "index",
-          "目录"
-        ],
-        "name": "siyuan-plugins-index",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/Szerelem0617/siyuan-plugins-index",
-        "version": "1.11.8"
-      },
-      "packageZipAssetId": 888532768,
-      "packageZipSha256": "1c3304f3764a3bddeb51ec947eba810f4d0661773ca85887c5c804a5f9a9b100",
-      "repoRef": "v1.11.8",
-      "size": 398165,
-      "stars": 47,
-      "updated": "2026-12-16T03:53:06Z",
-      "url": "Szerelem0617/siyuan-plugins-index@1c3304f"
     },
     {
       "created": "2026-12-14T16:25:46Z",
