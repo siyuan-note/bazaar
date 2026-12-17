@@ -1,6 +1,62 @@
 {
   "repos": [
     {
+      "created": "2026-12-17T02:36:49Z",
+      "installSize": 480524,
+      "openIssues": 0,
+      "package": {
+        "author": "walkongrass",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin"
+        ],
+        "description": {
+          "default": "Model UML class diagrams in SiYuan: packages (nested; drag to move, 8-handle resize, reset layout), classes and interfaces (drag a box to place it freely and save its manual position), attributes and methods as free-text lines with light parsing, and six class-diagram relations with labels and endpoint multiplicities. Drag a class / interface box to move it freely and change its package by where it is dropped (it stays where you drop it and is saved), drag the ＋ handle on its right edge to link, and zoom the canvas from 25% to 400%. Live preview shares the exact layout with a one-way, single-page .drawio export using native editable class boxes and draw.io UML 2.5 line styles.",
+          "zh-CN": "在思源里建模 UML 类图：包（可嵌套；可拖动、8 手柄改大小、重置布局）、类、接口（可自由拖动定位并保存手动位置），属性 / 方法一行一条自由文本（轻解析、原样显示），以及继承 / 实现 / 关联 / 聚合 / 组合 / 依赖 6 种类图关系（可填标签与起点 / 终点多重度）。拖类 / 接口框本体可自由移动并按落点归入包内（停在落点、位置已保存），拖右缘 ＋ 把手可连线；画布支持 25%–400% 缩放。实时预览与导出共用同一套布局，一键单向导出单页 .drawio（原生可编辑类框、包框与 draw.io UML 2.5 线型箭头）。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "UML-DDD"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "uml",
+          "uml-ddd",
+          "uml class diagram",
+          "class diagram",
+          "drawio",
+          "diagram",
+          "package",
+          "interface",
+          "zoom",
+          "drag",
+          "layout"
+        ],
+        "minAppVersion": "3.8.3",
+        "name": "ddd-drawio",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/walkongrass/ddd-drawio",
+        "version": "0.1.1"
+      },
+      "packageZipAssetId": 893587080,
+      "packageZipSha256": "17613b9b15b1210313dee1eeba70f98c62851a930da00b997f3b30f463a26401",
+      "repoRef": "0.1.1",
+      "size": 253053,
+      "stars": 0,
+      "updated": "2026-12-17T02:36:49Z",
+      "url": "walkongrass/ddd-drawio@17613b9"
+    },
+    {
       "created": "2026-02-08T18:58:44Z",
       "installSize": 20683685,
       "openIssues": 0,
@@ -4222,57 +4278,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-15T09:20:05Z",
-      "installSize": 2387795,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
-          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Lite",
-          "zh-CN": "思源语音 Lite"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes-lite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951145,
-      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
-      "repoRef": "v0.9.3",
-      "size": 1456162,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
-    },
-    {
       "created": "2026-11-14T15:22:56Z",
       "installSize": 323856471,
       "openIssues": 0,
@@ -4322,6 +4327,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes@5226295"
+    },
+    {
+      "created": "2026-11-15T09:20:05Z",
+      "installSize": 2387795,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
+          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Lite",
+          "zh-CN": "思源语音 Lite"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes-lite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951145,
+      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
+      "repoRef": "v0.9.3",
+      "size": 1456162,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
     },
     {
       "created": "2026-12-12T05:44:32Z",
