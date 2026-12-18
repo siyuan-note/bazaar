@@ -31,6 +31,17 @@ on:
       - synchronize
     branches:
       - main
+    # 与 pr-check.yml 的 paths 对齐。纯包变更不启动 runner；
+    # 混合变更仍会触发，由 Go 按实时文件列表判断是否让给 PR Check。
+    paths-ignore:
+      - plugins.txt
+      - themes.txt
+      - icons.txt
+      - templates.txt
+      - widgets.txt
+      - deprecated.json
+      - config/themes-theme-js-allowlist.txt
+      - stage/**
 
 # 同一 PR 连续 push 时只保留最后一次，避免重复请求审查
 concurrency:
@@ -55,10 +66,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Golang
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: 'go.mod'
-          cache: false
+        uses: ./.github/actions/setup-go
 
       - name: Request reviewers
         env:

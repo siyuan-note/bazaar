@@ -69,14 +69,12 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: main
-          # 需要完整历史：Stage 增量基线与 git 操作都依赖齐全的提交链
+          # Stage 窗口的 git log -S 需要完整提交链和列表历史，不必预取历版大索引。
           fetch-depth: 0
+          filter: blob:limit=65536
 
       - name: Setup Golang
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache: false
+        uses: ./.github/actions/setup-go
 
       - name: Run automerge
         env:

@@ -59,19 +59,16 @@ jobs:
       - name: Check out repo
         uses: actions/checkout@v7
         with:
-          # 增量需 git show before:*.txt 并检查 deprecated.json diff；切到最新 main 后 before 未必是 HEAD~1，需完整历史
-          fetch-depth: 0
-
-      - name: Sync to latest main
-        # 触发事件固定了 github.sha，排队期间 main 可能已前进；基于最新 main 生成索引，避免 git pull --rebase 冲突
-        run: |-
-          git fetch origin main
-          git checkout --detach origin/main
+          # 排队期间 main 可能前进，直接检出最新 main 而不是事件 SHA。
+          ref: refs/heads/main
+          # 只有增量需要任意 before 提交；保留提交链，按需取回历史大文件。
+          fetch-depth: ${{ env.STAGE_MODE == 'incremental' && '0' || '1' }}
+          filter: ${{ env.STAGE_MODE == 'incremental' && 'blob:limit=65536' || '' }}
 
       - name: Setup Golang
-        uses: actions/setup-go@v7
+        uses: ./.github/actions/setup-go
         with:
-          go-version-file: 'go.mod'
+          save-cache: 'true'
 
       - name: Go staging
         # env:

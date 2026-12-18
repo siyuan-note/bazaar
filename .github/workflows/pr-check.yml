@@ -116,9 +116,7 @@ jobs:
 
       - name: Setup Golang (select)
         if: github.event_name != 'pull_request_target'
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: 'go.mod'
+        uses: ./.github/actions/setup-go
 
       - name: Build PR matrix (schedule / dispatch)
         id: build-select
@@ -148,13 +146,12 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
+          # merge-base 需要完整提交链；保留小文件，避免下载历版大索引。
           fetch-depth: 0
+          filter: blob:limit=65536
           persist-credentials: false
       - name: Setup Golang
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache: false
+        uses: ./.github/actions/setup-go
       - name: Analyze PR data without write credentials
         env:
           BAZAAR_HEAD_PATH: .
@@ -231,10 +228,7 @@ jobs:
           fi
       - name: Setup Golang
         if: steps.report.outputs.id != ''
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache: false
+        uses: ./.github/actions/setup-go
       - name: Download this run's JSON result
         if: steps.report.outputs.id != ''
         uses: actions/download-artifact@v8

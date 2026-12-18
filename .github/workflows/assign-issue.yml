@@ -42,10 +42,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Golang
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: 'go.mod'
-          cache: false
+        uses: ./.github/actions/setup-go
 
       - name: Assign maintainers
         env:

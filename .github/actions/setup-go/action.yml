@@ -1,0 +1,32 @@
+name: Set up Bazaar Go
+description: Reuse compiled Go dependencies without saving caches from PR jobs
+inputs:
+  save-cache:
+    description: Only Stage on main should populate the shared cache
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v7
+      id: go
+      with:
+        go-version-file: go.mod
+        cache: false
+
+    # setup-go 的内置缓存未命中时会在 job 结束后写回。PR 分析和发布只能读取，
+    # 避免把低权限任务的构建结果带进有写权限的任务。未命中时照常由 go run 编译。
+    - uses: actions/cache/restore@v6
+      if: inputs.save-cache != 'true'
+      with:
+        path: |
+          ${{ steps.go.outputs.GOMODCACHE }}
+          ${{ steps.go.outputs.GOCACHE }}
+        key: bazaar-go-${{ runner.os }}-${{ runner.arch }}-${{ steps.go.outputs.go-version }}-${{ hashFiles('go.mod', 'go.sum') }}
+
+    - uses: actions/cache@v6
+      if: inputs.save-cache == 'true'
+      with:
+        path: |
+          ${{ steps.go.outputs.GOMODCACHE }}
+          ${{ steps.go.outputs.GOCACHE }}
+        key: bazaar-go-${{ runner.os }}-${{ runner.arch }}-${{ steps.go.outputs.go-version }}-${{ hashFiles('go.mod', 'go.sum') }}

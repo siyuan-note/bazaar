@@ -49,10 +49,7 @@ jobs:
           persist-credentials: true
 
       - name: Setup Golang
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache: false
+        uses: ./.github/actions/setup-go
 
       - name: Reorder package lists
         run: go run ./actions/sort-lists
