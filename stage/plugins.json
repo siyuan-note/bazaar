@@ -1,6 +1,126 @@
 {
   "repos": [
     {
+      "created": "2026-12-17T02:36:49Z",
+      "installSize": 554792,
+      "openIssues": 0,
+      "package": {
+        "author": "walkongrass",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin"
+        ],
+        "description": {
+          "default": "Model UML class diagrams in SiYuan and keep multiple projects (a workspace index plus one file per project; a legacy single model is migrated automatically on first open). Double-click blank canvas space to create a class / interface / package near the pointer without overlapping existing boxes; the ＋ link handle appears on hover; double-click a class / interface name or package tab (or press F2) to rename in place, and double-click the attribute / method section to add rows right on the canvas. Class / interface boxes resize with 8 handles; dragging elements or resizing a sub-package inside a package grows the parent package automatically. Seven class-diagram relations with labels and endpoint multiplicities, including the directed association (solid line + open arrow) and association classes (dashed connector to a third class / interface). Attach purple label notes to classes / interfaces / packages / relations with dashed connectors — placed automatically, draggable with a manual position, edited in place on double-click, deleted together with their target, and included in the export. Zoom the canvas from 25% to 400%; the live preview shares the exact layout with a one-way, single-page .drawio export using native editable class boxes and draw.io UML 2.5 line styles.",
+          "zh-CN": "在思源里建模 UML 类图并管理多个工程（工程索引 + 每工程一个文件，旧单模型首次打开自动迁移为第一个工程）。双击画布空白处就近新建类 / 接口 / 包（自动避开已有元素）；＋ 连线把手悬停才显示；双击类 / 接口名称或包标签（或选中后按 F2）就地改名，双击属性 / 方法分区就地加一行；类 / 接口框 8 手柄改大小；拖包内元素或改大子包时外层包边界自动扩充。7 种类图关系（继承 / 实现 / 关联 / 有向关联 / 聚合 / 组合 / 依赖，可填标签与起点 / 终点多重度），支持有向关联（实线 + 箭头）与关联类（关系线中段虚线连到第三个类 / 接口）。给类 / 接口 / 包 / 连线加紫色标签备注并用虚线连接：自动落位、可拖动保存手动位置、双击就地改字、删除目标时备注一并删除，并随导出同步。画布支持 25%–400% 缩放；实时预览与导出共用同一套布局，一键单向导出单页 .drawio（原生可编辑类框、包框与 draw.io UML 2.5 线型箭头）。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "UML-DDD"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "uml",
+          "uml-ddd",
+          "uml class diagram",
+          "class diagram",
+          "drawio",
+          "diagram",
+          "package",
+          "interface",
+          "association class",
+          "directed association",
+          "multi project",
+          "zoom",
+          "drag",
+          "layout",
+          "note",
+          "notes",
+          "备注"
+        ],
+        "minAppVersion": "3.8.3",
+        "name": "ddd-drawio",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/walkongrass/ddd-drawio",
+        "version": "0.3.0"
+      },
+      "packageZipAssetId": 899164330,
+      "packageZipSha256": "a7d6610e707d6fb8d77949dbfd28f61851ab2de544601b15e5209b1c265f39cf",
+      "repoRef": "0.3.0",
+      "size": 275809,
+      "stars": 0,
+      "updated": "2026-12-18T03:34:14Z",
+      "url": "walkongrass/ddd-drawio@a7d6610"
+    },
+    {
+      "created": "2024-10-29T05:20:25Z",
+      "installSize": 61959572,
+      "openIssues": 2,
+      "package": {
+        "author": "cowboy",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker",
+          "ios",
+          "android",
+          "harmony"
+        ],
+        "description": {
+          "en_US": "Draw.io integrated as a plugin into Siyuan",
+          "zh_CN": "Draw.io以插件形式集成到思源中"
+        },
+        "displayName": {
+          "en_US": "Siyuan Draw.io Plugin",
+          "zh_CN": "思源Draw.io插件"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "funding": {
+          "custom": [
+            ""
+          ]
+        },
+        "icon": "icon.png",
+        "keywords": [
+          "plugin",
+          "drawio"
+        ],
+        "minAppVersion": "3.0.12",
+        "name": "siyuan-drawio-plugin",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/zt8989/siyuan-drawio-plugin",
+        "version": "1.0.49"
+      },
+      "packageZipAssetId": 899127450,
+      "packageZipSha256": "5f452aeb972de309297746ac64c172691621b3fd83d1815eb70f129d2540e808",
+      "repoRef": "v1.0.49",
+      "size": 29122692,
+      "stars": 41,
+      "updated": "2026-12-18T03:22:17Z",
+      "url": "zt8989/siyuan-drawio-plugin@5f452ae"
+    },
+    {
       "created": "2026-10-24T06:07:15Z",
       "installSize": 16148957,
       "openIssues": 0,
@@ -1655,65 +1775,6 @@
       "stars": 47,
       "updated": "2026-12-17T07:37:44Z",
       "url": "Szerelem0617/siyuan-plugins-index@8fc4de8"
-    },
-    {
-      "created": "2026-12-17T02:36:49Z",
-      "installSize": 525922,
-      "openIssues": 0,
-      "package": {
-        "author": "walkongrass",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin"
-        ],
-        "description": {
-          "default": "Model UML class diagrams in SiYuan and keep multiple projects (a workspace index plus one file per project; a legacy single model is migrated automatically on first open). Double-click blank canvas space to create a class / interface / package near the pointer without overlapping existing boxes; the ＋ link handle appears on hover; double-click a class / interface name or package tab (or press F2) to rename in place, and double-click the attribute / method section to add rows right on the canvas. Class / interface boxes resize with 8 handles; dragging elements or resizing a sub-package inside a package grows the parent package automatically. Seven class-diagram relations with labels and endpoint multiplicities, including the directed association (solid line + open arrow) and association classes (dashed connector to a third class / interface). Zoom the canvas from 25% to 400%; the live preview shares the exact layout with a one-way, single-page .drawio export using native editable class boxes and draw.io UML 2.5 line styles.",
-          "zh-CN": "在思源里建模 UML 类图并管理多个工程（工程索引 + 每工程一个文件，旧单模型首次打开自动迁移为第一个工程）。双击画布空白处就近新建类 / 接口 / 包（自动避开已有元素）；＋ 连线把手悬停才显示；双击类 / 接口名称或包标签（或选中后按 F2）就地改名，双击属性 / 方法分区就地加一行；类 / 接口框 8 手柄改大小；拖包内元素或改大子包时外层包边界自动扩充。7 种类图关系（继承 / 实现 / 关联 / 有向关联 / 聚合 / 组合 / 依赖，可填标签与起点 / 终点多重度），支持有向关联（实线 + 箭头）与关联类（关系线中段虚线连到第三个类 / 接口）。画布支持 25%–400% 缩放；实时预览与导出共用同一套布局，一键单向导出单页 .drawio（原生可编辑类框、包框与 draw.io UML 2.5 线型箭头）。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "UML-DDD"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "uml",
-          "uml-ddd",
-          "uml class diagram",
-          "class diagram",
-          "drawio",
-          "diagram",
-          "package",
-          "interface",
-          "association class",
-          "directed association",
-          "multi project",
-          "zoom",
-          "drag",
-          "layout"
-        ],
-        "minAppVersion": "3.8.3",
-        "name": "ddd-drawio",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/walkongrass/ddd-drawio",
-        "version": "0.2.0"
-      },
-      "packageZipAssetId": 894593304,
-      "packageZipSha256": "6f3576b6bbdfa2d14ac392d91214b5bc298eb84943fb2a9cd8d2b54822a85519",
-      "repoRef": "0.2.0",
-      "size": 263763,
-      "stars": 0,
-      "updated": "2026-12-17T07:28:54Z",
-      "url": "walkongrass/ddd-drawio@6f3576b"
     },
     {
       "created": "2026-11-07T07:20:52Z",
@@ -5000,57 +5061,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-15T09:20:05Z",
-      "installSize": 2387795,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
-          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Lite",
-          "zh-CN": "思源语音 Lite"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes-lite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951145,
-      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
-      "repoRef": "v0.9.3",
-      "size": 1456162,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
-    },
-    {
       "created": "2026-11-14T15:22:56Z",
       "installSize": 323856471,
       "openIssues": 0,
@@ -5100,6 +5110,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes@5226295"
+    },
+    {
+      "created": "2026-11-15T09:20:05Z",
+      "installSize": 2387795,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
+          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Lite",
+          "zh-CN": "思源语音 Lite"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes-lite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951145,
+      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
+      "repoRef": "v0.9.3",
+      "size": 1456162,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
     },
     {
       "created": "2026-07-23T03:18:14Z",
@@ -16877,64 +16938,6 @@
       "stars": 0,
       "updated": "2026-10-21T03:51:15Z",
       "url": "Fly1018/zcode-note@bf3870e"
-    },
-    {
-      "created": "2024-10-29T05:20:25Z",
-      "installSize": 61965063,
-      "openIssues": 2,
-      "package": {
-        "author": "cowboy",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker",
-          "ios",
-          "android",
-          "harmony"
-        ],
-        "description": {
-          "en_US": "Draw.io integrated as a plugin into Siyuan",
-          "zh_CN": "Draw.io以插件形式集成到思源中"
-        },
-        "displayName": {
-          "en_US": "Siyuan Draw.io Plugin",
-          "zh_CN": "思源Draw.io插件"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "funding": {
-          "custom": [
-            ""
-          ]
-        },
-        "icon": "icon.png",
-        "keywords": [
-          "plugin",
-          "drawio"
-        ],
-        "minAppVersion": "3.0.12",
-        "name": "siyuan-drawio-plugin",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/zt8989/siyuan-drawio-plugin",
-        "version": "1.0.48"
-      },
-      "packageZipAssetId": 658825328,
-      "packageZipSha256": "00648e11b4276e5b5779020a8fda0c7c22f40b624b7b1e14c04df017d958e75a",
-      "repoRef": "v1.0.48",
-      "size": 29124204,
-      "stars": 41,
-      "updated": "2026-10-20T09:12:38Z",
-      "url": "zt8989/siyuan-drawio-plugin@00648e1"
     },
     {
       "created": "2026-09-29T08:06:37Z",
