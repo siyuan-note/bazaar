@@ -1,6 +1,69 @@
 {
   "repos": [
     {
+      "created": "2026-11-03T16:09:40Z",
+      "installSize": 796997,
+      "openIssues": 0,
+      "package": {
+        "author": "ttChen",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin"
+        ],
+        "description": {
+          "default": "One menu behind a top-bar icon, scoped to the current document: rename attachments to match their anchor texts (timestamp-random suffix kept, cross-document links follow along), export every attachment and image into a numbered random temp folder, add a &#34;Copy file path&#34; item to native context menus for local attachment links and images, and add an &#34;Edit image…&#34; item to SiYuan&#39;s native image context menu to rotate 90°/180° or freehand-crop it in a built-in editor; saving overwrites the original file after an automatic backup.",
+          "zh_CN": "顶栏图标菜单，只作用于当前文档：① 按锚文本改附件名（保留时间戳-随机码，跨文档链接跟着不走空）；② 一键把全部附件和图片按正文顺序编号 001- 导出到随机临时文件夹；③ 在思源原生附件链接与图片右键菜单追加「复制文件路径」，一键复制本机绝对路径；④ 在原生图片右键菜单追加「编辑图片…」，弹窗里左右旋转 90°、180° 或自由拖框裁剪，保存前自动备份原件，再覆盖回原文件。"
+        },
+        "displayName": {
+          "default": "Attachment Butler",
+          "zh_CN": "文档附件管家"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "附件",
+          "附件管家",
+          "文档附件管家",
+          "锚文本",
+          "重命名",
+          "附件名",
+          "导出附件",
+          "导出图片",
+          "attachment",
+          "anchor",
+          "export",
+          "图片",
+          "图片编辑",
+          "旋转",
+          "裁剪",
+          "rotate",
+          "crop",
+          "文件路径",
+          "复制路径",
+          "copy path"
+        ],
+        "minAppVersion": "3.1.0",
+        "name": "siyuan-plugin-attachment-kit",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/taotaochen86/siyuan-plugin-attachment-kit",
+        "version": "0.7.1"
+      },
+      "packageZipAssetId": 901330634,
+      "packageZipSha256": "906cbaa5d2162d6f71e89e92a7e5321502dad319ec135f7f2c9d1eb0576c4030",
+      "repoRef": "v0.7.1",
+      "size": 685331,
+      "stars": 0,
+      "updated": "2026-12-18T13:52:50Z",
+      "url": "taotaochen86/siyuan-plugin-attachment-kit@906cbaa"
+    },
+    {
       "created": "2026-10-20T13:24:48Z",
       "installSize": 33780318,
       "openIssues": 0,
@@ -15287,60 +15350,6 @@
       "stars": 8,
       "updated": "2026-11-03T18:51:02Z",
       "url": "frostime/sy-insert-time@abe694b"
-    },
-    {
-      "created": "2026-11-03T16:09:40Z",
-      "installSize": 766825,
-      "openIssues": 0,
-      "package": {
-        "author": "ttChen",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin"
-        ],
-        "description": {
-          "default": "One menu behind a top-bar icon, both chores scoped to the current document: rename the attachments of the current document to match their anchor texts (the SiYuan timestamp-random suffix is kept, and any link elsewhere that points at the same file follows along so nothing breaks), or export every attachment and image of the current document into a randomly named temp folder, numbered 001- in document order and opened automatically when done.",
-          "zh_CN": "顶栏图标弹出菜单，两件事都只作用于当前文档：① 按锚文本把当前文档里的附件改成锚文本里的名字（保留思源的时间戳-随机码；别的文档若引用了同一文件，链接自动跟着不走空）；② 一键把当前文档的全部附件和图片按正文顺序编号 001- 导出到随机命名的临时文件夹，导完自动打开。"
-        },
-        "displayName": {
-          "default": "Attachment Butler",
-          "zh_CN": "文档附件管家"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "附件",
-          "附件管家",
-          "文档附件管家",
-          "锚文本",
-          "重命名",
-          "附件名",
-          "导出附件",
-          "导出图片",
-          "attachment",
-          "anchor",
-          "export"
-        ],
-        "minAppVersion": "3.1.0",
-        "name": "siyuan-plugin-attachment-kit",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/taotaochen86/siyuan-plugin-attachment-kit",
-        "version": "0.6.5"
-      },
-      "packageZipAssetId": 706049057,
-      "packageZipSha256": "e88177d9c56e4e4df4b9c8aef4bb3de5e5abf0e83db93d4047b10b6f83899a56",
-      "repoRef": "v0.6.5",
-      "size": 676550,
-      "stars": 0,
-      "updated": "2026-11-03T16:09:35Z",
-      "url": "taotaochen86/siyuan-plugin-attachment-kit@e88177d"
     },
     {
       "created": "2026-02-21T14:40:38Z",
