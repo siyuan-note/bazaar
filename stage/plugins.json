@@ -1,6 +1,191 @@
 {
   "repos": [
     {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 34972455,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.2.4"
+      },
+      "packageZipAssetId": 900875078,
+      "packageZipSha256": "48a790a4b2bb2e5b0965b122d86ef5612e277619f4c37c281f56dae791e9d516",
+      "repoRef": "v0.2.4",
+      "size": 29126868,
+      "stars": 0,
+      "updated": "2026-12-18T11:54:00Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@48a790a"
+    },
+    {
+      "created": "2026-12-18T06:41:26Z",
+      "installSize": 678313,
+      "openIssues": 0,
+      "package": {
+        "author": "Pan Teng",
+        "backends": [
+          "darwin",
+          "windows",
+          "linux",
+          "docker"
+        ],
+        "description": {
+          "default": "Browse folders and notes side by side, switch to a single pane and use SiYuan’s native context menus.",
+          "zh-CN": "给思源加一个双栏导航/文档树。左边选目录，右边看笔记，保留思源原生的右键菜单，支持单栏和双栏自由切换。"
+        },
+        "displayName": {
+          "default": "Two Navigator｜双栏导航"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "文档树",
+          "双栏",
+          "目录",
+          "文件夹",
+          "导航",
+          "document tree",
+          "split view",
+          "双窗格",
+          "分栏视图",
+          "左右分栏",
+          "资源管理器"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-two-navigator",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/iPanTeng/siyuan-two-navigator",
+        "version": "0.1.23"
+      },
+      "packageZipAssetId": 900774637,
+      "packageZipSha256": "a58d572b2fcd9386fad9a497811f5cae9b05745968497124956d59c3832031a0",
+      "repoRef": "v0.1.23",
+      "size": 450041,
+      "stars": 0,
+      "updated": "2026-12-18T11:27:41Z",
+      "url": "iPanTeng/siyuan-two-navigator@a58d572"
+    },
+    {
+      "created": "2026-12-18T06:44:49Z",
+      "installSize": 1348218,
+      "openIssues": 0,
+      "package": {
+        "author": "Pan Teng",
+        "backends": [
+          "darwin",
+          "windows",
+          "linux",
+          "docker"
+        ],
+        "description": {
+          "default": "Toggle sidebars, follow the outline of a long note and see which notes cite a passage.",
+          "zh-CN": "Two Toolbox ｜2号工具箱是一个各种实用小功能集合的插件，可以自由开关，什么功能适合自己就开启什么功能。"
+        },
+        "displayName": {
+          "default": "Two Toolbox",
+          "zh-CN": "Two Toolbox ｜2号工具箱"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "工具箱",
+          "文档树",
+          "标题排版",
+          "自动缩进",
+          "笔记本配色",
+          "侧栏",
+          "侧边栏",
+          "快捷键",
+          "大纲",
+          "反链",
+          "反向链接",
+          "标题",
+          "缩进",
+          "渐变标题",
+          "层级线",
+          "TwoSAK",
+          "sidebar",
+          "backlinks",
+          "outline",
+          "indentation",
+          "document tree"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-twosak",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/iPanTeng/siyuan-twosak",
+        "version": "0.1.14"
+      },
+      "packageZipAssetId": 900751141,
+      "packageZipSha256": "dda20801fe673b7527d0d635293f0c8725073bfb0c18df9adb83f80876b4629c",
+      "repoRef": "v0.1.14",
+      "size": 1237900,
+      "stars": 0,
+      "updated": "2026-12-18T11:21:39Z",
+      "url": "iPanTeng/siyuan-twosak@dda2080"
+    },
+    {
       "created": "2026-10-20T13:24:48Z",
       "installSize": 33776730,
       "openIssues": 0,
@@ -688,70 +873,6 @@
       "url": "xiaolv-suite/siyuan-checkin@5aac8fc"
     },
     {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 34963572,
-      "openIssues": 0,
-      "package": {
-        "author": "LeonhardtHUST",
-        "backends": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.2.2"
-      },
-      "packageZipAssetId": 899945635,
-      "packageZipSha256": "977c9b6eb12146f2e089f6f076ab41a1132f68644fa9c4281d3d633b7c547c1e",
-      "repoRef": "v0.2.2",
-      "size": 29123522,
-      "stars": 0,
-      "updated": "2026-12-18T07:38:12Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@977c9b6"
-    },
-    {
       "created": "2026-12-17T02:36:49Z",
       "installSize": 589485,
       "openIssues": 0,
@@ -871,109 +992,6 @@
       "stars": 2,
       "updated": "2026-12-18T07:11:33Z",
       "url": "wmy2981/button-in-siyuan@7f12021"
-    },
-    {
-      "created": "2026-12-18T06:44:49Z",
-      "installSize": 1082318,
-      "openIssues": 0,
-      "package": {
-        "author": "Pan Teng",
-        "backends": [
-          "darwin",
-          "windows",
-          "linux",
-          "docker"
-        ],
-        "description": {
-          "default": "Toggle sidebars, follow the outline of a long note and see which notes cite a passage.",
-          "zh-CN": "写作时收起侧栏，需要时一键唤回。读长文看大纲，查引用看反链。"
-        },
-        "displayName": {
-          "default": "TwoSAK"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "工具箱",
-          "侧栏",
-          "大纲",
-          "反链",
-          "标题",
-          "缩进",
-          "sidebar",
-          "backlinks"
-        ],
-        "minAppVersion": "3.9.0",
-        "name": "siyuan-twosak",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/iPanTeng/siyuan-twosak",
-        "version": "0.1.13"
-      },
-      "packageZipAssetId": 899691030,
-      "packageZipSha256": "47f1d5bb92a51ed3935982e8ca561e42e722b9cde4821c73247a500d255ba4b3",
-      "repoRef": "v0.1.13",
-      "size": 968400,
-      "stars": 0,
-      "updated": "2026-12-18T06:44:49Z",
-      "url": "iPanTeng/siyuan-twosak@47f1d5b"
-    },
-    {
-      "created": "2026-12-18T06:41:26Z",
-      "installSize": 659266,
-      "openIssues": 0,
-      "package": {
-        "author": "Pan Teng",
-        "backends": [
-          "darwin",
-          "windows",
-          "linux",
-          "docker"
-        ],
-        "description": {
-          "default": "Browse folders and notes side by side, switch to a single pane and use SiYuan’s native context menus.",
-          "zh-CN": "给思源加一个双栏文档树。左边选目录，右边看笔记，保留思源原生的右键菜单，支持单栏和双栏自由切换。"
-        },
-        "displayName": {
-          "default": "Two Navigator"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "文档树",
-          "双栏",
-          "目录",
-          "文件夹",
-          "导航",
-          "document tree",
-          "split view"
-        ],
-        "minAppVersion": "3.9.0",
-        "name": "siyuan-two-navigator",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/iPanTeng/siyuan-two-navigator",
-        "version": "0.1.22"
-      },
-      "packageZipAssetId": 899686497,
-      "packageZipSha256": "1e84b8914529f49d6dd746999d01af6066d00f3c2904a9e9176f9fe32fea755d",
-      "repoRef": "v0.1.22",
-      "size": 450849,
-      "stars": 0,
-      "updated": "2026-12-18T06:41:26Z",
-      "url": "iPanTeng/siyuan-two-navigator@1e84b89"
     },
     {
       "created": "2026-10-24T07:15:28Z",
@@ -5170,57 +5188,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-15T09:20:05Z",
-      "installSize": 2387795,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
-          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Lite",
-          "zh-CN": "思源语音 Lite"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes-lite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951145,
-      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
-      "repoRef": "v0.9.3",
-      "size": 1456162,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
-    },
-    {
       "created": "2026-11-14T15:22:56Z",
       "installSize": 323856471,
       "openIssues": 0,
@@ -5270,6 +5237,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes@5226295"
+    },
+    {
+      "created": "2026-11-15T09:20:05Z",
+      "installSize": 2387795,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
+          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Lite",
+          "zh-CN": "思源语音 Lite"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes-lite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951145,
+      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
+      "repoRef": "v0.9.3",
+      "size": 1456162,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
     },
     {
       "created": "2026-07-23T03:18:14Z",
