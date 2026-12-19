@@ -1,6 +1,171 @@
 {
   "repos": [
     {
+      "created": "2026-11-20T11:14:52Z",
+      "installSize": 166994,
+      "openIssues": 0,
+      "package": {
+        "author": "ttChen",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin"
+        ],
+        "description": {
+          "default": "Star documents from the document-tree context menu, then press Ctrl twice inside SiYuan to open a small window with two tabs: Create Today&#39;s Daily Note (one click on a notebook creates today&#39;s note at that notebook&#39;s own daily-note path and opens it) and Favorites (list every starred document, click to open, remove on the spot). Favorites are stored as block attributes, so the original document never moves, gets renamed or changes a single character.",
+          "zh_CN": "在文档树右键即可给文档打星标收藏；在思源里快速按两下 Ctrl 弹出小窗口，两个 tab：「建日记」（点一个笔记本，就按它自己的日记路径建今天的文档并立即打开）和「收藏」（列出全部收藏，点行打开、行尾当场取消收藏）。收藏只写块属性，原文档的位置、标题、正文一个字都不动。"
+        },
+        "displayName": {
+          "default": "Doc Favorites",
+          "zh_CN": "文档收藏夹"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "收藏",
+          "收藏夹",
+          "星标",
+          "常用文档",
+          "快速访问",
+          "日记",
+          "新建日记",
+          "favorites",
+          "favourite",
+          "bookmark",
+          "star",
+          "daily note",
+          "diary"
+        ],
+        "minAppVersion": "3.1.0",
+        "name": "siyuan-plugin-doc-favorites",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/taotaochen86/siyuan-plugin-doc-favorites",
+        "version": "0.2.12"
+      },
+      "packageZipAssetId": 906010102,
+      "packageZipSha256": "a29044acb3447403ced76163b8917d2cd489726d8f71838beef7f2b31c6a04bf",
+      "repoRef": "v0.2.12",
+      "size": 110543,
+      "stars": 0,
+      "updated": "2026-12-19T13:01:34Z",
+      "url": "taotaochen86/siyuan-plugin-doc-favorites@a29044a"
+    },
+    {
+      "created": "2026-11-02T01:20:16Z",
+      "installSize": 1398692,
+      "openIssues": 0,
+      "package": {
+        "author": "ccztao",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Mankeep — relationships, dated organization history, birthdays and notes in SiYuan: one person, one document, backed by a native database.",
+          "en_US": "Mankeep Contacts — manage contacts, relationships, dated organization history, birthdays, interactions and ledgers in SiYuan: one person, one document, backed by a native database.",
+          "zh_CN": "Mankeep：在思源笔记里管理联系人、关系、组织经历、生日与备注；一人一文档，原生数据库作主干。"
+        },
+        "displayName": {
+          "default": "Mankeep人脉",
+          "en_US": "Mankeep Contacts"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "Mankeep",
+          "人脉",
+          "联系人",
+          "通讯录",
+          "CRM",
+          "生日",
+          "关系"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-mankeep",
+        "preview": "preview.jpg",
+        "readme": {
+          "default": "README.md",
+          "en_US": "README.en.md"
+        },
+        "url": "https://github.com/ccztao/siyuan-mankeep",
+        "version": "1.1.5"
+      },
+      "packageZipAssetId": 906001928,
+      "packageZipSha256": "e09cab314b59f3c7f2a5c732417624b542c613a1d7d4b15c8eeea6efad26a290",
+      "repoRef": "v1.1.5",
+      "size": 763984,
+      "stars": 3,
+      "updated": "2026-12-19T13:00:28Z",
+      "url": "ccztao/siyuan-mankeep@e09cab3"
+    },
+    {
+      "created": "2026-11-20T14:15:32Z",
+      "installSize": 2364148,
+      "openIssues": 0,
+      "package": {
+        "author": "ccztao",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A clean task and project manager for SiYuan: tasks bound to blocks, projects, kanban, calendar, Gantt, reminders and optional Mankeep contact mentions.",
+          "zh_CN": "简洁的思源事项与项目管理：任务绑定文档块，支持项目、看板、日历、甘特图、提醒和可选的 Mankeep 联系人提及。"
+        },
+        "displayName": {
+          "default": "Task Manager",
+          "zh_CN": "事项管理"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "task",
+          "todo",
+          "project",
+          "kanban",
+          "calendar",
+          "gantt",
+          "reminder",
+          "mankeep",
+          "事项",
+          "任务",
+          "项目",
+          "看板",
+          "日历",
+          "甘特图",
+          "提醒"
+        ],
+        "minAppVersion": "3.1.0",
+        "name": "sy-task-manage",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/ccztao/sy-task-manage",
+        "version": "0.3.19"
+      },
+      "packageZipAssetId": 905971699,
+      "packageZipSha256": "bffcb0fce6080475ef1896f857fec0d65edfa3f0665ffa9671acbc3654098c8e",
+      "repoRef": "v0.3.19",
+      "size": 1585960,
+      "stars": 1,
+      "updated": "2026-12-19T12:52:17Z",
+      "url": "ccztao/sy-task-manage@bffcb0f"
+    },
+    {
       "created": "2026-12-17T02:36:49Z",
       "installSize": 626502,
       "openIssues": 0,
@@ -1329,6 +1494,52 @@
       "url": "IAliceBobI/sy-tomato-plugin@cf05885"
     },
     {
+      "created": "2026-11-06T10:54:51Z",
+      "installSize": 3222379,
+      "openIssues": 3,
+      "package": {
+        "author": "jiangeeeeee",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "android",
+          "ios",
+          "harmony"
+        ],
+        "description": {
+          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
+          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
+        },
+        "displayName": {
+          "default": "源生笔迹"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-native-handwriting",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
+        "version": "0.18.0"
+      },
+      "packageZipAssetId": 903439610,
+      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
+      "repoRef": "v0.18.0",
+      "size": 1136368,
+      "stars": 1,
+      "updated": "2026-12-18T23:04:37Z",
+      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
+    },
+    {
       "created": "2026-12-14T16:25:46Z",
       "installSize": 5618139,
       "openIssues": 0,
@@ -1381,52 +1592,6 @@
       "stars": 0,
       "updated": "2026-12-18T23:04:37Z",
       "url": "jiangeeeeee/siyuan-native-workspace@feeb78e"
-    },
-    {
-      "created": "2026-11-06T10:54:51Z",
-      "installSize": 3222379,
-      "openIssues": 3,
-      "package": {
-        "author": "jiangeeeeee",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
-          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
-        },
-        "displayName": {
-          "default": "源生笔迹"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-native-handwriting",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
-        "version": "0.18.0"
-      },
-      "packageZipAssetId": 903439610,
-      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
-      "repoRef": "v0.18.0",
-      "size": 1136368,
-      "stars": 1,
-      "updated": "2026-12-18T23:04:37Z",
-      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
     },
     {
       "created": "2026-12-18T16:07:19Z",
@@ -1668,115 +1833,6 @@
       "stars": 0,
       "updated": "2026-12-18T15:24:36Z",
       "url": "Ouaaye/siyuan-quickadd@5fe9670"
-    },
-    {
-      "created": "2026-11-20T14:15:32Z",
-      "installSize": 2360313,
-      "openIssues": 0,
-      "package": {
-        "author": "ccztao",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A clean task and project manager for SiYuan: tasks bound to blocks, projects, kanban, calendar, Gantt, reminders and optional Mankeep contact mentions.",
-          "zh_CN": "简洁的思源事项与项目管理：任务绑定文档块，支持项目、看板、日历、甘特图、提醒和可选的 Mankeep 联系人提及。"
-        },
-        "displayName": {
-          "default": "Task Manager",
-          "zh_CN": "事项管理"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "task",
-          "todo",
-          "project",
-          "kanban",
-          "calendar",
-          "gantt",
-          "reminder",
-          "mankeep",
-          "事项",
-          "任务",
-          "项目",
-          "看板",
-          "日历",
-          "甘特图",
-          "提醒"
-        ],
-        "minAppVersion": "3.1.0",
-        "name": "sy-task-manage",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/ccztao/sy-task-manage",
-        "version": "0.3.18"
-      },
-      "packageZipAssetId": 901703723,
-      "packageZipSha256": "2476204812dd2399e8240f4f840d708468e051eb984c51a5bf3b0d95f65d23d3",
-      "repoRef": "v0.3.18",
-      "size": 1584879,
-      "stars": 1,
-      "updated": "2026-12-18T15:23:31Z",
-      "url": "ccztao/sy-task-manage@2476204"
-    },
-    {
-      "created": "2026-11-02T01:20:16Z",
-      "installSize": 1397202,
-      "openIssues": 0,
-      "package": {
-        "author": "ccztao",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Mankeep — relationships, dated organization history, birthdays and notes in SiYuan: one person, one document, backed by a native database.",
-          "en_US": "Mankeep Contacts — manage contacts, relationships, dated organization history, birthdays, interactions and ledgers in SiYuan: one person, one document, backed by a native database.",
-          "zh_CN": "Mankeep：在思源笔记里管理联系人、关系、组织经历、生日与备注；一人一文档，原生数据库作主干。"
-        },
-        "displayName": {
-          "default": "Mankeep人脉",
-          "en_US": "Mankeep Contacts"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "Mankeep",
-          "人脉",
-          "联系人",
-          "通讯录",
-          "CRM",
-          "生日",
-          "关系"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-mankeep",
-        "preview": "preview.jpg",
-        "readme": {
-          "default": "README.md",
-          "en_US": "README.en.md"
-        },
-        "url": "https://github.com/ccztao/siyuan-mankeep",
-        "version": "1.1.4"
-      },
-      "packageZipAssetId": 901456840,
-      "packageZipSha256": "c9c1c707edcb57c6c2fa1a97919e2e6cb2288123035e8d6f6b1b5c945b42702e",
-      "repoRef": "v1.1.4",
-      "size": 763537,
-      "stars": 3,
-      "updated": "2026-12-18T14:24:28Z",
-      "url": "ccztao/siyuan-mankeep@c9c1c70"
     },
     {
       "created": "2026-11-03T16:09:40Z",
@@ -11045,62 +11101,6 @@
       "stars": 21,
       "updated": "2026-11-21T11:08:23Z",
       "url": "Achuan-2/siyuan-plugin-imgReEditor@1ef1f1c"
-    },
-    {
-      "created": "2026-11-20T11:14:52Z",
-      "installSize": 166254,
-      "openIssues": 0,
-      "package": {
-        "author": "ttChen",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin"
-        ],
-        "description": {
-          "default": "Star documents from the document-tree context menu, then press Ctrl twice inside SiYuan to open a small window with two tabs: Create Today&#39;s Daily Note (one click on a notebook creates today&#39;s note at that notebook&#39;s own daily-note path and opens it) and Favorites (list every starred document, click to open, remove on the spot). Favorites are stored as block attributes, so the original document never moves, gets renamed or changes a single character.",
-          "zh_CN": "在文档树右键即可给文档打星标收藏；在思源里快速按两下 Ctrl 弹出小窗口，两个 tab：「建日记」（点一个笔记本，就按它自己的日记路径建今天的文档并立即打开）和「收藏」（列出全部收藏，点行打开、行尾当场取消收藏）。收藏只写块属性，原文档的位置、标题、正文一个字都不动。"
-        },
-        "displayName": {
-          "default": "Doc Favorites",
-          "zh_CN": "文档收藏夹"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "收藏",
-          "收藏夹",
-          "星标",
-          "常用文档",
-          "快速访问",
-          "日记",
-          "新建日记",
-          "favorites",
-          "favourite",
-          "bookmark",
-          "star",
-          "daily note",
-          "diary"
-        ],
-        "minAppVersion": "3.1.0",
-        "name": "siyuan-plugin-doc-favorites",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/taotaochen86/siyuan-plugin-doc-favorites",
-        "version": "0.2.11"
-      },
-      "packageZipAssetId": 775169209,
-      "packageZipSha256": "bd282183f92204a09a8ab50ccf1ccbc63039cb88ff3aef790525b96c538ef0eb",
-      "repoRef": "v0.2.11",
-      "size": 110095,
-      "stars": 0,
-      "updated": "2026-11-21T10:11:10Z",
-      "url": "taotaochen86/siyuan-plugin-doc-favorites@bd28218"
     },
     {
       "created": "2026-01-14T08:45:20Z",
