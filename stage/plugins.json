@@ -1,6 +1,290 @@
 {
   "repos": [
     {
+      "created": "2026-12-09T09:04:48Z",
+      "installSize": 35054964,
+      "openIssues": 0,
+      "package": {
+        "author": "LeonhardtHUST",
+        "backends": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
+          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
+          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Math"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "linux",
+          "docker",
+          "windows",
+          "darwin",
+          "android",
+          "ios"
+        ],
+        "keywords": [
+          "typst",
+          "math",
+          "formula",
+          "数学",
+          "公式"
+        ],
+        "minAppVersion": "3.8.10",
+        "name": "siyuan-typst-math",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en.md",
+          "en-GB": "README.en.md"
+        },
+        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
+        "version": "0.3.3"
+      },
+      "packageZipAssetId": 905042302,
+      "packageZipSha256": "7d4c7d137abd34c00827c54f537865a8449246a993aae368f71d503d492f040d",
+      "repoRef": "v0.3.3",
+      "size": 29152333,
+      "stars": 0,
+      "updated": "2026-12-19T08:12:21Z",
+      "url": "LeonhardtHUST/siyuan-typst-math@7d4c7d1"
+    },
+    {
+      "created": "2026-11-30T09:42:25Z",
+      "installSize": 496314,
+      "openIssues": 0,
+      "package": {
+        "author": "Mask",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Export SiYuan documents to standalone static pages with password, images, math and code highlighting",
+          "zh-CN": "把思源文档导出为独立静态网页：支持密码保护、图片、公式、代码高亮，并可管理已发布链接。"
+        },
+        "displayName": {
+          "default": "Light Share",
+          "zh-CN": "轻态分享"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "static",
+          "share",
+          "public",
+          "静态页",
+          "外链"
+        ],
+        "minAppVersion": "3.1.0",
+        "name": "siyuan-static-share",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/gongpz/siyuan-plugin-light-share",
+        "version": "1.6.1"
+      },
+      "packageZipAssetId": 904981879,
+      "packageZipSha256": "69d3b9a6e42df87e2be4e56cd26141b99fb6bc102b97a2cc545a85d04ae570c8",
+      "repoRef": "v1.6.1",
+      "size": 266853,
+      "stars": 0,
+      "updated": "2026-12-19T07:52:41Z",
+      "url": "gongpz/siyuan-plugin-light-share@69d3b9a"
+    },
+    {
+      "created": "2026-12-18T16:33:19Z",
+      "installSize": 725570,
+      "openIssues": 0,
+      "package": {
+        "author": "BekDee",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Local-first, zero block-mutation timeline &amp; calendar plugin for SiYuan Note with project/doc-tree rollups, history reviews, one-click archive docs, and MD5 attachment version ledger.",
+          "zh_CN": "本地优先、零改写源块属性的时间轴与日历插件：支持三档视觉分量、热力图、文档树/项目层级汇总、跟随当前文档、历史周月报归档及大附件 MD5 去重与版本档案。"
+        },
+        "displayName": {
+          "default": "TimeFlow",
+          "zh_CN": "时间流"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "timeline",
+          "calendar",
+          "archive",
+          "version",
+          "reminder",
+          "assets",
+          "workflow"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-work-timeline",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/BekDee/siyuan-work-timeline",
+        "version": "1.0.1"
+      },
+      "packageZipAssetId": 904952191,
+      "packageZipSha256": "87fb1a4e0ba4899f74e5f5bf2e9550e99553139e6adde41fd50d12cd8ab53243",
+      "repoRef": "v1.0.1",
+      "size": 451521,
+      "stars": 1,
+      "updated": "2026-12-19T07:42:39Z",
+      "url": "BekDee/siyuan-work-timeline@87fb1a4"
+    },
+    {
+      "created": "2026-12-18T06:44:49Z",
+      "installSize": 1262634,
+      "openIssues": 0,
+      "package": {
+        "author": "Pan Teng",
+        "backends": [
+          "darwin",
+          "windows",
+          "linux",
+          "docker"
+        ],
+        "description": {
+          "default": "Toggle sidebars, follow the outline of a long note and see which notes cite a passage.",
+          "zh-CN": "Two Toolbox ｜2号工具箱是一个各种实用小功能集合的插件，可以自由开关，什么功能适合自己就开启什么功能。"
+        },
+        "displayName": {
+          "default": "Two Toolbox",
+          "zh-CN": "Two Toolbox ｜2号工具箱"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "工具箱",
+          "文档树",
+          "标题排版",
+          "自动缩进",
+          "五级目录图标",
+          "侧栏",
+          "侧边栏",
+          "快捷键",
+          "大纲",
+          "反链",
+          "反向链接",
+          "标题",
+          "缩进",
+          "渐变标题",
+          "层级线",
+          "TwoSAK",
+          "sidebar",
+          "backlinks",
+          "outline",
+          "indentation",
+          "document tree"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-twosak",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/iPanTeng/siyuan-twosak",
+        "version": "0.1.15"
+      },
+      "packageZipAssetId": 904931353,
+      "packageZipSha256": "3e78b76a18a0c2b68d50384fb1f5292d2d919cb626fafc029c511266c0e21c52",
+      "repoRef": "v0.1.15",
+      "size": 1152965,
+      "stars": 0,
+      "updated": "2026-12-19T07:35:59Z",
+      "url": "iPanTeng/siyuan-twosak@3e78b76"
+    },
+    {
+      "created": "2026-12-18T06:41:26Z",
+      "installSize": 700727,
+      "openIssues": 0,
+      "package": {
+        "author": "Pan Teng",
+        "backends": [
+          "darwin",
+          "windows",
+          "linux",
+          "docker"
+        ],
+        "description": {
+          "default": "Browse folders and notes side by side, switch to a single pane and use SiYuan’s native context menus.",
+          "zh-CN": "给思源加一个双栏导航/文档树。左边选目录，右边看笔记，保留思源原生的右键菜单，支持单栏和双栏自由切换。"
+        },
+        "displayName": {
+          "default": "Two Navigator｜双栏导航"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "文档树",
+          "双栏",
+          "目录",
+          "文件夹",
+          "导航",
+          "document tree",
+          "split view",
+          "双窗格",
+          "分栏视图",
+          "左右分栏",
+          "资源管理器"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-two-navigator",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/iPanTeng/siyuan-two-navigator",
+        "version": "0.1.24"
+      },
+      "packageZipAssetId": 904928171,
+      "packageZipSha256": "f369d11bba277a51e562a1b5d5bf94cf98d4211e245a0766d2322d0bb19b2c1f",
+      "repoRef": "v0.1.24",
+      "size": 458218,
+      "stars": 0,
+      "updated": "2026-12-19T07:35:15Z",
+      "url": "iPanTeng/siyuan-two-navigator@f369d11"
+    },
+    {
       "created": "2026-07-29T13:21:43Z",
       "installSize": 110128,
       "openIssues": 0,
@@ -111,54 +395,6 @@
       "stars": 0,
       "updated": "2026-12-19T06:54:07Z",
       "url": "qordjr2037-ctrl/siyuan-recall-vault-daily-review@90d4336"
-    },
-    {
-      "created": "2026-11-30T09:42:25Z",
-      "installSize": 495824,
-      "openIssues": 0,
-      "package": {
-        "author": "Mask",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Export SiYuan documents to standalone static pages with password, images, math and code highlighting",
-          "zh-CN": "把思源文档导出为独立静态网页：支持密码保护、图片、公式、代码高亮，并可管理已发布链接。"
-        },
-        "displayName": {
-          "default": "Light Share",
-          "zh-CN": "轻态分享"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "static",
-          "share",
-          "public",
-          "静态页",
-          "外链"
-        ],
-        "minAppVersion": "3.1.0",
-        "name": "siyuan-static-share",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/gongpz/siyuan-plugin-light-share",
-        "version": "1.6.0"
-      },
-      "packageZipAssetId": 904487809,
-      "packageZipSha256": "acc6538945b0c8ab15fdc4e74a7a502e98740b05721418a8393f273eb005f7ae",
-      "repoRef": "v1.6.0",
-      "size": 266602,
-      "stars": 0,
-      "updated": "2026-12-19T05:02:09Z",
-      "url": "gongpz/siyuan-plugin-light-share@acc6538"
     },
     {
       "created": "2026-12-17T02:36:49Z",
@@ -376,52 +612,6 @@
       "url": "IAliceBobI/sy-tomato-plugin@cf05885"
     },
     {
-      "created": "2026-11-06T10:54:51Z",
-      "installSize": 3222379,
-      "openIssues": 3,
-      "package": {
-        "author": "jiangeeeeee",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
-          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
-        },
-        "displayName": {
-          "default": "源生笔迹"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-native-handwriting",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
-        "version": "0.18.0"
-      },
-      "packageZipAssetId": 903439610,
-      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
-      "repoRef": "v0.18.0",
-      "size": 1136368,
-      "stars": 1,
-      "updated": "2026-12-18T23:04:37Z",
-      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
-    },
-    {
       "created": "2026-12-14T16:25:46Z",
       "installSize": 5618139,
       "openIssues": 0,
@@ -476,119 +666,50 @@
       "url": "jiangeeeeee/siyuan-native-workspace@feeb78e"
     },
     {
-      "created": "2026-12-09T09:04:48Z",
-      "installSize": 35006445,
-      "openIssues": 0,
+      "created": "2026-11-06T10:54:51Z",
+      "installSize": 3222379,
+      "openIssues": 3,
       "package": {
-        "author": "LeonhardtHUST",
+        "author": "jiangeeeeee",
         "backends": [
-          "linux",
-          "docker",
           "windows",
+          "linux",
           "darwin",
           "android",
-          "ios"
+          "ios",
+          "harmony"
         ],
         "description": {
-          "default": "为思源提供 Typst 数学公式渲染与中文字体。macOS、Android 和 iOS 为实验支持。",
-          "en": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental.",
-          "en-GB": "Typst math rendering for SiYuan with CJK fonts. macOS, Android and iOS support is experimental."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Math"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "linux",
-          "docker",
-          "windows",
-          "darwin",
-          "android",
-          "ios"
-        ],
-        "keywords": [
-          "typst",
-          "math",
-          "formula",
-          "数学",
-          "公式"
-        ],
-        "minAppVersion": "3.8.10",
-        "name": "siyuan-typst-math",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en.md",
-          "en-GB": "README.en.md"
-        },
-        "url": "https://github.com/LeonhardtHUST/siyuan-typst-math",
-        "version": "0.3.2"
-      },
-      "packageZipAssetId": 902307236,
-      "packageZipSha256": "f998b0ee801ee2e306d0f6b9b078dc91c3043a9da232e5154ac75d193c605065",
-      "repoRef": "v0.3.2",
-      "size": 29138210,
-      "stars": 0,
-      "updated": "2026-12-18T17:51:39Z",
-      "url": "LeonhardtHUST/siyuan-typst-math@f998b0e"
-    },
-    {
-      "created": "2026-12-18T16:33:19Z",
-      "installSize": 708835,
-      "openIssues": 0,
-      "package": {
-        "author": "BekDee",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Local-first, zero block-mutation timeline &amp; calendar plugin for SiYuan Note with project/doc-tree rollups, history reviews, one-click archive docs, and MD5 attachment version ledger.",
-          "zh_CN": "本地优先、零改写源块属性的时间轴与日历插件：支持三档视觉分量、热力图、文档树/项目层级汇总、跟随当前文档、历史周月报归档及大附件 MD5 去重与版本档案。"
+          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
+          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
         },
         "displayName": {
-          "default": "TimeFlow",
-          "zh_CN": "时间流"
+          "default": "源生笔迹"
         },
         "frontends": [
           "desktop",
           "desktop-window",
+          "mobile",
           "browser-desktop",
           "browser-mobile"
         ],
         "icon": "icon.png",
-        "keywords": [
-          "timeline",
-          "calendar",
-          "archive",
-          "version",
-          "reminder",
-          "assets",
-          "workflow"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-work-timeline",
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-native-handwriting",
         "preview": "preview.png",
         "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
+          "default": "README.md"
         },
-        "url": "https://github.com/BekDee/siyuan-work-timeline",
-        "version": "1.0.0"
+        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
+        "version": "0.18.0"
       },
-      "packageZipAssetId": 901723298,
-      "packageZipSha256": "d50a49e52cf50c604ef2d28e0b7c598475ec332b5aa359d9931dcb942d43d18f",
-      "repoRef": "v1.0.0",
-      "size": 445861,
+      "packageZipAssetId": 903439610,
+      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
+      "repoRef": "v0.18.0",
+      "size": 1136368,
       "stars": 1,
-      "updated": "2026-12-18T16:33:19Z",
-      "url": "BekDee/siyuan-work-timeline@d50a49e"
+      "updated": "2026-12-18T23:04:37Z",
+      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
     },
     {
       "created": "2026-12-18T16:07:19Z",
@@ -1064,127 +1185,6 @@
       "url": "LongDarkroom/siyuan-excali-studio@aa2d12a"
     },
     {
-      "created": "2026-12-18T06:41:26Z",
-      "installSize": 678313,
-      "openIssues": 0,
-      "package": {
-        "author": "Pan Teng",
-        "backends": [
-          "darwin",
-          "windows",
-          "linux",
-          "docker"
-        ],
-        "description": {
-          "default": "Browse folders and notes side by side, switch to a single pane and use SiYuan’s native context menus.",
-          "zh-CN": "给思源加一个双栏导航/文档树。左边选目录，右边看笔记，保留思源原生的右键菜单，支持单栏和双栏自由切换。"
-        },
-        "displayName": {
-          "default": "Two Navigator｜双栏导航"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "文档树",
-          "双栏",
-          "目录",
-          "文件夹",
-          "导航",
-          "document tree",
-          "split view",
-          "双窗格",
-          "分栏视图",
-          "左右分栏",
-          "资源管理器"
-        ],
-        "minAppVersion": "3.9.0",
-        "name": "siyuan-two-navigator",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/iPanTeng/siyuan-two-navigator",
-        "version": "0.1.23"
-      },
-      "packageZipAssetId": 900774637,
-      "packageZipSha256": "a58d572b2fcd9386fad9a497811f5cae9b05745968497124956d59c3832031a0",
-      "repoRef": "v0.1.23",
-      "size": 450041,
-      "stars": 0,
-      "updated": "2026-12-18T11:27:41Z",
-      "url": "iPanTeng/siyuan-two-navigator@a58d572"
-    },
-    {
-      "created": "2026-12-18T06:44:49Z",
-      "installSize": 1348218,
-      "openIssues": 0,
-      "package": {
-        "author": "Pan Teng",
-        "backends": [
-          "darwin",
-          "windows",
-          "linux",
-          "docker"
-        ],
-        "description": {
-          "default": "Toggle sidebars, follow the outline of a long note and see which notes cite a passage.",
-          "zh-CN": "Two Toolbox ｜2号工具箱是一个各种实用小功能集合的插件，可以自由开关，什么功能适合自己就开启什么功能。"
-        },
-        "displayName": {
-          "default": "Two Toolbox",
-          "zh-CN": "Two Toolbox ｜2号工具箱"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "工具箱",
-          "文档树",
-          "标题排版",
-          "自动缩进",
-          "笔记本配色",
-          "侧栏",
-          "侧边栏",
-          "快捷键",
-          "大纲",
-          "反链",
-          "反向链接",
-          "标题",
-          "缩进",
-          "渐变标题",
-          "层级线",
-          "TwoSAK",
-          "sidebar",
-          "backlinks",
-          "outline",
-          "indentation",
-          "document tree"
-        ],
-        "minAppVersion": "3.9.0",
-        "name": "siyuan-twosak",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/iPanTeng/siyuan-twosak",
-        "version": "0.1.14"
-      },
-      "packageZipAssetId": 900751141,
-      "packageZipSha256": "dda20801fe673b7527d0d635293f0c8725073bfb0c18df9adb83f80876b4629c",
-      "repoRef": "v0.1.14",
-      "size": 1237900,
-      "stars": 0,
-      "updated": "2026-12-18T11:21:39Z",
-      "url": "iPanTeng/siyuan-twosak@dda2080"
-    },
-    {
       "created": "2026-10-24T06:07:15Z",
       "installSize": 16151299,
       "openIssues": 0,
@@ -1522,6 +1522,82 @@
       "url": "xiaolv-suite/xiaolv-common@cd82427"
     },
     {
+      "created": "2026-10-10T14:18:12Z",
+      "installSize": 9161410,
+      "openIssues": 5,
+      "package": {
+        "author": "xiaolv-suite",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "ios",
+          "android",
+          "harmony",
+          "docker"
+        ],
+        "description": {
+          "default": "Local-first question bank and exam prep workspace in SiYuan: import &amp; manual authoring, independent active-recall practice, wrongbook remediation, timed mock exams, A4 paper printing, FSRS flashcards, and reviewable AI assistance.",
+          "zh-CN": "思源笔记本地题库与备考工作台：试题导入与录入、独立主动回忆刷题、错题靶向消灭、限时全真模考、A4 双栏印卷、FSRS 闪卡联动与可复核 AI 辅助——题目就是原生思源块。",
+          "zh_CN": "思源笔记本地题库与备考工作台：试题导入与录入、独立主动回忆刷题、错题靶向消灭、限时全真模考、A4 双栏印卷、FSRS 闪卡联动与可复核 AI 辅助——题目就是原生思源块。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Lv Exam",
+          "zh-CN": "小驴考试",
+          "zh_CN": "小驴考试"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "小驴",
+          "小驴考试",
+          "xiaolv",
+          "lv",
+          "exam",
+          "quiz",
+          "flashcard",
+          "spaced-repetition",
+          "wrongbook",
+          "题库",
+          "试卷",
+          "备考",
+          "刷题",
+          "背题",
+          "模考",
+          "错题本",
+          "闪卡",
+          "考试",
+          "AI"
+        ],
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-exam",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en-US.md",
+          "en-US": "README.en-US.md",
+          "en_US": "README.en-US.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/xiaolv-suite/siyuan-exam",
+        "version": "2026.12.28"
+      },
+      "packageZipAssetId": 900116312,
+      "packageZipSha256": "2cb7c66de6903da38c4465c3d3275c8fbf786532a62a9e6ad0358c566fc16978",
+      "repoRef": "v2026.12.28",
+      "size": 3234149,
+      "stars": 1,
+      "updated": "2026-12-18T08:27:29Z",
+      "url": "xiaolv-suite/siyuan-exam@2cb7c66"
+    },
+    {
       "created": "2026-10-10T01:59:12Z",
       "installSize": 6637630,
       "openIssues": 5,
@@ -1600,82 +1676,6 @@
       "stars": 0,
       "updated": "2026-12-18T08:27:29Z",
       "url": "xiaolv-suite/siyuan-lv-cards@ba2e14d"
-    },
-    {
-      "created": "2026-10-10T14:18:12Z",
-      "installSize": 9161410,
-      "openIssues": 5,
-      "package": {
-        "author": "xiaolv-suite",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "ios",
-          "android",
-          "harmony",
-          "docker"
-        ],
-        "description": {
-          "default": "Local-first question bank and exam prep workspace in SiYuan: import &amp; manual authoring, independent active-recall practice, wrongbook remediation, timed mock exams, A4 paper printing, FSRS flashcards, and reviewable AI assistance.",
-          "zh-CN": "思源笔记本地题库与备考工作台：试题导入与录入、独立主动回忆刷题、错题靶向消灭、限时全真模考、A4 双栏印卷、FSRS 闪卡联动与可复核 AI 辅助——题目就是原生思源块。",
-          "zh_CN": "思源笔记本地题库与备考工作台：试题导入与录入、独立主动回忆刷题、错题靶向消灭、限时全真模考、A4 双栏印卷、FSRS 闪卡联动与可复核 AI 辅助——题目就是原生思源块。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Lv Exam",
-          "zh-CN": "小驴考试",
-          "zh_CN": "小驴考试"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "小驴",
-          "小驴考试",
-          "xiaolv",
-          "lv",
-          "exam",
-          "quiz",
-          "flashcard",
-          "spaced-repetition",
-          "wrongbook",
-          "题库",
-          "试卷",
-          "备考",
-          "刷题",
-          "背题",
-          "模考",
-          "错题本",
-          "闪卡",
-          "考试",
-          "AI"
-        ],
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-exam",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en-US.md",
-          "en-US": "README.en-US.md",
-          "en_US": "README.en-US.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/xiaolv-suite/siyuan-exam",
-        "version": "2026.12.28"
-      },
-      "packageZipAssetId": 900116312,
-      "packageZipSha256": "2cb7c66de6903da38c4465c3d3275c8fbf786532a62a9e6ad0358c566fc16978",
-      "repoRef": "v2026.12.28",
-      "size": 3234149,
-      "stars": 1,
-      "updated": "2026-12-18T08:27:29Z",
-      "url": "xiaolv-suite/siyuan-exam@2cb7c66"
     },
     {
       "created": "2026-10-10T02:49:57Z",
@@ -5607,57 +5607,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 323856471,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
-          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951505,
-      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
-      "repoRef": "v0.9.3",
-      "size": 214339303,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
-    },
-    {
       "created": "2026-11-15T09:20:05Z",
       "installSize": 2387795,
       "openIssues": 0,
@@ -5707,6 +5656,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
+    },
+    {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 323856471,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
+          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951505,
+      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
+      "repoRef": "v0.9.3",
+      "size": 214339303,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
     },
     {
       "created": "2026-07-23T03:18:14Z",
