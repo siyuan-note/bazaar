@@ -1,6 +1,51 @@
 {
   "repos": [
     {
+      "created": "2026-12-20T09:16:27Z",
+      "installSize": 106522,
+      "openIssues": 0,
+      "package": {
+        "author": "浅沧",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Import a WizNote (为知笔记) account data folder into SiYuan, preserving HTML formatting, creation/modification dates, tags, attachments and task completion states.",
+          "zh-CN": "将为知笔记账号数据目录导入思源笔记，保留 HTML 排版、创建/修改时间、标签、附件及任务完成状态。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "WizNote Importer",
+          "zh-CN": "为知笔记导入"
+        },
+        "frontends": [
+          "desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "wiznote",
+          "为知笔记",
+          "import",
+          "导入"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "sy-wiznote-importer",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/AdachiQ/sy-wiznote-importer",
+        "version": "0.1.10"
+      },
+      "packageZipAssetId": 909872559,
+      "packageZipSha256": "aca33eb9bc1266f064b5f5f44519c29f387fd2907e04a0b1020b7bdb56bfd2dd",
+      "repoRef": "Latest",
+      "size": 45669,
+      "stars": 0,
+      "updated": "2026-12-20T09:16:27Z",
+      "url": "AdachiQ/sy-wiznote-importer@aca33eb"
+    },
+    {
       "created": "2026-12-06T13:09:40Z",
       "installSize": 452146,
       "openIssues": 0,
@@ -5739,57 +5784,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-15T09:20:05Z",
-      "installSize": 2387795,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
-          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Lite",
-          "zh-CN": "思源语音 Lite"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes-lite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951145,
-      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
-      "repoRef": "v0.9.3",
-      "size": 1456162,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
-    },
-    {
       "created": "2026-11-14T15:22:56Z",
       "installSize": 323856471,
       "openIssues": 0,
@@ -5839,6 +5833,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes@5226295"
+    },
+    {
+      "created": "2026-11-15T09:20:05Z",
+      "installSize": 2387795,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
+          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Lite",
+          "zh-CN": "思源语音 Lite"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes-lite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951145,
+      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
+      "repoRef": "v0.9.3",
+      "size": 1456162,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
     },
     {
       "created": "2026-07-23T03:18:14Z",
