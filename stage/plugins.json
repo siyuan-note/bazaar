@@ -1,6 +1,227 @@
 {
   "repos": [
     {
+      "created": "2026-05-31T08:33:55Z",
+      "installSize": 1378527,
+      "openIssues": 1,
+      "package": {
+        "author": "mm-o",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A cloud-drive aggregation manager for SiYuan: mount 25+ cloud drives and disks, preview 300+ formats, work with SiYuan Reader/Media Player, share online, insert file links, and use cloud files as image/video beds without filling your workspace.",
+          "zh_CN": "思源网盘聚合管理器：支持 25+ 网盘和磁盘挂载、300+ 文件格式预览，联动思阅和思播，在线分享、文件链接插入文档、图床/视频文件床一站完成，让远程文件随时可用，思源空间 0 负担。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Cloud Drive Manager",
+          "zh_CN": "思盘-思源文件与网盘管理器"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "思盘",
+          "cloud drive",
+          "file manager",
+          "openlist",
+          "media",
+          "s3",
+          "kernel plugin",
+          "webdav"
+        ],
+        "minAppVersion": "3.6.5",
+        "name": "siyuan-cloud",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/mm-o/siyuan-cloud",
+        "version": "0.8.8"
+      },
+      "packageZipAssetId": 910983632,
+      "packageZipSha256": "3f758b0a96212c15e75931c113c52c2b17e86074888ed7e4498fbaee461370fd",
+      "repoRef": "v0.8.8",
+      "size": 463668,
+      "stars": 5,
+      "updated": "2026-12-20T14:14:53Z",
+      "url": "mm-o/siyuan-cloud@3f758b0"
+    },
+    {
+      "created": "2026-12-18T16:33:19Z",
+      "installSize": 742531,
+      "openIssues": 0,
+      "package": {
+        "author": "BekDee",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Local-first, zero block-mutation timeline &amp; calendar plugin for SiYuan Note with project/doc-tree rollups, history reviews, one-click archive docs, and MD5 attachment version ledger.",
+          "zh_CN": "本地优先、零改写源块属性的时间轴与日历插件：支持三档视觉分量、热力图、文档树/项目层级汇总、跟随当前文档、历史周月报归档及大附件 MD5 去重与版本档案。"
+        },
+        "displayName": {
+          "default": "TimeFlow",
+          "zh_CN": "时间流"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "timeline",
+          "calendar",
+          "archive",
+          "version",
+          "reminder",
+          "assets",
+          "workflow"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-work-timeline",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/BekDee/siyuan-work-timeline",
+        "version": "1.0.2"
+      },
+      "packageZipAssetId": 910954563,
+      "packageZipSha256": "ee4a569b3ef414b324ee6b1582d5e198c5ac2f49566fbe4c63d9aed76f032698",
+      "repoRef": "v1.0.2",
+      "size": 456777,
+      "stars": 1,
+      "updated": "2026-12-20T14:07:11Z",
+      "url": "BekDee/siyuan-work-timeline@ee4a569"
+    },
+    {
+      "created": "2026-12-07T10:24:46Z",
+      "installSize": 2206783,
+      "openIssues": 0,
+      "package": {
+        "author": "walkongrass",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "A daily-note-native task kanban with a CalDAV meeting column and meeting history, Markdown-rich descriptions and progress with images, a recently-completed pinned area, timeline, reminders and Markdown / HTML / zip export. Runs on desktop and the SiYuan mobile app.",
+          "zh-CN": "把日记里的原生任务汇总为四列看板：支持会议日历同步与历史会议、Markdown 富文本描述与进展（含图片）、最近完成置顶区、时间线、到期提醒与 Markdown / HTML / zip 导出；支持桌面与思源手机 App。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Daily Todo Kanban",
+          "zh-CN": "日记任务看板"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window",
+          "mobile",
+          "browser-mobile"
+        ],
+        "funding": {
+          "links": [
+            {
+              "label": "微信赞赏",
+              "url": "https://gcore.jsdelivr.net/gh/walkongrass/daily-todo-kanban@1.5.10/images/wechat-reward.png"
+            }
+          ]
+        },
+        "icon": "icon.png",
+        "keywords": [
+          "todo",
+          "task",
+          "daily note",
+          "kanban"
+        ],
+        "minAppVersion": "3.8.3",
+        "name": "daily-todo-kanban",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/walkongrass/daily-todo-kanban",
+        "version": "1.5.10"
+      },
+      "packageZipAssetId": 910923872,
+      "packageZipSha256": "2392c5028290a3893d4cc665811aedfcc69bfeca9ac0d4429fb3c3add7c3c39a",
+      "repoRef": "1.5.10",
+      "size": 1649532,
+      "stars": 0,
+      "updated": "2026-12-20T13:59:22Z",
+      "url": "walkongrass/daily-todo-kanban@2392c50"
+    },
+    {
+      "created": "2026-12-14T10:08:09Z",
+      "installSize": 358556,
+      "openIssues": 0,
+      "package": {
+        "author": "jinghua1126",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "ios",
+          "android",
+          "docker"
+        ],
+        "description": {
+          "default": "Native nine-grid card notes stored as SiYuan documents, with PNG/JPG export; works on desktop tabs and mobile full-screen panel.",
+          "zh-CN": "以思源原生文档保存九宫格卡片笔记，支持导出 PNG/JPG；桌面走页签，手机走全屏面板。"
+        },
+        "displayName": {
+          "default": "Nine Grid Cards",
+          "zh-CN": "九宫格卡片"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "九宫格",
+          "卡片笔记",
+          "导出图片",
+          "nine grid",
+          "card notes"
+        ],
+        "minAppVersion": "2.10.0",
+        "name": "siyuan-nine-grid",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/jinghua1126/siyuan-nine-grid",
+        "version": "0.2.7"
+      },
+      "packageZipAssetId": 910850968,
+      "packageZipSha256": "4aac7df90ed2326125d62737c237acda0683eb345bd3ce9ba7592541ed70fd93",
+      "repoRef": "v0.2.7",
+      "size": 149998,
+      "stars": 0,
+      "updated": "2026-12-20T13:40:25Z",
+      "url": "jinghua1126/siyuan-nine-grid@4aac7df"
+    },
+    {
       "created": "2026-11-23T07:41:17Z",
       "installSize": 1089933,
       "openIssues": 0,
@@ -817,60 +1038,6 @@
       "url": "ccztao/siyuan-mankeep@6479693"
     },
     {
-      "created": "2026-12-14T10:08:09Z",
-      "installSize": 346037,
-      "openIssues": 0,
-      "package": {
-        "author": "jinghua1126",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "ios",
-          "android",
-          "docker"
-        ],
-        "description": {
-          "default": "Native nine-grid card notes stored as SiYuan documents, with PNG/JPG export; works on desktop tabs and mobile full-screen panel.",
-          "zh-CN": "以思源原生文档保存九宫格卡片笔记，支持导出 PNG/JPG；桌面走页签，手机走全屏面板。"
-        },
-        "displayName": {
-          "default": "Nine Grid Cards",
-          "zh-CN": "九宫格卡片"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "九宫格",
-          "卡片笔记",
-          "导出图片",
-          "nine grid",
-          "card notes"
-        ],
-        "minAppVersion": "2.10.0",
-        "name": "siyuan-nine-grid",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jinghua1126/siyuan-nine-grid",
-        "version": "0.2.6"
-      },
-      "packageZipAssetId": 910556887,
-      "packageZipSha256": "065b477da687ce5e366a904766a7d7bcd1c1e067beed71aa7582458c31233bf2",
-      "repoRef": "v0.2.6",
-      "size": 145647,
-      "stars": 0,
-      "updated": "2026-12-20T12:23:50Z",
-      "url": "jinghua1126/siyuan-nine-grid@065b477"
-    },
-    {
       "created": "2026-07-20T15:07:41Z",
       "installSize": 1966967,
       "openIssues": 0,
@@ -1023,61 +1190,6 @@
       "stars": 2,
       "updated": "2026-12-20T07:26:08Z",
       "url": "wmy2981/docs-explorer-siyuan@dd7f6ee"
-    },
-    {
-      "created": "2026-12-07T10:24:46Z",
-      "installSize": 2206562,
-      "openIssues": 0,
-      "package": {
-        "author": "walkongrass",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "A daily-note-native task kanban with a CalDAV meeting column and meeting history, Markdown-rich descriptions and progress with images, a recently-completed pinned area, timeline, reminders and Markdown / HTML / zip export. Runs on desktop and the SiYuan mobile app.",
-          "zh-CN": "把日记里的原生任务汇总为四列看板：支持会议日历同步与历史会议、Markdown 富文本描述与进展（含图片）、最近完成置顶区、时间线、到期提醒与 Markdown / HTML / zip 导出；支持桌面与思源手机 App。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Daily Todo Kanban",
-          "zh-CN": "日记任务看板"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "todo",
-          "task",
-          "daily note",
-          "kanban"
-        ],
-        "minAppVersion": "3.8.3",
-        "name": "daily-todo-kanban",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/walkongrass/daily-todo-kanban",
-        "version": "1.5.9"
-      },
-      "packageZipAssetId": 909183676,
-      "packageZipSha256": "3b0aff5aec35fc0efa1420f95297e182f35241efe6036ca53d3e06a84173b566",
-      "repoRef": "1.5.9",
-      "size": 1649440,
-      "stars": 0,
-      "updated": "2026-12-20T05:22:36Z",
-      "url": "walkongrass/daily-todo-kanban@3b0aff5"
     },
     {
       "created": "2026-01-30T09:20:55Z",
@@ -1748,57 +1860,6 @@
       "url": "gongpz/siyuan-plugin-light-share@69d3b9a"
     },
     {
-      "created": "2026-12-18T16:33:19Z",
-      "installSize": 725570,
-      "openIssues": 0,
-      "package": {
-        "author": "BekDee",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Local-first, zero block-mutation timeline &amp; calendar plugin for SiYuan Note with project/doc-tree rollups, history reviews, one-click archive docs, and MD5 attachment version ledger.",
-          "zh_CN": "本地优先、零改写源块属性的时间轴与日历插件：支持三档视觉分量、热力图、文档树/项目层级汇总、跟随当前文档、历史周月报归档及大附件 MD5 去重与版本档案。"
-        },
-        "displayName": {
-          "default": "TimeFlow",
-          "zh_CN": "时间流"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "timeline",
-          "calendar",
-          "archive",
-          "version",
-          "reminder",
-          "assets",
-          "workflow"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-work-timeline",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/BekDee/siyuan-work-timeline",
-        "version": "1.0.1"
-      },
-      "packageZipAssetId": 904952191,
-      "packageZipSha256": "87fb1a4e0ba4899f74e5f5bf2e9550e99553139e6adde41fd50d12cd8ab53243",
-      "repoRef": "v1.0.1",
-      "size": 451521,
-      "stars": 1,
-      "updated": "2026-12-19T07:42:39Z",
-      "url": "BekDee/siyuan-work-timeline@87fb1a4"
-    },
-    {
       "created": "2026-12-18T06:44:49Z",
       "installSize": 1262634,
       "openIssues": 0,
@@ -2102,52 +2163,6 @@
       "url": "IAliceBobI/sy-tomato-plugin@cf05885"
     },
     {
-      "created": "2026-11-06T10:54:51Z",
-      "installSize": 3222379,
-      "openIssues": 3,
-      "package": {
-        "author": "jiangeeeeee",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
-          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
-        },
-        "displayName": {
-          "default": "源生笔迹"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-native-handwriting",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
-        "version": "0.18.0"
-      },
-      "packageZipAssetId": 903439610,
-      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
-      "repoRef": "v0.18.0",
-      "size": 1136368,
-      "stars": 1,
-      "updated": "2026-12-18T23:04:37Z",
-      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
-    },
-    {
       "created": "2026-12-14T16:25:46Z",
       "installSize": 5618139,
       "openIssues": 0,
@@ -2200,6 +2215,52 @@
       "stars": 0,
       "updated": "2026-12-18T23:04:37Z",
       "url": "jiangeeeeee/siyuan-native-workspace@feeb78e"
+    },
+    {
+      "created": "2026-11-06T10:54:51Z",
+      "installSize": 3222379,
+      "openIssues": 3,
+      "package": {
+        "author": "jiangeeeeee",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "android",
+          "ios",
+          "harmony"
+        ],
+        "description": {
+          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
+          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
+        },
+        "displayName": {
+          "default": "源生笔迹"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-native-handwriting",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
+        "version": "0.18.0"
+      },
+      "packageZipAssetId": 903439610,
+      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
+      "repoRef": "v0.18.0",
+      "size": 1136368,
+      "stars": 1,
+      "updated": "2026-12-18T23:04:37Z",
+      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
     },
     {
       "created": "2026-12-18T16:07:19Z",
@@ -11913,59 +11974,6 @@
       "stars": 0,
       "updated": "2026-11-17T11:08:34Z",
       "url": "lsqingfeng/siyuan-cardcraft@5779b8f"
-    },
-    {
-      "created": "2026-05-31T08:33:55Z",
-      "installSize": 1377097,
-      "openIssues": 2,
-      "package": {
-        "author": "mm-o",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A cloud-drive aggregation manager for SiYuan: mount 25+ cloud drives and disks, preview 300+ formats, work with SiYuan Reader/Media Player, share online, insert file links, and use cloud files as image/video beds without filling your workspace.",
-          "zh_CN": "思源网盘聚合管理器：支持 25+ 网盘和磁盘挂载、300+ 文件格式预览，联动思阅和思播，在线分享、文件链接插入文档、图床/视频文件床一站完成，让远程文件随时可用，思源空间 0 负担。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Cloud Drive Manager",
-          "zh_CN": "思盘-思源文件与网盘管理器"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "思盘",
-          "cloud drive",
-          "file manager",
-          "openlist",
-          "media",
-          "s3",
-          "kernel plugin",
-          "webdav"
-        ],
-        "minAppVersion": "3.6.5",
-        "name": "siyuan-cloud",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/mm-o/siyuan-cloud",
-        "version": "0.8.6"
-      },
-      "packageZipAssetId": 758664873,
-      "packageZipSha256": "704735cbcf7028b6f5564cba4f4290d3d304fe64dfe8290498671eb92692da90",
-      "repoRef": "v0.8.6",
-      "size": 462776,
-      "stars": 5,
-      "updated": "2026-11-17T10:48:32Z",
-      "url": "mm-o/siyuan-cloud@704735c"
     },
     {
       "created": "2023-12-24T01:26:16Z",
