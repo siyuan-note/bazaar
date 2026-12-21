@@ -2,7 +2,7 @@
   "repos": [
     {
       "created": "2026-12-17T02:36:49Z",
-      "installSize": 848825,
+      "installSize": 839329,
       "openIssues": 0,
       "package": {
         "author": "walkongrass",
@@ -12,8 +12,8 @@
           "darwin"
         ],
         "description": {
-          "default": "Model UML class diagrams in SiYuan and keep multiple projects (a workspace index plus one file per project; a legacy single model is migrated automatically on first open). Double-click blank canvas space to create a class / interface / package near the pointer without overlapping existing boxes; the ＋ link handle appears after a short hover intent; double-click a class / interface name or package tab (or press F2) to rename in place, and double-click the attribute / method section to add rows right on the canvas. Class / interface boxes resize with 8 handles; dragging elements or resizing a sub-package inside a package grows the parent package automatically. Seven class-diagram relations with labels and endpoint multiplicities, including the directed association (solid line + open arrow) and association classes (dashed connector to a third class / interface). Attach purple label notes to classes / interfaces / packages / relations with dashed connectors — placed automatically, draggable with a manual position, edited in place on double-click, deleted together with their target, and included in the export. Drag a relation line to reroute it freely: the pressed segment follows the pointer (a straight line becomes a Z-shaped polyline; automatic detours do not jump), waypoint handles fine-tune or double-click-delete (down to 0 restores the automatic route), the right panel&#39;s Reset route / Reset layout restore it, and the .drawio export carries the manual waypoints. Zoom the canvas from 25% to 400% or switch the canvas to fullscreen (⤢ or Alt+Shift+F, with an optional system-fullscreen button); the ＋ link handle stays for a 400ms grace after leaving and its hit circle is a screen-constant 24px across; the live preview shares the exact layout with a one-way, single-page .drawio export using native editable class boxes and draw.io UML 2.5 line styles. Delete the selected class / interface / package / relation / note with Delete or Backspace (shapes ask for confirmation; notes are deleted directly and the selection returns to their target); hide / show the left model tree and the right property form independently with the toolbar ◧ Left / ◨ Right toggles (pure view state, never persisted; hidden in canvas fullscreen and restored on exit); shapes (except notes) never overlap — a ≥ 8px gap is kept by moving the dragged shape or yielding the pressed shape on drag / resize release, on content growth and when opening an older overlapping project, written back as manual positions (Reset layout clears them). Double-click a relation line to switch its kind from a picker that lists only endpoint-legal kinds (same-direction duplicates greyed out; only the kind changes — label, multiplicities, manual route, notes and association class are kept). Collapse / expand packages and the Unassigned group in the left model tree (row fold arrow, row double-click, ← / →; pure view state never persisted; selecting, creating or moving an object inside a collapsed package expands its ancestors automatically). Version 0.7.0 adds a use case diagram in the same project: top-bar “Class Diagram | Use Case Diagram” view tabs show one canvas at a time; the left tree gains fixed Class Diagram / Use Case Diagram category rows (under the use case category: system boundaries → Actors group → Unassigned group); draw actors, use cases and system boundaries (auto-sized from their members) with four relation types (Association, Include «include», Extend «extend», Generalization) validated by direction and duplicates; drag to move or re-parent across boundaries, link from the ＋ handle, double-click blank space to create, rename in place / F2, switch use-case relation types from the double-click picker, delete with confirmation, and settle overlaps automatically (8px grid, written back as manual positions; Reset layout clears the active diagram only); the right panel has dedicated forms for the model info, actor, use case, system boundary and relation plus a ＋ New relation box; the .drawio export becomes a multi-page single file (class page + use case page when both have content; pure class output stays byte-identical to 0.6.0). The use case diagram is recognised by 0.7.0 and later only — older versions drop it on save (the class diagram is kept). Version 0.8.0 aligns the use case diagram&#39;s ＋ handles with the class diagram (hidden by default; shown after a 90ms hover intent and kept for a 400ms grace; 8.5px visible / 12px hit zone, screen-constant across zoom; a ghost line from the element centre to the pointer with an end dot; blue / red target highlights; touch selection shows the handle) and makes system boundaries draggable and resizable: drag the title band or the blank area inside the frame to move the boundary with all its use cases as a whole while every other shape stays put (the other automatic shapes are pinned at their drag-start positions in the same save), resize with 8 direction handles (minimum = the automatic frame size, upper bound 4000; e / s / se only change the size and leave members in place, w / n / corner handles move the origin with the members), the dropped boundary yields to the nearest free spot when it lands on another shape and a resize pushes pressed shapes aside; manual boundary positions / sizes live in useCase.layout.boundaries and are written into the .drawio export (preview = export source); Reset layout also clears boundary overrides and deleting a boundary clears its override while keeping its use cases; a WeChat reward funding link is added.",
-          "zh-CN": "在思源里建模 UML 类图并管理多个工程（工程索引 + 每工程一个文件，旧单模型首次打开自动迁移为第一个工程）。双击画布空白处就近新建类 / 接口 / 包（自动避开已有元素）；＋ 连线把手悬停片刻才显示；双击类 / 接口名称或包标签（或选中后按 F2）就地改名，双击属性 / 方法分区就地加一行；类 / 接口框 8 手柄改大小；拖包内元素或改大子包时外层包边界自动扩充。7 种类图关系（继承 / 实现 / 关联 / 有向关联 / 聚合 / 组合 / 依赖，可填标签与起点 / 终点多重度），支持有向关联（实线 + 箭头）与关联类（关系线中段虚线连到第三个类 / 接口）。给类 / 接口 / 包 / 连线加紫色标签备注并用虚线连接：自动落位、可拖动保存手动位置、双击就地改字、删除目标时备注一并删除，并随导出同步。可按住关系连线拖动自由改走线：被按住的线段 1:1 跟手（直线拖成 Z 形折线、绕行线首次拖不跳变），折点手柄可单拖微调或双击删除（删到 0 个恢复自动走线），右栏「恢复自动走线」与「重置布局」可恢复，导出 .drawio 同步带手动折点。画布支持 25%–400% 缩放与画布全屏（⤢ / Alt+Shift+F，可选系统全屏）；＋ 连线把手移出后 400ms 宽限、屏幕恒定 24px 热区；实时预览与导出共用同一套布局，一键单向导出单页 .drawio（原生可编辑类框、包框与 draw.io UML 2.5 线型箭头）。选中类 / 接口 / 包 / 关系 / 备注后按 Delete / Backspace 即可删除（图形弹确认框，备注直接删除并回到挂靠对象）；工具条「◧ 左栏」「◨ 右栏」独立隐藏 / 显示左侧模型树与右侧属性表单（纯视图状态不持久化，全屏下按钮隐藏、退出全屏恢复）；所有图形（除备注）不重叠且间隙 ≥ 8px——拖动松手被拖者避让、改大小松手被压者让位、内容变大 / 打开旧工程同样自动避让并写回手动位置（「重置布局」清空）。双击关系连线弹出选择器切换关系类型（只列端点合法类型、重复置灰、仅改类型，保留标签 / 多重度 / 手动走线 / 备注 / 关联类）；左栏模型结构树可按包与「未分包」分组折叠 / 展开（行首箭头、整行双击、← / →，纯视图不持久化，选中 / 新建 / 移入折叠包内元素时自动展开祖先）。 0.7.0 在同一工程内新增用例图：顶栏「类图 | 用例图」视图切换 tab（同一时间只显示一个画布）；左栏模型结构树顶部固定「类图」「用例图」两行分类行（用例图分类下按系统边界 → 参与者分组 → 未归属分组排列）；可绘制参与者、用例与系统边界（随内含用例自动定界），4 种关系（关联 / 包含 «include» / 扩展 «extend» / 泛化）按方向与重复规则校验；支持拖动与拖入 / 拖出边界改归属、＋ 把手连线、双击空白新建、内联改名 / F2、双击连线切换关系类型、带确认的级联删除与防重叠自动避让（8px 栅格，写回手动位置；「重置布局」只清当前图）；右栏提供用例图模型信息与参与者 / 用例 / 系统边界 / 关系 4 种表单及「＋ 新建关系」小表单；导出 .drawio 升级为多页单文件（两图都有内容时 2 页，纯类图输出与 0.6.0 逐字节相同）。兼容提示：用例图仅 0.7.0 及以上识别，旧版打开并保存含用例图的工程会丢弃用例图数据（类图保留）。 0.8.0 把用例图 ＋ 把手对齐类图（默认隐藏、悬停 90ms 显示、移出 400ms 宽限、淡出 120ms；可见圆 8.5px / 透明热区 12px 屏幕恒定；幽灵线从元素中心到指针 + 末端圆点；目标高亮合法蓝 / 非法·重复·自身红；触屏选中显示），并新增系统边界可拖动与 8 方向手柄改大小：拖标题带或框内空白移动边界（边界内全部用例整体随动、其它图形保持原位不动，其它自动图形在同一次保存中钉住为手动位置），拖 8 个手柄改大小（下限 = 自动定界尺寸、上限 4000；e / s / se 只改尺寸、成员不动，w / n / 角手柄移动原点并带动成员），落点重叠时被拖边界整体让位、改大小被压到的图形让位；手动边界位置 / 大小存于 useCase.layout.boundaries 并写入 .drawio 导出（预览 = 导出同源）；「重置布局」一并清边界覆盖，删除边界清除该边界覆盖且不删用例；随版加入「微信赞赏」funding。"
+          "default": "Lightweight UML modeling in SiYuan: class diagrams (packages, classes, interfaces, 7 relation types, notes, free route editing) and use case diagrams (actors, use cases, system boundaries, 4 relation types) in one project, multiple projects, zoom / fullscreen, automatic overlap avoidance, and one-way multi-page .drawio export you can keep editing in draw.io / diagrams.net.",
+          "zh-CN": "在思源里轻量建模 UML 并管理多个工程：同一工程内含类图（包、类、接口、7 种关系、备注、自由走线）与用例图（参与者、用例、系统边界、4 种关系），支持缩放 / 全屏、拖动与自动避让，一键导出多页 Draw.io（.drawio）文件，可在 draw.io / diagrams.net 继续编辑。"
         },
         "disabledInPublish": true,
         "displayName": {
@@ -28,7 +28,7 @@
           "links": [
             {
               "label": "微信赞赏",
-              "url": "https://gcore.jsdelivr.net/gh/walkongrass/ddd-drawio@0.8.0/images/wechat-reward.png"
+              "url": "https://gcore.jsdelivr.net/gh/walkongrass/ddd-drawio@0.8.1/images/wechat-reward.png"
             }
           ]
         },
@@ -106,15 +106,15 @@
           "zh-CN": "README.zh-CN.md"
         },
         "url": "https://github.com/walkongrass/ddd-drawio",
-        "version": "0.8.0"
+        "version": "0.8.1"
       },
-      "packageZipAssetId": 912157208,
-      "packageZipSha256": "9a078203ad2b0e8ed6ac9f728fcb4b92b8f9d4f6e89ca9b63107fae5d25719d2",
-      "repoRef": "0.8.0",
-      "size": 390435,
+      "packageZipAssetId": 913339023,
+      "packageZipSha256": "f5239d05054aa958aaea5971d57c495f1162e192fd1e4758e1c4e4a7622fee18",
+      "repoRef": "0.8.1",
+      "size": 386125,
       "stars": 0,
-      "updated": "2026-12-20T19:14:31Z",
-      "url": "walkongrass/ddd-drawio@9a07820"
+      "updated": "2026-12-21T01:08:37Z",
+      "url": "walkongrass/ddd-drawio@f5239d0"
     },
     {
       "created": "2023-05-28T00:06:30Z",
@@ -2388,6 +2388,52 @@
       "url": "IAliceBobI/sy-tomato-plugin@cf05885"
     },
     {
+      "created": "2026-11-06T10:54:51Z",
+      "installSize": 3222379,
+      "openIssues": 3,
+      "package": {
+        "author": "jiangeeeeee",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "android",
+          "ios",
+          "harmony"
+        ],
+        "description": {
+          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
+          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
+        },
+        "displayName": {
+          "default": "源生笔迹"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-native-handwriting",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
+        "version": "0.18.0"
+      },
+      "packageZipAssetId": 903439610,
+      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
+      "repoRef": "v0.18.0",
+      "size": 1136368,
+      "stars": 1,
+      "updated": "2026-12-18T23:04:37Z",
+      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
+    },
+    {
       "created": "2026-12-14T16:25:46Z",
       "installSize": 5618139,
       "openIssues": 0,
@@ -2440,52 +2486,6 @@
       "stars": 0,
       "updated": "2026-12-18T23:04:37Z",
       "url": "jiangeeeeee/siyuan-native-workspace@feeb78e"
-    },
-    {
-      "created": "2026-11-06T10:54:51Z",
-      "installSize": 3222379,
-      "openIssues": 3,
-      "package": {
-        "author": "jiangeeeeee",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
-          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
-        },
-        "displayName": {
-          "default": "源生笔迹"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-native-handwriting",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
-        "version": "0.18.0"
-      },
-      "packageZipAssetId": 903439610,
-      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
-      "repoRef": "v0.18.0",
-      "size": 1136368,
-      "stars": 1,
-      "updated": "2026-12-18T23:04:37Z",
-      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
     },
     {
       "created": "2026-12-18T16:07:19Z",
@@ -6080,57 +6080,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-15T09:20:05Z",
-      "installSize": 2387795,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
-          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Lite",
-          "zh-CN": "思源语音 Lite"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes-lite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951145,
-      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
-      "repoRef": "v0.9.3",
-      "size": 1456162,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
-    },
-    {
       "created": "2026-11-14T15:22:56Z",
       "installSize": 323856471,
       "openIssues": 0,
@@ -6180,6 +6129,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes@5226295"
+    },
+    {
+      "created": "2026-11-15T09:20:05Z",
+      "installSize": 2387795,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
+          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Lite",
+          "zh-CN": "思源语音 Lite"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes-lite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951145,
+      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
+      "repoRef": "v0.9.3",
+      "size": 1456162,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
     },
     {
       "created": "2026-07-23T03:18:14Z",
