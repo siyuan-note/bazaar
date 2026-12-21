@@ -1,6 +1,72 @@
 {
   "repos": [
     {
+      "created": "2026-12-18T06:44:49Z",
+      "installSize": 1286190,
+      "openIssues": 0,
+      "package": {
+        "author": "Pan Teng",
+        "backends": [
+          "darwin",
+          "windows",
+          "linux",
+          "docker"
+        ],
+        "description": {
+          "default": "Toggle sidebars, follow the outline of a long note and see which notes cite a passage.",
+          "zh-CN": "Two Toolbox ｜2号工具箱是一个各种实用小功能集合的插件，可以自由开关，什么功能适合自己就开启什么功能。"
+        },
+        "displayName": {
+          "default": "Two Toolbox",
+          "zh-CN": "Two Toolbox ｜2号工具箱"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "工具箱",
+          "文档树",
+          "标题排版",
+          "自动缩进",
+          "五级目录图标",
+          "侧栏",
+          "侧边栏",
+          "快捷键",
+          "大纲",
+          "反链",
+          "反向链接",
+          "标题",
+          "缩进",
+          "渐变标题",
+          "层级线",
+          "TwoSAK",
+          "sidebar",
+          "backlinks",
+          "outline",
+          "indentation",
+          "document tree"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-twosak",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/iPanTeng/siyuan-twosak",
+        "version": "0.1.20"
+      },
+      "packageZipAssetId": 914881183,
+      "packageZipSha256": "3cecae87ae6db7bc83a5a31a378f860c897ab7bbe1509985eadaf515eea313bd",
+      "repoRef": "v0.1.20",
+      "size": 1159775,
+      "stars": 0,
+      "updated": "2026-12-21T08:48:50Z",
+      "url": "iPanTeng/siyuan-twosak@3cecae8"
+    },
+    {
       "created": "2026-12-18T06:41:26Z",
       "installSize": 769913,
       "openIssues": 0,
@@ -2138,72 +2204,6 @@
       "stars": 0,
       "updated": "2026-12-19T07:52:41Z",
       "url": "gongpz/siyuan-plugin-light-share@69d3b9a"
-    },
-    {
-      "created": "2026-12-18T06:44:49Z",
-      "installSize": 1262634,
-      "openIssues": 0,
-      "package": {
-        "author": "Pan Teng",
-        "backends": [
-          "darwin",
-          "windows",
-          "linux",
-          "docker"
-        ],
-        "description": {
-          "default": "Toggle sidebars, follow the outline of a long note and see which notes cite a passage.",
-          "zh-CN": "Two Toolbox ｜2号工具箱是一个各种实用小功能集合的插件，可以自由开关，什么功能适合自己就开启什么功能。"
-        },
-        "displayName": {
-          "default": "Two Toolbox",
-          "zh-CN": "Two Toolbox ｜2号工具箱"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "工具箱",
-          "文档树",
-          "标题排版",
-          "自动缩进",
-          "五级目录图标",
-          "侧栏",
-          "侧边栏",
-          "快捷键",
-          "大纲",
-          "反链",
-          "反向链接",
-          "标题",
-          "缩进",
-          "渐变标题",
-          "层级线",
-          "TwoSAK",
-          "sidebar",
-          "backlinks",
-          "outline",
-          "indentation",
-          "document tree"
-        ],
-        "minAppVersion": "3.9.0",
-        "name": "siyuan-twosak",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/iPanTeng/siyuan-twosak",
-        "version": "0.1.15"
-      },
-      "packageZipAssetId": 904931353,
-      "packageZipSha256": "3e78b76a18a0c2b68d50384fb1f5292d2d919cb626fafc029c511266c0e21c52",
-      "repoRef": "v0.1.15",
-      "size": 1152965,
-      "stars": 0,
-      "updated": "2026-12-19T07:35:59Z",
-      "url": "iPanTeng/siyuan-twosak@3e78b76"
     },
     {
       "created": "2026-07-29T13:21:43Z",
@@ -6080,57 +6080,6 @@
       "url": "XinJZhou/siyuan-quick-notes@487395c"
     },
     {
-      "created": "2026-11-15T09:20:05Z",
-      "installSize": 2387795,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
-          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Lite",
-          "zh-CN": "思源语音 Lite"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes-lite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951145,
-      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
-      "repoRef": "v0.9.3",
-      "size": 1456162,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
-    },
-    {
       "created": "2026-11-14T15:22:56Z",
       "installSize": 323856471,
       "openIssues": 0,
@@ -6180,6 +6129,57 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes@5226295"
+    },
+    {
+      "created": "2026-11-15T09:20:05Z",
+      "installSize": 2387795,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record your microphone and system audio together. Import subtitles, label speakers on the waveform, hide their lines or loop a passage. Lite includes no speech models.",
+          "zh-CN": "Lite 可同时录制麦克风和系统声音，支持导入字幕、手动标注发言人。点波形切换发言人，右键点姓名隐藏此人的字幕，选中一段就能复读。安装包不含识别模型。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Lite",
+          "zh-CN": "思源语音 Lite"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes-lite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 869951145,
+      "packageZipSha256": "7957bfd6fa07b63942170562ff5c2ded8abef5eae170976acf460589039c588e",
+      "repoRef": "v0.9.3",
+      "size": 1456162,
+      "stars": 0,
+      "updated": "2026-12-12T12:00:19Z",
+      "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
     },
     {
       "created": "2026-07-23T03:18:14Z",
