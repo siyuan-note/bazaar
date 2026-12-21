@@ -1,6 +1,110 @@
 {
   "repos": [
     {
+      "created": "2023-06-15T02:07:15Z",
+      "installSize": 6702862,
+      "openIssues": 60,
+      "package": {
+        "author": "terwer",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker",
+          "android",
+          "ios",
+          "harmony"
+        ],
+        "description": {
+          "default": "Your favorite PicGo image bed is still available in Siyuan Notes, wuhu~",
+          "zh_CN": "您喜爱的 PicGo 图床，在思源笔记依然可用，没想到吧~"
+        },
+        "displayName": {
+          "default": "PicGo picbed",
+          "zh_CN": "PicGo图床"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "funding": {
+          "custom": [
+            "https://afdian.net/a/terwer"
+          ]
+        },
+        "icon": "icon.png",
+        "minAppVersion": "2.9.0",
+        "name": "siyuan-plugin-picgo",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/terwer/siyuan-plugin-picgo",
+        "version": "3.4.0"
+      },
+      "packageZipAssetId": 916628018,
+      "packageZipSha256": "5fad68df1a80bed9224a28fd6c3046ba8bdfd87032a81a5491ab0e4e8581142e",
+      "repoRef": "siyuan-plugin-picgo-v3.4.0",
+      "size": 6669814,
+      "stars": 40,
+      "updated": "2026-12-21T15:54:06Z",
+      "url": "terwer/siyuan-plugin-picgo@5fad68d"
+    },
+    {
+      "created": "2026-07-20T12:27:16Z",
+      "installSize": 100648,
+      "openIssues": 0,
+      "package": {
+        "author": "zhuxiucai",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Refresh date prefixes from content edits, with persistent notebook/directory scope rules and preview confirmation.",
+          "zh_CN": "按正文更新时间刷新日期前缀，支持持久化笔记本与目录范围过滤及预览确认。"
+        },
+        "displayName": {
+          "default": "Date Prefix Refresh",
+          "zh_CN": "日期前缀刷新"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "date",
+          "prefix",
+          "rename",
+          "updated",
+          "preview",
+          "日期",
+          "前缀",
+          "重命名",
+          "预览"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuandateprefix",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/zhuxiucai/siyuandateprefix",
+        "version": "0.3.1"
+      },
+      "packageZipAssetId": 916550075,
+      "packageZipSha256": "48a8cbef30508f1cb9d8c17783a807bbd890e979e1c3d1346c27efa959e9defa",
+      "repoRef": "v0.3.1",
+      "size": 57084,
+      "stars": 0,
+      "updated": "2026-12-21T15:37:03Z",
+      "url": "zhuxiucai/siyuandateprefix@48a8cbe"
+    },
+    {
       "created": "2026-08-11T04:14:37Z",
       "installSize": 1570142,
       "openIssues": 1,
@@ -362,56 +466,6 @@
       "stars": 0,
       "updated": "2026-12-21T13:43:56Z",
       "url": "xiaolv-suite/siyuan-glean@55be777"
-    },
-    {
-      "created": "2026-07-20T12:27:16Z",
-      "installSize": 99320,
-      "openIssues": 0,
-      "package": {
-        "author": "zhuxiucai",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Refresh date prefixes from content edits, with persistent notebook/directory scope rules and preview confirmation.",
-          "zh_CN": "按正文更新时间刷新日期前缀，支持持久化笔记本与目录范围过滤及预览确认。"
-        },
-        "displayName": {
-          "default": "Date Prefix Refresh",
-          "zh_CN": "日期前缀刷新"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "date",
-          "prefix",
-          "rename",
-          "updated",
-          "preview",
-          "日期",
-          "前缀",
-          "重命名",
-          "预览"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuandateprefix",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/zhuxiucai/siyuandateprefix",
-        "version": "0.3.0"
-      },
-      "packageZipAssetId": 916061898,
-      "packageZipSha256": "e264e5c7d2d7135080c14da36dbfe6d70ce9b6d5d7f92e086d3955167a89dcfa",
-      "repoRef": "v0.3.0",
-      "size": 56810,
-      "stars": 0,
-      "updated": "2026-12-21T13:43:42Z",
-      "url": "zhuxiucai/siyuandateprefix@e264e5c"
     },
     {
       "created": "2026-09-16T16:58:03Z",
@@ -7084,60 +7138,6 @@
       "stars": 0,
       "updated": "2026-12-09T16:53:44Z",
       "url": "Ouaaye/siyuan-auto-directory@0c8eb79"
-    },
-    {
-      "created": "2023-06-15T02:07:15Z",
-      "installSize": 5999103,
-      "openIssues": 60,
-      "package": {
-        "author": "terwer",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "Your favorite PicGo image bed is still available in Siyuan Notes, wuhu~",
-          "zh_CN": "您喜爱的 PicGo 图床，在思源笔记依然可用，没想到吧~"
-        },
-        "displayName": {
-          "default": "PicGo picbed",
-          "zh_CN": "PicGo图床"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "funding": {
-          "custom": [
-            "https://afdian.net/a/terwer"
-          ]
-        },
-        "icon": "icon.png",
-        "minAppVersion": "2.9.0",
-        "name": "siyuan-plugin-picgo",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/terwer/siyuan-plugin-picgo",
-        "version": "3.3.0"
-      },
-      "packageZipAssetId": 855857196,
-      "packageZipSha256": "8bf2394d3ca5a76348a1df5498c25a39f5b35766cef682741a6ab1e5b00593ea",
-      "repoRef": "siyuan-plugin-picgo-v3.3.0",
-      "size": 5965841,
-      "stars": 40,
-      "updated": "2026-12-09T14:57:27Z",
-      "url": "terwer/siyuan-plugin-picgo@8bf2394"
     },
     {
       "created": "2026-11-25T08:42:52Z",
