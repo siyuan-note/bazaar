@@ -11,7 +11,7 @@ runs:
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
-        ENABLED: ${{ vars.AUTOMERGE_ENABLED }}
+        ENABLED: ${{ env.AUTOMERGE_ENABLED }}
       run: |
         set -euo pipefail
         # 只做否定筛选，不能用 ci-passed 代替意图，也不能放行任何 PR。

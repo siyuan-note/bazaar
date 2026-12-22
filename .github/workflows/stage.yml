@@ -117,6 +117,8 @@ jobs:
         id: candidates
         if: github.repository == 'siyuan-note/bazaar' && github.ref == 'refs/heads/main'
         uses: ./.github/actions/merge-candidates
+        env:
+          AUTOMERGE_ENABLED: ${{ vars.AUTOMERGE_ENABLED }}
 
   # 显式 dispatch，不依赖机器人触发的 Stage 再产生 workflow_run。
   # 仅有潜在候选时启动。调度权限不授予构建任务；没有新合并时 Automerge 不会再唤醒 Stage。
