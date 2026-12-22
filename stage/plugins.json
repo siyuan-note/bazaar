@@ -1,53 +1,97 @@
 {
   "repos": [
     {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 147897,
+      "created": "2026-12-22T11:53:34Z",
+      "installSize": 84331,
       "openIssues": 0,
       "package": {
-        "author": "enneaa",
+        "author": "Berry-147",
         "backends": [
           "all"
         ],
         "description": {
-          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
-          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
+          "default": "Read-only Shiki syntax highlighting for SiYuan code blocks, styled with VS Code Light+ / Dark+ themes.",
+          "zh-CN": "为思源代码块提供 Shiki 只读语法高亮，使用 VS Code Light+ / Dark+ 配色并自动适配明暗主题。",
+          "zh_CN": "为思源代码块提供 Shiki 只读语法高亮，使用 VS Code Light+ / Dark+ 配色并自动适配明暗主题。"
         },
         "displayName": {
-          "default": "Kosync",
-          "zh_CN": "书籍标注同步"
+          "default": "Shiki Code Preview",
+          "zh-CN": "Shiki 代码块预览",
+          "zh_CN": "Shiki 代码块预览"
         },
         "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
+          "desktop"
         ],
-        "icon": "icon.png",
+        "icon": "",
         "keywords": [
-          "koreader",
-          "webdav",
-          "highlights",
-          "reading",
-          "kosync"
+          "代码块",
+          "语法高亮",
+          "Shiki",
+          "VS Code",
+          "code block",
+          "syntax highlighting"
         ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-plugin-koreader-sync",
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-shiki-code-preview",
         "preview": "",
         "readme": {
           "default": "README.md"
         },
-        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
-        "version": "0.11.24"
+        "url": "https://github.com/Berry-147/siyuan_plugin",
+        "version": "0.1.5"
       },
-      "packageZipAssetId": 920806047,
-      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
-      "repoRef": "0.11.24",
-      "size": 37017,
+      "packageZipAssetId": 921251058,
+      "packageZipSha256": "576c6baf8723363cb622e5cc4dbf6cbdfb5c91382a0ebc105fd1d6b578d4d218",
+      "repoRef": "v0.1.5",
+      "size": 18464,
+      "stars": 0,
+      "updated": "2026-12-22T11:53:34Z",
+      "url": "Berry-147/siyuan_plugin@576c6ba"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 640864,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
+          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
+        },
+        "displayName": {
+          "default": "Jiumu Reader",
+          "zh_CN": "九木阅读"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "rss",
+          "atom",
+          "feed",
+          "reader",
+          "news"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "rss-reader",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/rss-reader",
+        "version": "0.11.15"
+      },
+      "packageZipAssetId": 920805422,
+      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
+      "repoRef": "0.11.15",
+      "size": 177940,
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
+      "url": "enneaa/rss-reader@a31a9ad"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -106,48 +150,52 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 640864,
+      "installSize": 147897,
       "openIssues": 0,
       "package": {
         "author": "enneaa",
+        "backends": [
+          "all"
+        ],
         "description": {
-          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
-          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
+          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
+          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
         },
         "displayName": {
-          "default": "Jiumu Reader",
-          "zh_CN": "九木阅读"
+          "default": "Kosync",
+          "zh_CN": "书籍标注同步"
         },
         "frontends": [
           "desktop",
-          "mobile",
+          "desktop-window",
           "browser-desktop",
+          "mobile",
           "browser-mobile"
         ],
         "icon": "icon.png",
         "keywords": [
-          "rss",
-          "atom",
-          "feed",
-          "reader",
-          "news"
+          "koreader",
+          "webdav",
+          "highlights",
+          "reading",
+          "kosync"
         ],
-        "minAppVersion": "3.8.0",
-        "name": "rss-reader",
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-plugin-koreader-sync",
         "preview": "",
         "readme": {
           "default": "README.md"
         },
-        "url": "https://github.com/enneaa/rss-reader",
-        "version": "0.11.15"
+        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
+        "version": "0.11.24"
       },
-      "packageZipAssetId": 920805422,
-      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
-      "repoRef": "0.11.15",
-      "size": 177940,
+      "packageZipAssetId": 920806047,
+      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
+      "repoRef": "0.11.24",
+      "size": 37017,
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/rss-reader@a31a9ad"
+      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -3656,6 +3704,52 @@
       "url": "IAliceBobI/sy-tomato-plugin@cf05885"
     },
     {
+      "created": "2026-11-06T10:54:51Z",
+      "installSize": 3222379,
+      "openIssues": 3,
+      "package": {
+        "author": "jiangeeeeee",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "android",
+          "ios",
+          "harmony"
+        ],
+        "description": {
+          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
+          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
+        },
+        "displayName": {
+          "default": "源生笔迹"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-native-handwriting",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
+        "version": "0.18.0"
+      },
+      "packageZipAssetId": 903439610,
+      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
+      "repoRef": "v0.18.0",
+      "size": 1136368,
+      "stars": 1,
+      "updated": "2026-12-18T23:04:37Z",
+      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
+    },
+    {
       "created": "2026-12-14T16:25:46Z",
       "installSize": 5618139,
       "openIssues": 0,
@@ -3708,52 +3802,6 @@
       "stars": 0,
       "updated": "2026-12-18T23:04:37Z",
       "url": "jiangeeeeee/siyuan-native-workspace@feeb78e"
-    },
-    {
-      "created": "2026-11-06T10:54:51Z",
-      "installSize": 3222379,
-      "openIssues": 3,
-      "package": {
-        "author": "jiangeeeeee",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
-          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
-        },
-        "displayName": {
-          "default": "源生笔迹"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-native-handwriting",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
-        "version": "0.18.0"
-      },
-      "packageZipAssetId": 903439610,
-      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
-      "repoRef": "v0.18.0",
-      "size": 1136368,
-      "stars": 1,
-      "updated": "2026-12-18T23:04:37Z",
-      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
     },
     {
       "created": "2026-12-18T16:07:19Z",
