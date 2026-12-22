@@ -1,6 +1,100 @@
 {
   "repos": [
     {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 325815255,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Organize imported audio by category, search previous imports and jump to the original note. Record, transcribe locally, identify speakers and replay a passage.",
+          "zh-CN": "导入录音时就能分好类。下次搜文件名，点一下就回到原笔记。还可以录下麦克风和电脑里的声音，在本地转写、区分发言人，选中一句反复听。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.4"
+      },
+      "packageZipAssetId": 920068579,
+      "packageZipSha256": "12f47f0a019d1520105920731ad6fdb5aff26bc24a980a89942bceeedd890cef",
+      "repoRef": "v0.9.4",
+      "size": 216257199,
+      "stars": 1,
+      "updated": "2026-12-22T06:53:48Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@12f47f0"
+    },
+    {
+      "created": "2026-02-14T13:03:43Z",
+      "installSize": 1252689,
+      "openIssues": 0,
+      "package": {
+        "author": "lk251066",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Ask about selected blocks and edit notes in SiYuan Desktop with Codex CLI.",
+          "zh_CN": "在思源桌面端用 Codex CLI 引用笔记块、提问和查看修改差异。"
+        },
+        "displayName": {
+          "default": "Codex"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "Codex",
+          "MCP",
+          "AI"
+        ],
+        "minAppVersion": "3.0.12",
+        "name": "siyuan-copilot-codex",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README_en_US.md",
+          "zh_CN": "README.md"
+        },
+        "url": "https://github.com/lk251066/siyuan-copilot-codex",
+        "version": "1.6.39"
+      },
+      "packageZipAssetId": 920022399,
+      "packageZipSha256": "0075599523814e3ac470c658c24c144bdf4174f9274489b280436f382ee0f236",
+      "repoRef": "v1.6.39",
+      "size": 334268,
+      "stars": 4,
+      "updated": "2026-12-22T06:40:00Z",
+      "url": "lk251066/siyuan-copilot-codex@0075599"
+    },
+    {
       "created": "2023-05-28T00:06:30Z",
       "installSize": 1380048,
       "openIssues": 0,
@@ -2867,52 +2961,6 @@
       "url": "IAliceBobI/sy-tomato-plugin@cf05885"
     },
     {
-      "created": "2026-11-06T10:54:51Z",
-      "installSize": 3222379,
-      "openIssues": 3,
-      "package": {
-        "author": "jiangeeeeee",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
-          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
-        },
-        "displayName": {
-          "default": "源生笔迹"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-native-handwriting",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
-        "version": "0.18.0"
-      },
-      "packageZipAssetId": 903439610,
-      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
-      "repoRef": "v0.18.0",
-      "size": 1136368,
-      "stars": 1,
-      "updated": "2026-12-18T23:04:37Z",
-      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
-    },
-    {
       "created": "2026-12-14T16:25:46Z",
       "installSize": 5618139,
       "openIssues": 0,
@@ -2965,6 +3013,52 @@
       "stars": 0,
       "updated": "2026-12-18T23:04:37Z",
       "url": "jiangeeeeee/siyuan-native-workspace@feeb78e"
+    },
+    {
+      "created": "2026-11-06T10:54:51Z",
+      "installSize": 3222379,
+      "openIssues": 3,
+      "package": {
+        "author": "jiangeeeeee",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "android",
+          "ios",
+          "harmony"
+        ],
+        "description": {
+          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
+          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
+        },
+        "displayName": {
+          "default": "源生笔迹"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-native-handwriting",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
+        "version": "0.18.0"
+      },
+      "packageZipAssetId": 903439610,
+      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
+      "repoRef": "v0.18.0",
+      "size": 1136368,
+      "stars": 1,
+      "updated": "2026-12-18T23:04:37Z",
+      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
     },
     {
       "created": "2026-12-18T16:07:19Z",
@@ -6502,57 +6596,6 @@
       "stars": 0,
       "updated": "2026-12-12T12:00:19Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@7957bfd"
-    },
-    {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 323856471,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record your microphone and system audio together. Full transcribes speech and identifies speakers offline. Change speakers on the waveform, hide their lines or loop a passage.",
-          "zh-CN": "Full 可同时录制麦克风和系统声音，在本地转写并识别发言人。点波形切换发言人，右键点姓名隐藏此人的转写，选中一段就能复读。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 869951505,
-      "packageZipSha256": "52262953d5733181a7d687a170a6b229c54c9e9f4d80cdb078efd79fbd98a3d2",
-      "repoRef": "v0.9.3",
-      "size": 214339303,
-      "stars": 0,
-      "updated": "2026-12-12T12:00:19Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@5226295"
     },
     {
       "created": "2026-07-23T03:18:14Z",
@@ -29042,42 +29085,6 @@
       "stars": 0,
       "updated": "2026-02-21T14:08:52Z",
       "url": "c00llin/siyuan-todoist-sync@500aed4"
-    },
-    {
-      "created": "2026-02-14T13:03:43Z",
-      "installSize": 1106703,
-      "openIssues": 1,
-      "package": {
-        "author": "lk251066",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Personal-use Codex plugin. Updated when possible.",
-          "zh_CN": "个人自用 Codex 插件，随缘更新。"
-        },
-        "displayName": {
-          "default": "Codex"
-        },
-        "frontends": [
-          "all"
-        ],
-        "minAppVersion": "3.0.12",
-        "name": "siyuan-copilot-codex",
-        "readme": {
-          "default": "README_en_US.md",
-          "zh_CN": "README.md"
-        },
-        "url": "https://github.com/lk251066/siyuan-copilot-codex",
-        "version": "1.6.37"
-      },
-      "packageZipAssetId": 356622296,
-      "packageZipSha256": "6b3a0949543162cad56a165c61073dc553a16143f8cca0d7bb8dcfbf1af40c49",
-      "repoRef": "v1.6.37",
-      "size": 290222,
-      "stars": 2,
-      "updated": "2026-02-16T07:33:54Z",
-      "url": "lk251066/siyuan-copilot-codex@6b3a094"
     },
     {
       "created": "2026-02-13T06:19:49Z",
