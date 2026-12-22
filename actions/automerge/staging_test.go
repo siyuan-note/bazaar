@@ -11,8 +11,11 @@
 package main
 
 import (
+	"fmt"
 	"maps"
+	"slices"
 	"testing"
+	"time"
 
 	"github.com/siyuan-note/bazaar/actions/util"
 	"github.com/siyuan-note/bazaar/rules"
@@ -52,5 +55,71 @@ func TestOccupiedPackageNamesNilInputs(t *testing.T) {
 
 	if got := occupiedPackageNames(nil, nil); len(got) != 0 {
 		t.Fatalf("occupied=%v, want empty", got)
+	}
+}
+
+func TestBatchAddsBeforeStage(t *testing.T) {
+	t.Parallel()
+
+	lists := testLists(t, map[string][]string{"plugin": {"alice/existing"}})
+	staged := map[rules.PackageType]map[string]util.StagedRepoEntry{
+		rules.TypePlugin: {"alice/existing": {RepoPath: "alice/existing", PackageName: "live"}},
+	}
+	added := batchAdditions{}
+	root := t.TempDir() // 本轮自己的新增不应触发任何 git 历史查询。
+	// Stage 在整批结束后才运行，循环内只有 main 列表和本轮保留的名字在变。
+	for i := range maxMergesPerActor {
+		intent := addIntent(fmt.Sprintf("Alice/repo-%d", i), fmt.Sprintf("Pkg-%d", i))
+		occupied := occupiedPackageNames(lists, staged)
+		added.reserveNames(lists, occupied)
+		pending, err := stagingInFlight(t.Context(), root, lists, staged, added, time.Now())
+		if err != nil || len(pending) != 0 {
+			t.Fatalf("add %d blocked by own batch: pending=%v err=%v", i, pending, err)
+		}
+		if ok, reason := decide(intent, testPR(100, "alice", testHeadSHA), lists, occupied, decideOptions{}); !ok {
+			t.Fatalf("add %d rejected: %s", i, reason)
+		}
+		lists.repos[rules.TypePlugin] = append(lists.repos[rules.TypePlugin], intent.Entries[0].Repo)
+		added.recordPush(intent)
+	}
+	occupied := occupiedPackageNames(lists, staged)
+	added.reserveNames(lists, occupied)
+	for _, name := range []string{"LIVE", "pkg-0", "PKG-9"} {
+		ok, reason := decide(addIntent("alice/other", name), testPR(100, "alice", testHeadSHA), lists, occupied, decideOptions{})
+		if ok || reason != reasonAddNameOccupied {
+			t.Fatalf("name %s must be reserved, got %v %s", name, ok, reason)
+		}
+	}
+	if pending := pendingStagedRepos(lists, staged, nil); len(pending) != maxMergesPerActor {
+		t.Fatalf("next run must not inherit exemptions: %v", pending)
+	}
+}
+
+func TestBatchDoesNotExemptOtherChanges(t *testing.T) {
+	t.Parallel()
+
+	root, _ := initGitRepo(t, map[string]string{"plugins.txt": "alice/first\nalice/external\n"})
+	lists := testLists(t, map[string][]string{"plugin": {"alice/first", "alice/external"}})
+	staged := map[rules.PackageType]map[string]util.StagedRepoEntry{}
+	added := batchAdditions{}
+	added.recordPush(addIntent("Alice/First", "First"))
+	recent, err := stagingInFlight(t.Context(), root, lists, staged, added, time.Now())
+	if err != nil || !slices.Equal(recent, []string{"alice/external"}) {
+		t.Fatalf("external addition must block: recent=%v err=%v", recent, err)
+	}
+
+	otherType := testLists(t, map[string][]string{"theme": {"alice/first"}})
+	if pending := pendingStagedRepos(otherType, staged, added); !slices.Equal(pending, []string{"alice/first"}) {
+		t.Fatalf("exemption leaked to another type: %v", pending)
+	}
+	added.recordPush(delistIntent("alice/first"))
+	if len(added) != 0 {
+		t.Fatalf("delisted repo still reserved: %v", added)
+	}
+	added.recordPush(addIntent("alice/first", "First"))
+	occupied := map[string]struct{}{}
+	added.reserveNames(otherType, occupied)
+	if len(added) != 0 || len(occupied) != 0 {
+		t.Fatalf("external removal left stale entries: %v %v", added, occupied)
 	}
 }

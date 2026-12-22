@@ -58,7 +58,8 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 				return false
 			}
 			occupied = occupiedPackageNames(lists, staged)
-			recent, err := stagingInFlight(githubContext, s.root, lists, staged, time.Now())
+			s.added.reserveNames(lists, occupied)
+			recent, err := stagingInFlight(githubContext, s.root, lists, staged, s.added, time.Now())
 			if err != nil {
 				logger.Errorf("PR #%d: detect staging window failed: %s", number, err)
 				return false
@@ -67,10 +68,6 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 				opts.stagingPending = true
 				logger.Infof("PR #%d: staging window open, pending repos: %v", number, recent)
 			}
-		}
-		// 本轮前面已合并但 Stage 尚未覆盖的名字也要算占用，否则同一批里的同名包会互相放行。
-		for name := range s.added {
-			occupied[name] = struct{}{}
 		}
 		deprecated, err := loadDeprecatedSet(s.root)
 		if err != nil {
@@ -136,11 +133,7 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 		}
 
 		s.perActor[actorKey]++
-		for _, entry := range intent.Entries {
-			if entry.PackageName != "" {
-				s.added[strings.ToLower(entry.PackageName)] = struct{}{}
-			}
-		}
+		s.added.recordPush(intent)
 		logger.Infof("PR #%d: merged as %s (%s)", number, sha, verdict)
 		s.merged = true
 		s.finish(pr, intent, sha, verdict)

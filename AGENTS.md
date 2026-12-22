@@ -39,7 +39,7 @@
 
 两条额外限制的原因：
 
-- **Stage 窗口**：自动合并 push 后由 `workflow_dispatch` 唤醒 Stage，索引需要几分钟才更新。这段时间 `stage/*.json` 的 `package.name` 占用集是滞后的，允许新增会放过同名包的并发。因此只要列表里有 6 小时内加入、尚未入库的仓库，就暂缓新增。长期 Stage 失败的仓库加入时间已远早于窗口，不会永久阻塞
+- **Stage 窗口**：列表里有 6 小时内加入、尚未入库的仓库时，暂缓新增，避免索引滞后放过同名包。仅豁免本轮已成功推送且已保留包名的同类型同仓库；每次对齐 main 后检查实际列表，合并判断同时使用索引和本轮保留的包名。未推送的候选、其他来源的新增和前一轮的新增都不享有豁免
 - **已弃用包的下架**：`deprecated.json` 由维护者维护，自动合并不碰该文件；直接下架会留下指向不存在源包的过期条目，所以转人工处理
 
 **永远不会自动合并**：首次上架的 owner、组织型 owner（提交者是成员，登录名 ≠ 组织名，如 `TCOTC/`）、更换维护者、`deprecated.json`、任何混改或带 Issue 的 PR。
@@ -54,14 +54,14 @@ Stage 侧有一条自愈不变式：增量与定时 heal 都把「列表」与�
 
 - 全局刹车：仓库 Variables 的 `AUTOMERGE_ENABLED`，非 `true` 时直接退出（默认关闭，首次上线前需显式开启）
 - 单个 PR 刹车：打 `manual-review` 或 `ci-skip`，或转为 draft
-- 每轮最多合并 5 个 PR，同一作者最多 3 个
+- 每轮最多合并 15 个 PR，同一作者最多 10 个；仅成功推送计数
 - 自动合并的 PR 会被打上 `Auto-merge` 标签：不经过 GitHub 的 merge，这类 PR 最终是 closed 而非 merged，标签是唯一的筛选依据
 - 合并内容可以在 PR 的审计评论里核对（判定原因、head SHA、写入的 commit SHA）
 - 撤销：对自动合并提交 `git revert`，或提交相反方向的 PR（新增对应下架，下架对应重新上架）
 
 审查请求：
 
-- 有自动合并意图的 PR：PR Check 不请求审查者（`actions/check/reviewer.go` 的 `automergeWillHandle`，要求 `AUTOMERGE_ENABLED` 为真且意图文件的 head 与 PR 一致）。`main` 上的 Stage 成功后，automerge 会用仍有效的意图重新判定（无需重跑 PR Check），每 30 分钟的定时任务仍兜底。此前转人工的 PR 若后来符合条件，也可重新参与判定；`manual-review` 标签仍会阻止自动合并
+- 有自动合并意图的 PR：PR Check 不请求审查者（`actions/check/reviewer.go` 的 `automergeWillHandle`，要求 `AUTOMERGE_ENABLED` 为真且意图文件的 head 与 PR 一致）。`main` 上的 Stage 构建成功后，单独的任务通过 `workflow_dispatch` 唤醒 automerge，用仍有效的意图重新判定（无需重跑 PR Check）。不再同时监听 Stage 的 `workflow_run`；没有新推送就不再触发 Stage，每 30 分钟的定时任务仍兜底。此前转人工的 PR 若后来符合条件，也可重新参与判定；`manual-review` 标签仍会阻止自动合并
 - 本可自动合并、但形态被拒的 PR（如包名已被占用、要动别人的 owner）：automerge 请求 `BAZAAR_REVIEWERS` 并留一条注明原因的评论，同一 head 只提示一次。评论会如实反映通知结果：没请求到任何人（名单为空、只有作者本人、API 失败）时改说「需人工审查（未能通知到人）」而不是「已转给维护者」
 - 其余 PR：仍由 PR Check 在检查通过后请求审查者
 - 不触发 PR Check 的 PR（改 `actions/`、工作流、文档等）：由 `pr-review.yml` 请求审查者（见下）

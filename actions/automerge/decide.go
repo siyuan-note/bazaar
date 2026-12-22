@@ -22,9 +22,9 @@ import (
 // 放在判定旁边而不是 main.go，因为这些数字是策略而非接线。
 const (
 	// maxCandidatesPerRun 单次运行最多合并的 PR 数，避免一次推送过多提交。
-	maxCandidatesPerRun = 5
+	maxCandidatesPerRun = 15
 	// maxMergesPerActor 同一作者单次运行最多合并的 PR 数，抑制批量下架。
-	maxMergesPerActor = 3
+	maxMergesPerActor = 10
 )
 
 // decideOptions 是判定所需的、来自 Stage 索引与弃用注册表的旁证。

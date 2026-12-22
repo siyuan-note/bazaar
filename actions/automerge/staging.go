@@ -27,14 +27,45 @@ const (
 	//
 	// 自动合并写 main 后会 dispatch Stage，正常几分钟内完成。这段时间里 stage/*.json 还是旧的，
 	// package.name 占用集也因此滞后：同名的另一个 add PR 若在此窗口内合并，索引里会出现两个同名包。
-	// 因此在窗口内拒绝 add，等 Stage 写完再放行。
+	// 因此在窗口内拒绝 add；本轮已成功推送且已保留包名的仓库除外。
 	//
 	// 之所以要限定时长而不是永久拒绝：某个仓库若因 Release 损坏长期 Stage 失败，它一直是
 	// 「在列表里但不在索引里」，永久拒绝会让所有 add 都被它阻塞。
 	stagingWindow = 6 * time.Hour
 	// stagingPendingMaxChecks 限制逐仓查 git 历史的次数，避免异常状态下刷历史。
-	stagingPendingMaxChecks = 10
+	stagingPendingMaxChecks = 2 * maxCandidatesPerRun
 )
+
+type batchRepo struct {
+	typ  rules.PackageType
+	repo string // 小写 owner/repo
+}
+
+// batchAdditions 只记录本轮已成功推送的新增包，不能用候选意图提前豁免 Stage 窗口。
+type batchAdditions map[batchRepo]string
+
+func (added batchAdditions) recordPush(intent *util.MergeIntent) {
+	for _, e := range intent.Entries {
+		typ, _ := rules.ParsePackageType(e.Type) // 已由 decide 校验
+		key := batchRepo{typ, strings.ToLower(e.Repo)}
+		if intent.Kind == util.MergeIntentAddKind {
+			added[key] = strings.ToLower(e.PackageName)
+		} else {
+			delete(added, key)
+		}
+	}
+}
+
+// 每次对齐 main 后重新核对；外部下架的仓库不能继续占名或享有本轮豁免。
+func (added batchAdditions) reserveNames(lists *listSnapshot, occupied map[string]struct{}) {
+	for key, name := range added {
+		if !lists.hasRepo(key.typ, key.repo) {
+			delete(added, key)
+			continue
+		}
+		occupied[name] = struct{}{}
+	}
+}
 
 // loadStagedRepos 读取五个 stage/*.json，返回每个类型已入库的仓库（键为小写）。
 func loadStagedRepos(root string) (map[rules.PackageType]map[string]util.StagedRepoEntry, error) {
@@ -85,9 +116,8 @@ func loadDeprecatedSet(root string) (map[string]struct{}, error) {
 	return set, nil
 }
 
-// pendingStagedRepos 返回「已在列表中、但索引里还没有」的仓库（owner/repo）。
-// 正常情况下为空；非空表示 Stage 尚未跑完或某个仓库持续 Stage 失败。
-func pendingStagedRepos(lists *listSnapshot, staged map[rules.PackageType]map[string]util.StagedRepoEntry) []string {
+// pendingStagedRepos 返回尚未入库且本轮也没有保留包名的仓库。
+func pendingStagedRepos(lists *listSnapshot, staged map[rules.PackageType]map[string]util.StagedRepoEntry, added batchAdditions) []string {
 	if lists == nil || staged == nil {
 		return nil
 	}
@@ -95,7 +125,8 @@ func pendingStagedRepos(lists *listSnapshot, staged map[rules.PackageType]map[st
 	for typ, repos := range lists.repos {
 		entries := staged[typ]
 		for _, repo := range repos {
-			if _, ok := entries[strings.ToLower(repo)]; !ok {
+			key := strings.ToLower(repo)
+			if _, ok := entries[key]; !ok && added[batchRepo{typ, key}] == "" {
 				pending = append(pending, repo)
 			}
 		}
@@ -127,8 +158,8 @@ func recentlyStaged(ctx context.Context, root, repoPath string, listFile string,
 //
 // 只在确实存在待入库仓库、且其中至少一个是在 window 内加入时返回 true。
 // 长期 Stage 失败的仓库加入时间已远早于窗口，不会阻塞新的自动合并。
-func stagingInFlight(ctx context.Context, root string, lists *listSnapshot, staged map[rules.PackageType]map[string]util.StagedRepoEntry, now time.Time) ([]string, error) {
-	pending := pendingStagedRepos(lists, staged)
+func stagingInFlight(ctx context.Context, root string, lists *listSnapshot, staged map[rules.PackageType]map[string]util.StagedRepoEntry, added batchAdditions, now time.Time) ([]string, error) {
+	pending := pendingStagedRepos(lists, staged, added)
 	if len(pending) == 0 {
 		return nil, nil
 	}

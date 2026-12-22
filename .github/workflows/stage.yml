@@ -107,3 +107,18 @@ jobs:
       - name: Index bazaar and report hash
         if: steps.commit_push.outputs.had_changes == 'true'
         run: go run ./actions/index
+
+  # 显式 dispatch，不依赖机器人触发的 Stage 再产生 workflow_run。
+  # 单独授予调度权限，不向构建任务增加权限。没有新合并时 Automerge 不会再唤醒 Stage。
+  retry-automerge:
+    needs: build
+    if: github.repository == 'siyuan-note/bazaar' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Recheck pending merge intents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run automerge.yml --repo "$GITHUB_REPOSITORY" --ref main -f dry_run=false

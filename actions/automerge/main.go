@@ -61,8 +61,8 @@ type session struct {
 	repo     string
 	root     string
 	dryRun   bool
-	added    map[string]struct{} // 本轮已写入索引的 package.name（小写）
-	perActor map[string]int      // 小写登录名 → 本轮合并数
+	added    batchAdditions
+	perActor map[string]int // 小写登录名 → 本轮合并数
 	// baseMain 是本轮第一次推送前的 main；合并成批后用它作一次增量的基线。
 	baseMain string
 	// merged 记录本轮是否有提交写入 main，决定要不要唤醒 Stage。
@@ -114,7 +114,7 @@ func main() {
 		repo:     repo,
 		root:     BAZAAR_ROOT_PATH,
 		dryRun:   *dryRun,
-		added:    map[string]struct{}{},
+		added:    batchAdditions{},
 		perActor: map[string]int{},
 	}
 	// 记下本轮开跑时的 main：即使途中被人推进，也只会让增量范围变大（多查几个仓），不会漏。
