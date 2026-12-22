@@ -61,7 +61,7 @@ Stage 侧有一条自愈不变式：增量与定时 heal 都把「列表」与�
 
 审查请求：
 
-- 会被自动合并的 PR：PR Check 不请求审查者（`actions/check/reviewer.go` 的 `automergeWillHandle`，要求 `AUTOMERGE_ENABLED` 为真且意图文件的 head 与 PR 一致）。automerge 每 30 分钟重试一次，直到合并、转人工或 head 变更
+- 有自动合并意图的 PR：PR Check 不请求审查者（`actions/check/reviewer.go` 的 `automergeWillHandle`，要求 `AUTOMERGE_ENABLED` 为真且意图文件的 head 与 PR 一致）。`main` 上的 Stage 成功后，automerge 会用仍有效的意图重新判定（无需重跑 PR Check），每 30 分钟的定时任务仍兜底。此前转人工的 PR 若后来符合条件，也可重新参与判定；`manual-review` 标签仍会阻止自动合并
 - 本可自动合并、但形态被拒的 PR（如包名已被占用、要动别人的 owner）：automerge 请求 `BAZAAR_REVIEWERS` 并留一条注明原因的评论，同一 head 只提示一次。评论会如实反映通知结果：没请求到任何人（名单为空、只有作者本人、API 失败）时改说「需人工审查（未能通知到人）」而不是「已转给维护者」
 - 其余 PR：仍由 PR Check 在检查通过后请求审查者
 - 不触发 PR Check 的 PR（改 `actions/`、工作流、文档等）：由 `pr-review.yml` 请求审查者（见下）
