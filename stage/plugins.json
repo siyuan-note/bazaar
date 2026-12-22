@@ -1,6 +1,185 @@
 {
   "repos": [
     {
+      "created": "2025-11-26T14:43:52Z",
+      "installSize": 17901380,
+      "openIssues": 1,
+      "package": {
+        "author": "mm-o",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "专业电子书阅读器，支持 EPUB/PDF/MOBI/TXT/在线小说；PDF 支持高亮、墨迹、形状、表单、印章、签名、图片、截图、搜索、打印、导出和回链，并提供标注笔记、划词闪卡、渐进阅读、词典、翻译、主题与书架管理",
+          "en_US": "Professional eBook reader for EPUB/PDF/MOBI/TXT/online novels. PDFs support highlights, ink, shapes, forms, stamps, signatures, images, screenshots, search, printing, export, and backlinks, with annotation notes, selection flashcards, incremental reading, dictionary, translation, themes, and bookshelf management."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiReader",
+          "zh_CN": "思阅-思源 EPUB/PDF 阅读器"
+        },
+        "frontends": [
+          "all"
+        ],
+        "funding": {
+          "custom": [
+            "https://745201.xyz/pay.jpg"
+          ]
+        },
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "阅读",
+          "reading",
+          "电子书",
+          "ebook",
+          "pdf",
+          "epub",
+          "mobi",
+          "txt",
+          "azw3",
+          "fb2",
+          "cbz",
+          "sireader",
+          "思阅",
+          "标注",
+          "annotation",
+          "笔记",
+          "note",
+          "书签",
+          "bookmark",
+          "闪卡",
+          "flashcard",
+          "渐进阅读",
+          "incremental reading",
+          "词典",
+          "dictionary",
+          "书源",
+          "book source",
+          "在线小说",
+          "online novel",
+          "主题",
+          "theme"
+        ],
+        "minAppVersion": "3.6.5",
+        "name": "siyuan-sireader",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/mm-o/siyuan-sireader",
+        "version": "3.2.15"
+      },
+      "packageZipAssetId": 922287558,
+      "packageZipSha256": "ecedb342dddb1c3cdafd0c9eaddf5e4810f146e7c94c89c525f7e95403aff271",
+      "repoRef": "v3.2.15",
+      "size": 6991499,
+      "stars": 35,
+      "updated": "2026-12-22T15:03:11Z",
+      "url": "mm-o/siyuan-sireader@ecedb34"
+    },
+    {
+      "created": "2026-09-01T03:37:49Z",
+      "installSize": 1030227,
+      "openIssues": 0,
+      "package": {
+        "author": "jqw",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Multi-tab CodeMirror code blocks for SiYuan with native code block conversion.",
+          "zh-CN": "基于 CodeMirror 6 的多 Tab 代码块，可与思源原生代码块双向转换。"
+        },
+        "displayName": {
+          "default": "Advanced Code",
+          "zh-CN": "Advanced Code 代码块"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "code",
+          "codemirror",
+          "代码块",
+          "multi-tab"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-advanced-code",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/getcodeQi/siyuan-plugin-advanced-code",
+        "version": "0.2.0"
+      },
+      "packageZipAssetId": 922085100,
+      "packageZipSha256": "38dbb80105bb7d1f5136eb3c652866839f1b7d1154f1444052c9059074f41d51",
+      "repoRef": "v0.2.0",
+      "size": 351090,
+      "stars": 0,
+      "updated": "2026-12-22T14:30:33Z",
+      "url": "getcodeQi/siyuan-plugin-advanced-code@38dbb80"
+    },
+    {
+      "created": "2026-11-02T01:20:16Z",
+      "installSize": 1402409,
+      "openIssues": 0,
+      "package": {
+        "author": "ccztao",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Mankeep — relationships, dated organization history, birthdays and notes in SiYuan: one person, one document, backed by a native database.",
+          "en_US": "Mankeep Contacts — manage contacts, relationships, dated organization history, birthdays, interactions and ledgers in SiYuan: one person, one document, backed by a native database.",
+          "zh_CN": "Mankeep：在思源笔记里管理联系人、关系、组织经历、生日与备注；一人一文档，原生数据库作主干。"
+        },
+        "displayName": {
+          "default": "Mankeep人脉",
+          "en_US": "Mankeep Contacts"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "Mankeep",
+          "人脉",
+          "联系人",
+          "通讯录",
+          "CRM",
+          "生日",
+          "关系"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-mankeep",
+        "preview": "preview.jpg",
+        "readme": {
+          "default": "README.md",
+          "en_US": "README.en.md"
+        },
+        "url": "https://github.com/ccztao/siyuan-mankeep",
+        "version": "1.1.8"
+      },
+      "packageZipAssetId": 922022905,
+      "packageZipSha256": "4ad1c5bfb98741ecba8e0777d7b3cf5d1c98f0c78b765142d45115517d6cda88",
+      "repoRef": "v1.1.8",
+      "size": 765351,
+      "stars": 3,
+      "updated": "2026-12-22T14:18:52Z",
+      "url": "ccztao/siyuan-mankeep@4ad1c5b"
+    },
+    {
       "created": "2026-11-20T14:15:32Z",
       "installSize": 2396451,
       "openIssues": 0,
@@ -274,51 +453,6 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 640864,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
-          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
-        },
-        "displayName": {
-          "default": "Jiumu Reader",
-          "zh_CN": "九木阅读"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "rss",
-          "atom",
-          "feed",
-          "reader",
-          "news"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "rss-reader",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/rss-reader",
-        "version": "0.11.15"
-      },
-      "packageZipAssetId": 920805422,
-      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
-      "repoRef": "0.11.15",
-      "size": 177940,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/rss-reader@a31a9ad"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
       "installSize": 147897,
       "openIssues": 0,
       "package": {
@@ -368,58 +502,48 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 147531,
+      "installSize": 640864,
       "openIssues": 0,
       "package": {
         "author": "enneaa",
-        "backends": [
-          "all"
-        ],
         "description": {
-          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
-          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
+          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
+          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
         },
-        "disabledInPublish": true,
         "displayName": {
-          "default": "Block Publish",
-          "zh-CN": "块发布"
+          "default": "Jiumu Reader",
+          "zh_CN": "九木阅读"
         },
         "frontends": [
           "desktop",
-          "desktop-window",
           "mobile",
           "browser-desktop",
           "browser-mobile"
         ],
         "icon": "icon.png",
         "keywords": [
-          "publish",
-          "post",
-          "share",
-          "weibo",
-          "jike",
-          "发布",
-          "微博",
-          "即刻",
-          "块",
-          "动态"
+          "rss",
+          "atom",
+          "feed",
+          "reader",
+          "news"
         ],
         "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-block-share",
+        "name": "rss-reader",
         "preview": "",
         "readme": {
           "default": "README.md"
         },
-        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
-        "version": "0.3.0"
+        "url": "https://github.com/enneaa/rss-reader",
+        "version": "0.11.15"
       },
-      "packageZipAssetId": 920805858,
-      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
-      "repoRef": "0.3.0",
-      "size": 45954,
+      "packageZipAssetId": 920805422,
+      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
+      "repoRef": "0.11.15",
+      "size": 177940,
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-block-share@5092a35"
+      "url": "enneaa/rss-reader@a31a9ad"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -475,6 +599,61 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 147531,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
+          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Block Publish",
+          "zh-CN": "块发布"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "publish",
+          "post",
+          "share",
+          "weibo",
+          "jike",
+          "发布",
+          "微博",
+          "即刻",
+          "块",
+          "动态"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-block-share",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
+        "version": "0.3.0"
+      },
+      "packageZipAssetId": 920805858,
+      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
+      "repoRef": "0.3.0",
+      "size": 45954,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:20Z",
@@ -1746,87 +1925,6 @@
       "url": "clovv-tinypanda/siyuan-plugin-document-explorer@9943bb1"
     },
     {
-      "created": "2025-11-26T14:43:52Z",
-      "installSize": 17901696,
-      "openIssues": 1,
-      "package": {
-        "author": "mm-o",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "专业电子书阅读器，支持 EPUB/PDF/MOBI/TXT/在线小说；PDF 支持高亮、墨迹、形状、表单、印章、签名、图片、截图、搜索、打印、导出和回链，并提供标注笔记、划词闪卡、渐进阅读、词典、翻译、主题与书架管理",
-          "en_US": "Professional eBook reader for EPUB/PDF/MOBI/TXT/online novels. PDFs support highlights, ink, shapes, forms, stamps, signatures, images, screenshots, search, printing, export, and backlinks, with annotation notes, selection flashcards, incremental reading, dictionary, translation, themes, and bookshelf management."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiReader",
-          "zh_CN": "思阅-思源 EPUB/PDF 阅读器"
-        },
-        "frontends": [
-          "all"
-        ],
-        "funding": {
-          "custom": [
-            "https://745201.xyz/pay.jpg"
-          ]
-        },
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "阅读",
-          "reading",
-          "电子书",
-          "ebook",
-          "pdf",
-          "epub",
-          "mobi",
-          "txt",
-          "azw3",
-          "fb2",
-          "cbz",
-          "sireader",
-          "思阅",
-          "标注",
-          "annotation",
-          "笔记",
-          "note",
-          "书签",
-          "bookmark",
-          "闪卡",
-          "flashcard",
-          "渐进阅读",
-          "incremental reading",
-          "词典",
-          "dictionary",
-          "书源",
-          "book source",
-          "在线小说",
-          "online novel",
-          "主题",
-          "theme"
-        ],
-        "minAppVersion": "3.6.5",
-        "name": "siyuan-sireader",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/mm-o/siyuan-sireader",
-        "version": "3.2.14"
-      },
-      "packageZipAssetId": 916808684,
-      "packageZipSha256": "e75263e416874c610c0ce1e1f60ff706823d83ba4c05f8269bb259ed4dd9e519",
-      "repoRef": "v3.2.14",
-      "size": 6990591,
-      "stars": 35,
-      "updated": "2026-12-21T16:34:40Z",
-      "url": "mm-o/siyuan-sireader@e75263e"
-    },
-    {
       "created": "2023-06-15T02:07:15Z",
       "installSize": 6702862,
       "openIssues": 60,
@@ -2171,59 +2269,6 @@
       "stars": 1,
       "updated": "2026-12-21T13:47:16Z",
       "url": "xiaolv-suite/siyuan-speed-switch@cece6a9"
-    },
-    {
-      "created": "2026-11-02T01:20:16Z",
-      "installSize": 1401041,
-      "openIssues": 0,
-      "package": {
-        "author": "ccztao",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Mankeep — relationships, dated organization history, birthdays and notes in SiYuan: one person, one document, backed by a native database.",
-          "en_US": "Mankeep Contacts — manage contacts, relationships, dated organization history, birthdays, interactions and ledgers in SiYuan: one person, one document, backed by a native database.",
-          "zh_CN": "Mankeep：在思源笔记里管理联系人、关系、组织经历、生日与备注；一人一文档，原生数据库作主干。"
-        },
-        "displayName": {
-          "default": "Mankeep人脉",
-          "en_US": "Mankeep Contacts"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "Mankeep",
-          "人脉",
-          "联系人",
-          "通讯录",
-          "CRM",
-          "生日",
-          "关系"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-mankeep",
-        "preview": "preview.jpg",
-        "readme": {
-          "default": "README.md",
-          "en_US": "README.en.md"
-        },
-        "url": "https://github.com/ccztao/siyuan-mankeep",
-        "version": "1.1.7"
-      },
-      "packageZipAssetId": 916069327,
-      "packageZipSha256": "ff252278d57f02c5e3e4e7c711c2965dd7ab0d2e37e37579931e2e332036756c",
-      "repoRef": "v1.1.7",
-      "size": 764961,
-      "stars": 3,
-      "updated": "2026-12-21T13:45:45Z",
-      "url": "ccztao/siyuan-mankeep@ff25227"
     },
     {
       "created": "2026-09-30T07:55:46Z",
@@ -3704,52 +3749,6 @@
       "url": "IAliceBobI/sy-tomato-plugin@cf05885"
     },
     {
-      "created": "2026-11-06T10:54:51Z",
-      "installSize": 3222379,
-      "openIssues": 3,
-      "package": {
-        "author": "jiangeeeeee",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
-          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
-        },
-        "displayName": {
-          "default": "源生笔迹"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-native-handwriting",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
-        "version": "0.18.0"
-      },
-      "packageZipAssetId": 903439610,
-      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
-      "repoRef": "v0.18.0",
-      "size": 1136368,
-      "stars": 1,
-      "updated": "2026-12-18T23:04:37Z",
-      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
-    },
-    {
       "created": "2026-12-14T16:25:46Z",
       "installSize": 5618139,
       "openIssues": 0,
@@ -3802,6 +3801,52 @@
       "stars": 0,
       "updated": "2026-12-18T23:04:37Z",
       "url": "jiangeeeeee/siyuan-native-workspace@feeb78e"
+    },
+    {
+      "created": "2026-11-06T10:54:51Z",
+      "installSize": 3222379,
+      "openIssues": 3,
+      "package": {
+        "author": "jiangeeeeee",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "android",
+          "ios",
+          "harmony"
+        ],
+        "description": {
+          "default": "Write on imported PDFs, add margins and quote a selection in your notes. Zoom with Ctrl + wheel or the slider in the lower right.",
+          "zh_CN": "在思源里给 PDF 扩边、手写、摘题。按住 Ctrl 滚动滚轮，或拖动右下角滑块，放大图表和公式。"
+        },
+        "displayName": {
+          "default": "源生笔迹"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-native-handwriting",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
+        "version": "0.18.0"
+      },
+      "packageZipAssetId": 903439610,
+      "packageZipSha256": "c773d1b02f45ebc24325b418cf30aed92357947fa5eb6da22710078608c7b055",
+      "repoRef": "v0.18.0",
+      "size": 1136368,
+      "stars": 1,
+      "updated": "2026-12-18T23:04:37Z",
+      "url": "jiangeeeeee/siyuan-native-handwriting@c773d1b"
     },
     {
       "created": "2026-12-18T16:07:19Z",
@@ -22075,51 +22120,6 @@
       "stars": 0,
       "updated": "2026-09-12T06:01:20Z",
       "url": "fuqingmeng/quick-catch@c4dacf3"
-    },
-    {
-      "created": "2026-09-01T03:37:49Z",
-      "installSize": 974780,
-      "openIssues": 0,
-      "package": {
-        "author": "jqw",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Multi-tab CodeMirror code blocks for SiYuan with native code block conversion.",
-          "zh-CN": "基于 CodeMirror 6 的多 Tab 代码块，可与思源原生代码块双向转换。"
-        },
-        "displayName": {
-          "default": "Advanced Code",
-          "zh-CN": "Advanced Code 代码块"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "code",
-          "codemirror",
-          "代码块",
-          "multi-tab"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-advanced-code",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/getcodeQi/siyuan-plugin-advanced-code",
-        "version": "0.1.6"
-      },
-      "packageZipAssetId": 557539265,
-      "packageZipSha256": "d41f11b16fcb90768cf0fafef69c895469a913fc8171b8e87e3d4086ba6df56e",
-      "repoRef": "v0.1.6",
-      "size": 333913,
-      "stars": 0,
-      "updated": "2026-09-11T17:38:49Z",
-      "url": "getcodeQi/siyuan-plugin-advanced-code@d41f11b"
     },
     {
       "created": "2024-12-13T14:11:03Z",
