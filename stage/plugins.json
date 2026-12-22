@@ -1,6 +1,122 @@
 {
   "repos": [
     {
+      "created": "2026-12-17T02:36:49Z",
+      "installSize": 925317,
+      "openIssues": 0,
+      "package": {
+        "author": "walkongrass",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin"
+        ],
+        "description": {
+          "default": "Lightweight UML modeling in SiYuan: class diagrams (bounded contexts, classes, interfaces, 7 relation types, notes, free route editing) and use case diagrams (actors, use cases, system boundaries, 4 relation types) in one project, multiple projects, zoom / fullscreen, automatic overlap avoidance, and one-way multi-page .drawio export you can keep editing in draw.io / diagrams.net.",
+          "zh-CN": "在思源里轻量建模 UML 并管理多个工程：同一工程内含类图（限界上下文、类、接口、7 种关系、备注、自由走线）与用例图（参与者、用例、系统边界、4 种关系），支持缩放 / 全屏、拖动与自动避让，一键导出多页 Draw.io（.drawio）文件，可在 draw.io / diagrams.net 继续编辑。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "UML-DDD"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "funding": {
+          "links": [
+            {
+              "label": "微信赞赏",
+              "url": "https://gcore.jsdelivr.net/gh/walkongrass/ddd-drawio@0.11.0/images/wechat-reward.png"
+            }
+          ]
+        },
+        "icon": "icon.png",
+        "keywords": [
+          "uml",
+          "uml-ddd",
+          "uml class diagram",
+          "class diagram",
+          "drawio",
+          "diagram",
+          "package",
+          "interface",
+          "association class",
+          "directed association",
+          "multi project",
+          "zoom",
+          "drag",
+          "layout",
+          "note",
+          "notes",
+          "备注",
+          "fullscreen",
+          "全屏",
+          "route",
+          "waypoint",
+          "连线拖动",
+          "走线",
+          "keyboard delete",
+          "快捷键删除",
+          "pane hide",
+          "侧栏隐藏",
+          "overlap avoidance",
+          "防重叠自动避让",
+          "relation kind",
+          "switch relation kind",
+          "tree collapse",
+          "collapse",
+          "expand",
+          "切换关系类型",
+          "关系类型",
+          "树折叠",
+          "收缩",
+          "展开",
+          "use case diagram",
+          "用例图",
+          "actor",
+          "参与者",
+          "use case",
+          "用例",
+          "system boundary",
+          "系统边界",
+          "include",
+          "extend",
+          "generalization",
+          "包含",
+          "扩展",
+          "泛化",
+          "multi-page",
+          "多页导出",
+          "view tabs",
+          "视图切换",
+          "boundary drag",
+          "boundary resize",
+          "边界拖动",
+          "边界改大小",
+          "hover grace",
+          "微信赞赏"
+        ],
+        "minAppVersion": "3.8.3",
+        "name": "ddd-drawio",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/walkongrass/ddd-drawio",
+        "version": "0.11.0"
+      },
+      "packageZipAssetId": 921680713,
+      "packageZipSha256": "d78388396636c797b551a2419d732e090e3385a3835f2b6c38e13fe3fae411b0",
+      "repoRef": "0.11.0",
+      "size": 411189,
+      "stars": 0,
+      "updated": "2026-12-22T13:06:30Z",
+      "url": "walkongrass/ddd-drawio@d783883"
+    },
+    {
       "created": "2026-12-22T11:53:34Z",
       "installSize": 84331,
       "openIssues": 0,
@@ -47,6 +163,61 @@
       "stars": 0,
       "updated": "2026-12-22T11:53:34Z",
       "url": "Berry-147/siyuan_plugin@576c6ba"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 141812,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Merge a whole document into another document with block-ID-preserving move, sub-document relocation and reference rewriting; split headings/list items into new documents keeping block references; merge a document reference back into the current document (content moves in, references retargeted). Fully undoable.",
+          "zh-CN": "合并拆分工具：整篇文档合并到另一文档（块 ID 不变、引用自动改写、子文档随迁为目标的子文档、原文档进回收站，可一键撤销）；标题/列表项拆分为新文档并留引用；文档引用可并回当前文档（原文档内容搬回引用位置、引用改写指向该位置、原文档进回收站）；删除确认框可选择把引用转为纯文本、清理仅被这些文档引用的附件（选择会记住）。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Merge Split",
+          "zh-CN": "合并拆分"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "merge",
+          "split",
+          "合并",
+          "拆分",
+          "块",
+          "文档",
+          "undo"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-merge-split",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-merge-split",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 920806298,
+      "packageZipSha256": "84d437a206e0cf2880330e92a4949a23c897f4c85d47243da9df0a1890ab0e36",
+      "repoRef": "0.9.3",
+      "size": 39634,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-merge-split@84d437a"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -196,61 +367,6 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 141812,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Merge a whole document into another document with block-ID-preserving move, sub-document relocation and reference rewriting; split headings/list items into new documents keeping block references; merge a document reference back into the current document (content moves in, references retargeted). Fully undoable.",
-          "zh-CN": "合并拆分工具：整篇文档合并到另一文档（块 ID 不变、引用自动改写、子文档随迁为目标的子文档、原文档进回收站，可一键撤销）；标题/列表项拆分为新文档并留引用；文档引用可并回当前文档（原文档内容搬回引用位置、引用改写指向该位置、原文档进回收站）；删除确认框可选择把引用转为纯文本、清理仅被这些文档引用的附件（选择会记住）。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Merge Split",
-          "zh-CN": "合并拆分"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "merge",
-          "split",
-          "合并",
-          "拆分",
-          "块",
-          "文档",
-          "undo"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-merge-split",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-merge-split",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 920806298,
-      "packageZipSha256": "84d437a206e0cf2880330e92a4949a23c897f4c85d47243da9df0a1890ab0e36",
-      "repoRef": "0.9.3",
-      "size": 39634,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-merge-split@84d437a"
     },
     {
       "created": "2026-12-22T11:14:20Z",
@@ -1148,122 +1264,6 @@
       "stars": 0,
       "updated": "2026-12-22T05:07:28Z",
       "url": "LunaNorth/QingTrail@5235f54"
-    },
-    {
-      "created": "2026-12-17T02:36:49Z",
-      "installSize": 900253,
-      "openIssues": 0,
-      "package": {
-        "author": "walkongrass",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin"
-        ],
-        "description": {
-          "default": "Lightweight UML modeling in SiYuan: class diagrams (packages, classes, interfaces, 7 relation types, notes, free route editing) and use case diagrams (actors, use cases, system boundaries, 4 relation types) in one project, multiple projects, zoom / fullscreen, automatic overlap avoidance, and one-way multi-page .drawio export you can keep editing in draw.io / diagrams.net.",
-          "zh-CN": "在思源里轻量建模 UML 并管理多个工程：同一工程内含类图（包、类、接口、7 种关系、备注、自由走线）与用例图（参与者、用例、系统边界、4 种关系），支持缩放 / 全屏、拖动与自动避让，一键导出多页 Draw.io（.drawio）文件，可在 draw.io / diagrams.net 继续编辑。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "UML-DDD"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "funding": {
-          "links": [
-            {
-              "label": "微信赞赏",
-              "url": "https://gcore.jsdelivr.net/gh/walkongrass/ddd-drawio@0.10.0/images/wechat-reward.png"
-            }
-          ]
-        },
-        "icon": "icon.png",
-        "keywords": [
-          "uml",
-          "uml-ddd",
-          "uml class diagram",
-          "class diagram",
-          "drawio",
-          "diagram",
-          "package",
-          "interface",
-          "association class",
-          "directed association",
-          "multi project",
-          "zoom",
-          "drag",
-          "layout",
-          "note",
-          "notes",
-          "备注",
-          "fullscreen",
-          "全屏",
-          "route",
-          "waypoint",
-          "连线拖动",
-          "走线",
-          "keyboard delete",
-          "快捷键删除",
-          "pane hide",
-          "侧栏隐藏",
-          "overlap avoidance",
-          "防重叠自动避让",
-          "relation kind",
-          "switch relation kind",
-          "tree collapse",
-          "collapse",
-          "expand",
-          "切换关系类型",
-          "关系类型",
-          "树折叠",
-          "收缩",
-          "展开",
-          "use case diagram",
-          "用例图",
-          "actor",
-          "参与者",
-          "use case",
-          "用例",
-          "system boundary",
-          "系统边界",
-          "include",
-          "extend",
-          "generalization",
-          "包含",
-          "扩展",
-          "泛化",
-          "multi-page",
-          "多页导出",
-          "view tabs",
-          "视图切换",
-          "boundary drag",
-          "boundary resize",
-          "边界拖动",
-          "边界改大小",
-          "hover grace",
-          "微信赞赏"
-        ],
-        "minAppVersion": "3.8.3",
-        "name": "ddd-drawio",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/walkongrass/ddd-drawio",
-        "version": "0.10.0"
-      },
-      "packageZipAssetId": 919550782,
-      "packageZipSha256": "906054b656396988ecf6fe05513b1c01836d89441b65f6cdc4a5c8ee5c20da6a",
-      "repoRef": "0.10.0",
-      "size": 403414,
-      "stars": 0,
-      "updated": "2026-12-22T04:32:03Z",
-      "url": "walkongrass/ddd-drawio@906054b"
     },
     {
       "created": "2026-12-07T10:24:46Z",
