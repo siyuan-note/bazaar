@@ -1,0 +1,35 @@
+name: Check for possible automerge candidates
+description: Skip work only when no open PR could be eligible
+outputs:
+  any:
+    description: Whether to run the full automerge check
+    value: ${{ steps.probe.outputs.any }}
+runs:
+  using: composite
+  steps:
+    - id: probe
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        ENABLED: ${{ vars.AUTOMERGE_ENABLED }}
+      run: |
+        set -euo pipefail
+        # 只做否定筛选，不能用 ci-passed 代替意图，也不能放行任何 PR。
+        # 超出一页或 API 不可用时回退到完整扫描，最终判定仍以实时状态为准。
+        case "${ENABLED,,}" in
+          ''|false|0|off|no) echo "any=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+        esac
+        if ! result=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" --jq '
+          length >= 100 or any(.[];
+            .draft != true and
+            all(.labels[]; .name != "ci-failed" and .name != "ci-skip" and .name != "manual-review")
+          )'); then
+          echo "::warning::Cannot check open PRs; falling back to full scan"
+          result=true
+        fi
+        if [[ "$result" == false ]]; then
+          echo "No eligible open PRs"
+          echo "any=false" >> "$GITHUB_OUTPUT"
+        else
+          echo "any=true" >> "$GITHUB_OUTPUT"
+        fi

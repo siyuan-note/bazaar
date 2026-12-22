@@ -41,8 +41,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup Golang
-        uses: ./.github/actions/setup-go
+      - name: Prepare Bazaar tools
+        uses: ./.github/actions/bazaar-tools
+        with:
+          commands: assign-issue
 
       - name: Assign maintainers
         env:
@@ -50,4 +52,5 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.inputs.issue || github.event.issue.number }}
           BAZAAR_MAINTAINERS: ${{ vars.BAZAAR_MAINTAINERS }}
           BAZAAR_REVIEWERS: ${{ vars.BAZAAR_REVIEWERS }}
-        run: go run ./actions/assign-issue
+        run: >-
+          "$RUNNER_TEMP/bazaar-tools/assign-issue"

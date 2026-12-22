@@ -24,8 +24,8 @@ name: PR Check
 on:
   pull_request_target:
     types:
-      # opened / synchronize / reopened：草稿会被 prepare 过滤，ready_for_review 才是首次可查的时机
-      # labeled：仅 Check 触发，且可绕过草稿过滤（见 prepare 的准入说明）
+      # opened / synchronize / reopened：草稿会被 check 过滤，ready_for_review 才是首次可查的时机
+      # labeled：仅 Check 触发，且可绕过草稿过滤（见 check 的准入条件）
       - opened
       - ready_for_review
       - synchronize
@@ -48,96 +48,67 @@ on:
     - cron: '7,27,47 * * * *'
   workflow_dispatch:
 
-# pull_request_target：同一 PR 重复触发时取消整次旧 run（含 prepare），减轻双开竞态
+# pull_request_target：同一 PR 重复触发时取消整次旧 run，减轻双开竞态
 # schedule / workflow_dispatch：用 run_id 互不取消；同 PR 仍靠下方 check job 的 concurrency
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
-  # 产出待检 PR 矩阵：事件 PR 一条，或定时/手动筛选开放非 ci-passed
-  #
-  # 事件路径的准入：
-  # - 打 Check 标签：维护者显式要求现在就跑，绕过草稿过滤
-  # - 其余事件（opened / ready_for_review / synchronize / reopened）：草稿不检查
-  # - ci-skip 始终优先（与 Check 同时存在时也不跑）
+  # 只有定时和手动复检需要单独启动 runner 筛选 PR。
   prepare:
     if: |
       github.repository == 'siyuan-note/bazaar' && github.ref == 'refs/heads/main' &&
-      (
-        (
-          github.event_name == 'pull_request_target' &&
-          !contains(toJSON(github.event.pull_request.labels.*.name), '"ci-skip"') &&
-          (
-            (github.event.action == 'labeled' && github.event.label.name == 'Check') ||
-            (github.event.action != 'labeled' && github.event.pull_request.draft == false)
-          )
-        ) ||
-        github.event_name == 'schedule' ||
-        github.event_name == 'workflow_dispatch'
-      )
+      github.event_name != 'pull_request_target'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       pull-requests: write
       contents: read
     outputs:
-      matrix: ${{ steps.build.outputs.matrix || steps.build-select.outputs.matrix }}
-      any: ${{ steps.build.outputs.any || steps.build-select.outputs.any }}
+      matrix: ${{ steps.build-select.outputs.matrix }}
+      any: ${{ steps.build-select.outputs.any }}
     steps:
-      - name: Build PR matrix (event)
-        id: build
-        if: github.event_name == 'pull_request_target'
-        env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-        run: |
-          set -euo pipefail
-          include=$(jq -nc \
-            --argjson number "$PR_NUMBER" \
-            --arg head_sha "$PR_HEAD_SHA" \
-            --arg base_sha "$PR_BASE_SHA" \
-            --arg head_repo "$PR_HEAD_REPO" \
-            '[{number: $number, head_sha: $head_sha, base_sha: $base_sha, head_repo: $head_repo}]')
-          matrix=$(jq -nc --argjson include "$include" '{include: $include}')
-          any=$(jq -nc --argjson include "$include" '$include | length > 0')
-          echo "PRs to check (any=$any): $include"
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
-          echo "any=$any" >> "$GITHUB_OUTPUT"
-
       - name: Check out bazaar (select)
-        if: github.event_name != 'pull_request_target'
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
 
-      - name: Setup Golang (select)
-        if: github.event_name != 'pull_request_target'
-        uses: ./.github/actions/setup-go
+      - name: Prepare Bazaar tools
+        uses: ./.github/actions/bazaar-tools
+        with:
+          commands: check
 
       - name: Build PR matrix (schedule / dispatch)
         id: build-select
-        if: github.event_name != 'pull_request_target'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # workflow_dispatch：强制纳入全部开放非 ci-passed（仍受 SELECT_LIMIT）
           SELECT_FORCE_ALL: ${{ github.event_name == 'workflow_dispatch' }}
-        run: go run ./actions/check -select
+        run: >-
+          "$RUNNER_TEMP/bazaar-tools/check" -select
 
   check:
     needs: prepare
-    if: needs.prepare.outputs.any == 'true'
-    name: "Check #${{ matrix.number }} ${{ matrix.head_repo }}"
+    if: |
+      !cancelled() && github.repository == 'siyuan-note/bazaar' && github.ref == 'refs/heads/main' &&
+      (
+        (github.event_name == 'pull_request_target' &&
+         !contains(github.event.pull_request.labels.*.name, 'ci-skip') &&
+         ((github.event.action == 'labeled' && github.event.label.name == 'Check') ||
+          (github.event.action != 'labeled' && github.event.pull_request.draft == false))) ||
+        (needs.prepare.result == 'success' && needs.prepare.outputs.any == 'true')
+      )
+    name: "Check #${{ matrix.number || github.event.pull_request.number }} ${{ matrix.head_repo || github.event.pull_request.head.repo.full_name }}"
     runs-on: ubuntu-latest
     timeout-minutes: 5
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+      # 事件只需一行占位，直接读事件字段，不把贡献者数据拼入 JSON。
+      matrix: &pr-matrix ${{ fromJSON(needs.prepare.outputs.matrix || '{"include":[{"event":true}]}') }}
     concurrency:
-      group: pr-check-${{ matrix.number }}
+      group: pr-check-${{ matrix.number || github.event.pull_request.number }}
       cancel-in-progress: true
     permissions:
       contents: read
@@ -150,14 +121,16 @@ jobs:
           fetch-depth: 0
           filter: blob:limit=65536
           persist-credentials: false
-      - name: Setup Golang
-        uses: ./.github/actions/setup-go
+      - name: Prepare Bazaar tools
+        uses: ./.github/actions/bazaar-tools
+        with:
+          commands: check
       - name: Analyze PR data without write credentials
         env:
           BAZAAR_HEAD_PATH: .
-          PR_NUMBER: ${{ matrix.number }}
-          PR_HEAD_SHA: ${{ matrix.head_sha }}
-          PR_TARGET_SHA: ${{ matrix.base_sha }}
+          PR_NUMBER: ${{ matrix.number || github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ matrix.head_sha || github.event.pull_request.head.sha }}
+          PR_TARGET_SHA: ${{ matrix.base_sha || github.event.pull_request.base.sha }}
           GITHUB_TOKEN: ${{ github.token }}
           CHECK_RESULT_OUTPUT: ${{ runner.temp }}/bazaar-out/bazaar-check.json
           MERGE_INTENT_OUTPUT: ${{ runner.temp }}/bazaar-out/bazaar-merge.json
@@ -172,15 +145,14 @@ jobs:
           fi
           PR_BASE_SHA="$(git merge-base "$PR_TARGET_SHA" "$PR_HEAD_SHA")"
           export PR_BASE_SHA
-          export GOWORK=off
           stop_token="$(cat /proc/sys/kernel/random/uuid)"
           echo "::stop-commands::$stop_token"
-          env -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITHUB_STATE go run ./actions/check -analyze
+          env -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITHUB_STATE "$RUNNER_TEMP/bazaar-tools/check" -analyze
           echo "::$stop_token::"
       - name: Upload structured check result
         uses: actions/upload-artifact@v7
         with:
-          name: bazaar-check-${{ github.run_attempt }}-${{ matrix.number }}-${{ matrix.head_sha }}
+          name: bazaar-check-${{ github.run_attempt }}-${{ matrix.number || github.event.pull_request.number }}-${{ matrix.head_sha || github.event.pull_request.head.sha }}
           # 目录形式：同时携带 bazaar-check.json（发布用）与 bazaar-merge.json（自动合并用）
           path: ${{ runner.temp }}/bazaar-out/
           if-no-files-found: ignore
@@ -189,15 +161,19 @@ jobs:
 
   publish:
     needs: [prepare, check]
-    if: "!cancelled() && needs.prepare.outputs.any == 'true'"
-    name: "Publish #${{ matrix.number }}"
+    if: |
+      !cancelled() && github.repository == 'siyuan-note/bazaar' && github.ref == 'refs/heads/main' &&
+      (needs.check.result == 'success' || needs.check.result == 'failure' ||
+       (github.event_name == 'pull_request_target' && github.event.action == 'labeled' &&
+        github.event.label.name == 'Check'))
+    name: "Publish #${{ matrix.number || github.event.pull_request.number }}"
     runs-on: ubuntu-latest
     timeout-minutes: 5
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+      matrix: *pr-matrix
     concurrency:
-      group: pr-check-publish-${{ matrix.number }}
+      group: pr-check-publish-${{ matrix.number || github.event.pull_request.number }}
       cancel-in-progress: false
     permissions:
       contents: read
@@ -205,16 +181,12 @@ jobs:
       pull-requests: write
       actions: read
     steps:
-      - name: Check out trusted Bazaar revision
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
       - name: Find report from this run
         id: report
+        if: needs.check.result != 'skipped'
         env:
           GH_TOKEN: ${{ github.token }}
-          ARTIFACT_NAME: bazaar-check-${{ github.run_attempt }}-${{ matrix.number }}-${{ matrix.head_sha }}
+          ARTIFACT_NAME: bazaar-check-${{ github.run_attempt }}-${{ matrix.number || github.event.pull_request.number }}-${{ matrix.head_sha || github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
           id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
@@ -226,9 +198,17 @@ jobs:
           else
             echo "No report for this PR revision"
           fi
-      - name: Setup Golang
+      - name: Check out trusted Bazaar revision
         if: steps.report.outputs.id != ''
-        uses: ./.github/actions/setup-go
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Prepare Bazaar tools
+        if: steps.report.outputs.id != ''
+        uses: ./.github/actions/bazaar-tools
+        with:
+          commands: check
       - name: Download this run's JSON result
         if: steps.report.outputs.id != ''
         uses: actions/download-artifact@v8
@@ -239,8 +219,8 @@ jobs:
         if: steps.report.outputs.id != ''
         env:
           BAZAAR_HEAD_PATH: .
-          PR_NUMBER: ${{ matrix.number }}
-          PR_HEAD_SHA: ${{ matrix.head_sha }}
+          PR_NUMBER: ${{ matrix.number || github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ matrix.head_sha || github.event.pull_request.head.sha }}
           GITHUB_TOKEN: ${{ github.token }}
           BAZAAR_REVIEWERS: ${{ vars.BAZAAR_REVIEWERS }}
           CHECK_REPORT_INPUT: ${{ runner.temp }}/bazaar-result/bazaar-check.json
@@ -251,27 +231,14 @@ jobs:
           set -euo pipefail
           stop_token="$(cat /proc/sys/kernel/random/uuid)"
           echo "::stop-commands::$stop_token"
-          GOWORK=off go run ./actions/check -publish
+          "$RUNNER_TEMP/bazaar-tools/check" -publish
           echo "::$stop_token::"
 
-  # 由打 Check 标签触发时，无论分析是否成功、是否产出报告，都在 run 结束时去掉该标签，
-  # 以便维护者再次打标重跑。prepare 因 ci-skip 被跳过时也会执行。
-  # 后续成功发布的检查会在标签同步时去掉残留的 Check（见 buildPRLabelsAfterSync）。
-  remove-check-label:
-    needs: [prepare, check, publish]
-    if: |
-      always() && !cancelled() &&
-      github.repository == 'siyuan-note/bazaar' && github.ref == 'refs/heads/main' &&
-      github.event_name == 'pull_request_target' &&
-      github.event.action == 'labeled' &&
-      github.event.label.name == 'Check'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      issues: write
-      pull-requests: write
-    steps:
+      # 无报告、分析/发布失败或 ci-skip 时也要清理，省去单独的收尾 runner。
       - name: Remove Check trigger label
+        if: |
+          !cancelled() && github.event_name == 'pull_request_target' &&
+          github.event.action == 'labeled' && github.event.label.name == 'Check'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}

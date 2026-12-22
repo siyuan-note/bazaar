@@ -71,10 +71,18 @@ jobs:
           fetch-depth: 0
           filter: blob:limit=65536
 
-      - name: Setup Golang
-        uses: ./.github/actions/setup-go
+      - name: Check for pending PRs
+        id: candidates
+        uses: ./.github/actions/merge-candidates
+
+      - name: Prepare Bazaar tools
+        if: steps.candidates.outputs.any == 'true'
+        uses: ./.github/actions/bazaar-tools
+        with:
+          commands: automerge
 
       - name: Run automerge
+        if: steps.candidates.outputs.any == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BAZAAR_ROOT_PATH: .
@@ -89,5 +97,5 @@ jobs:
           fi
           stop_token="$(cat /proc/sys/kernel/random/uuid)"
           echo "::stop-commands::$stop_token"
-          GOWORK=off go run ./actions/automerge "${args[@]}"
+          "$RUNNER_TEMP/bazaar-tools/automerge" "${args[@]}"
           echo "::$stop_token::"

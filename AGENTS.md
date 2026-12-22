@@ -22,6 +22,11 @@
 - 重排不会引起 Stage 运行：reorder-lists 用 `GITHUB_TOKEN` 推送，而 `GITHUB_TOKEN` 触发的 push 不产生新的 workflow run
 - PR Check **不**校验顺序，作者插错位置不会失败；需要逐行核对时不要把它当成硬约束
 
+## 工作流工具与 PR 检查
+
+- `.github/workflows/build-tools.yml` 在 main 的 Go 源码、模板、依赖或构建配置变化时预编译常用命令。只有该工作流写入工具缓存，业务任务按受信任检出的内容精确匹配；未命中时只编译本任务需要的命令，不写回。缓存被清理后可在 main 手动运行 Build Bazaar tools 重新预热。新增编译输入目录时同步修改构建触发路径与 `.github/actions/bazaar-tools/action.yml` 的缓存键。
+- PR 事件直接进入只读分析，只有定时和手动复检才启动 prepare 筛选 PR。发布任务只读取本次运行对应的报告，并在最后清理触发用的 Check 标签；没有报告、分析失败或 ci-skip 时也要清理。不要合并分析和发布的权限。
+
 ## 自动合并
 
 `.github/workflows/automerge.yml` 会跳过人工，直接把「已上架作者新增自己的包 / 下架自己的包」两类 PR 写入 `main`。判定不采信任何贡献者可写的内容（评论、PR 正文），只依据：
@@ -61,7 +66,8 @@ Stage 侧有一条自愈不变式：增量与定时 heal 都把「列表」与�
 
 审查请求：
 
-- 有自动合并意图的 PR：PR Check 不请求审查者（`actions/check/reviewer.go` 的 `automergeWillHandle`，要求 `AUTOMERGE_ENABLED` 为真且意图文件的 head 与 PR 一致）。`main` 上的 Stage 构建成功后，单独的任务通过 `workflow_dispatch` 唤醒 automerge，用仍有效的意图重新判定（无需重跑 PR Check）。不再同时监听 Stage 的 `workflow_run`；没有新推送就不再触发 Stage，每 30 分钟的定时任务仍兜底。此前转人工的 PR 若后来符合条件，也可重新参与判定；`manual-review` 标签仍会阻止自动合并
+- 有自动合并意图的 PR：PR Check 不请求审查者（`actions/check/reviewer.go` 的 `automergeWillHandle`，要求 `AUTOMERGE_ENABLED` 为真且意图文件的 head 与 PR 一致）。`main` 上的 Stage 构建成功且仍有潜在候选时，单独的任务通过 `workflow_dispatch` 唤醒 automerge，用仍有效的意图重新判定（无需重跑 PR Check）。不再同时监听 Stage 的 `workflow_run`；没有新推送就不再触发 Stage，每 30 分钟的定时任务仍兜底。此前转人工的 PR 若后来符合条件，也可重新参与判定；`manual-review` 标签仍会阻止自动合并
+- Stage 和 Automerge 共用 `.github/actions/merge-candidates/action.yml` 预筛：只排除草稿和带 `ci-skip`、`ci-failed`、`manual-review` 的 PR；查询失败或满页时照常扫描。预筛不能授权合并，也不要求已有 `ci-passed` 标签。
 - 本可自动合并、但形态被拒的 PR（如包名已被占用、要动别人的 owner）：automerge 请求 `BAZAAR_REVIEWERS` 并留一条注明原因的评论，同一 head 只提示一次。评论会如实反映通知结果：没请求到任何人（名单为空、只有作者本人、API 失败）时改说「需人工审查（未能通知到人）」而不是「已转给维护者」
 - 其余 PR：仍由 PR Check 在检查通过后请求审查者
 - 不触发 PR Check 的 PR（改 `actions/`、工作流、文档等）：由 `pr-review.yml` 请求审查者（见下）

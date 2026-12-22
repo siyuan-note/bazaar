@@ -43,6 +43,9 @@ jobs:
     permissions:
       contents: write
       issues: write
+      pull-requests: read
+    outputs:
+      retry: ${{ steps.candidates.outputs.any }}
     env:
       PAT: ${{ secrets.PAT }}
       # 须显式传入；仅写 permissions 不会自动注入到进程环境，否则 Go 会回退 PAT
@@ -65,16 +68,17 @@ jobs:
           fetch-depth: ${{ env.STAGE_MODE == 'incremental' && '0' || '1' }}
           filter: ${{ env.STAGE_MODE == 'incremental' && 'blob:limit=65536' || '' }}
 
-      - name: Setup Golang
-        uses: ./.github/actions/setup-go
+      - name: Prepare Bazaar tools
+        uses: ./.github/actions/bazaar-tools
         with:
-          save-cache: 'true'
+          commands: stage index
 
       - name: Go staging
         # env:
         #   STAGE_POOL_SIZE: 80         # 总并发数，多数 skip 时加快检查
         #   OSS_UPLOAD_CONCURRENCY: 16  # 七牛 OSS 上传并发数
-        run: go run ./actions/stage
+        run: >-
+          "$RUNNER_TEMP/bazaar-tools/stage"
 
       - name: Commit and push
         id: commit_push
@@ -106,13 +110,19 @@ jobs:
 
       - name: Index bazaar and report hash
         if: steps.commit_push.outputs.had_changes == 'true'
-        run: go run ./actions/index
+        run: >-
+          "$RUNNER_TEMP/bazaar-tools/index"
+
+      - name: Check for pending PRs
+        id: candidates
+        if: github.repository == 'siyuan-note/bazaar' && github.ref == 'refs/heads/main'
+        uses: ./.github/actions/merge-candidates
 
   # 显式 dispatch，不依赖机器人触发的 Stage 再产生 workflow_run。
-  # 单独授予调度权限，不向构建任务增加权限。没有新合并时 Automerge 不会再唤醒 Stage。
+  # 仅有潜在候选时启动。调度权限不授予构建任务；没有新合并时 Automerge 不会再唤醒 Stage。
   retry-automerge:
     needs: build
-    if: github.repository == 'siyuan-note/bazaar' && github.ref == 'refs/heads/main'
+    if: needs.build.outputs.retry == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:

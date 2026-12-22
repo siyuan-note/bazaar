@@ -48,11 +48,14 @@ jobs:
           # 公开仓库的 pull 匿名可用，因此缺凭据时只有 push 会失败。
           persist-credentials: true
 
-      - name: Setup Golang
-        uses: ./.github/actions/setup-go
+      - name: Prepare Bazaar tools
+        uses: ./.github/actions/bazaar-tools
+        with:
+          commands: sort-lists
 
       - name: Reorder package lists
-        run: go run ./actions/sort-lists
+        run: >-
+          "$RUNNER_TEMP/bazaar-tools/sort-lists"
 
       - name: Commit and push when reordered
         env:

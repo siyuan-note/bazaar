@@ -65,12 +65,15 @@ jobs:
           ref: main
           persist-credentials: false
 
-      - name: Setup Golang
-        uses: ./.github/actions/setup-go
+      - name: Prepare Bazaar tools
+        uses: ./.github/actions/bazaar-tools
+        with:
+          commands: request-review
 
       - name: Request reviewers
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           BAZAAR_REVIEWERS: ${{ vars.BAZAAR_REVIEWERS }}
-        run: go run ./actions/request-review
+        run: >-
+          "$RUNNER_TEMP/bazaar-tools/request-review"

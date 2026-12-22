@@ -1,0 +1,43 @@
+name: Bazaar tools
+description: Restore the main build or compile the requested tools from the trusted checkout
+inputs:
+  commands:
+    description: Space-separated commands under actions/ (empty builds the complete bundle)
+    default: ''
+runs:
+  using: composite
+  steps:
+    # 包列表、索引和运行时配置不参与编译。源码、嵌入模板和构建参数变化都会换键。
+    - id: tools
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ runner.temp }}/bazaar-tools
+        key: bazaar-tools-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('go.mod', 'go.sum', 'actions/**', 'rules/**', '.github/actions/bazaar-tools/action.yml') }}
+
+    - if: steps.tools.outputs.cache-hit != 'true'
+      uses: actions/setup-go@v7
+      with:
+        go-version-file: go.mod
+        cache: false
+
+    - if: steps.tools.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        COMMANDS: ${{ inputs.commands }}
+        GOWORK: 'off'
+      run: |
+        set -euo pipefail
+        read -ra commands <<< "${COMMANDS:-check automerge stage index sort-lists request-review assign-issue}"
+        mkdir -p "$RUNNER_TEMP/bazaar-tools"
+        go build -trimpath -buildvcs=false -ldflags='-s -w' \
+          -o "$RUNNER_TEMP/bazaar-tools/" "${commands[@]/#/./actions/}"
+
+    # 唯一写入方是 main 的独立构建任务；PR、Stage 和其他调用方只读，冷启动也不写回。
+    - if: >-
+        steps.tools.outputs.cache-hit != 'true' && inputs.commands == '' &&
+        github.ref == 'refs/heads/main' && github.workflow == 'Build Bazaar tools' &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ runner.temp }}/bazaar-tools
+        key: ${{ steps.tools.outputs.cache-primary-key }}

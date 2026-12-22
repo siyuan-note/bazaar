@@ -1,0 +1,27 @@
+name: Build Bazaar tools
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - go.mod
+      - go.sum
+      - actions/**
+      - rules/**
+      - .github/actions/bazaar-tools/action.yml
+      - .github/workflows/build-tools.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'siyuan-note/bazaar' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/bazaar-tools
