@@ -12,7 +12,7 @@ name: Automerge
 # 不复制 PR 的字节，因此 CRLF / BOM / 多余空行不可能进入 main。
 #
 # 触发：
-#   - workflow_run：PR Check 完成后立即处理
+#   - workflow_run：PR Check 完成后立即处理；main 上的 Stage 成功后重判已有候选，不复检包
 #   - schedule：每 30 分钟兜底（推送被拒、事件丢失、上一轮达到合并上限）
 #   - workflow_dispatch：手动触发；勾选 dry_run 只输出判定日志，不写入 main
 #
@@ -25,7 +25,7 @@ name: Automerge
 # 被顶掉那轮的新增会从后续轮的 diff 中消失。
 on:
   workflow_run:
-    workflows: ["PR Check"]
+    workflows: ["PR Check", Stage]
     types:
       - completed
   schedule:
@@ -50,16 +50,18 @@ permissions:
 
 jobs:
   automerge:
-    # 定时与手动触发也跑。workflow_run 不按结论文过：自动合并的依据只有意图产物与实时状态
-    # （见文件头判定依据），没有产物的运行会在程序里自然跳过。PR Check 的收尾任务
-    # （如移除 Check 标签）失败会把整个 run 标成 failure，但 check / publish 已成功、意图已上传；
-    # 此时若看结论就会把符合形态的 PR 拖到下一轮定时。
+    # PR Check 放行 success 和 failure：收尾失败时仍可能已上传有效意图。
+    # Stage 只放行 main 上的 success：索引更新后重判，失败则留给定时兜底。
+    # 不论触发来源，实际合并仍只依据意图产物与实时状态（见文件头）。
     # 仓库变量 AUTOMERGE_ENABLED 未设为 true 时，程序会直接退出，可作全局刹车。
     if: |
       github.repository == 'siyuan-note/bazaar' &&
       (github.event_name != 'workflow_run' ||
-       github.event.workflow_run.conclusion == 'success' ||
-       github.event.workflow_run.conclusion == 'failure')
+       (github.event.workflow_run.name == 'PR Check' &&
+        (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')) ||
+       (github.event.workflow_run.name == 'Stage' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
