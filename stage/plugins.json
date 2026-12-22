@@ -1,6 +1,114 @@
 {
   "repos": [
     {
+      "created": "2026-11-20T14:15:32Z",
+      "installSize": 2396451,
+      "openIssues": 0,
+      "package": {
+        "author": "ccztao",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A clean task and project manager for SiYuan: tasks bound to blocks, projects, kanban, calendar, Gantt, reminders and optional Mankeep contact mentions.",
+          "zh_CN": "简洁的思源事项与项目管理：任务绑定文档块，支持项目、看板、日历、甘特图、提醒和可选的 Mankeep 联系人提及。"
+        },
+        "displayName": {
+          "default": "Task Manager",
+          "zh_CN": "事项管理"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "task",
+          "todo",
+          "project",
+          "kanban",
+          "calendar",
+          "gantt",
+          "reminder",
+          "mankeep",
+          "事项",
+          "任务",
+          "项目",
+          "看板",
+          "日历",
+          "甘特图",
+          "提醒"
+        ],
+        "minAppVersion": "3.1.0",
+        "name": "sy-task-manage",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/ccztao/sy-task-manage",
+        "version": "0.3.25"
+      },
+      "packageZipAssetId": 921958529,
+      "packageZipSha256": "ea41d0ada04e35f7c996908391612e9c940ea3f63d1e8015a4d6a5930ca5565b",
+      "repoRef": "v0.3.25",
+      "size": 1593854,
+      "stars": 1,
+      "updated": "2026-12-22T14:05:08Z",
+      "url": "ccztao/sy-task-manage@ea41d0a"
+    },
+    {
+      "created": "2026-07-20T15:07:41Z",
+      "installSize": 2116315,
+      "openIssues": 0,
+      "package": {
+        "author": "whale🐋",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Professional annotation plugin — select text, add comments, manage in sidebar, with slide-to-annotate, tagging, cross-document navigation, and AI-powered explanation.",
+          "zh-CN": "专业批注插件：绝对安全、零污染、数据永久原始保留、万字文档秒批、可离线使用。在线AI 解释（思源原生 AI 驱动）。选中文字添加批注，侧边栏管理，支持滑动快速批注、标签分类、跨文档跳转。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "鲸鱼快速批注",
+          "en": "Whale Quick Comment"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "comment",
+          "annotation",
+          "批注",
+          "标注",
+          "笔记",
+          "AI",
+          "AI批注",
+          "人工智能",
+          "鲸鱼",
+          "快速批注"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-comment",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README_en_US.md"
+        },
+        "url": "https://github.com/HaoCeans/siyuan-comment",
+        "version": "3.3.0"
+      },
+      "packageZipAssetId": 921802825,
+      "packageZipSha256": "1e98b22c4e5ec12bdcab6d750d4c53d4171611259b25aa7df0f0fc1def2f53ea",
+      "repoRef": "v3.3.0",
+      "size": 1154654,
+      "stars": 6,
+      "updated": "2026-12-22T13:32:17Z",
+      "url": "HaoCeans/siyuan-comment@1e98b22"
+    },
+    {
       "created": "2026-12-17T02:36:49Z",
       "installSize": 925317,
       "openIssues": 0,
@@ -166,61 +274,6 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 141812,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Merge a whole document into another document with block-ID-preserving move, sub-document relocation and reference rewriting; split headings/list items into new documents keeping block references; merge a document reference back into the current document (content moves in, references retargeted). Fully undoable.",
-          "zh-CN": "合并拆分工具：整篇文档合并到另一文档（块 ID 不变、引用自动改写、子文档随迁为目标的子文档、原文档进回收站，可一键撤销）；标题/列表项拆分为新文档并留引用；文档引用可并回当前文档（原文档内容搬回引用位置、引用改写指向该位置、原文档进回收站）；删除确认框可选择把引用转为纯文本、清理仅被这些文档引用的附件（选择会记住）。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Merge Split",
-          "zh-CN": "合并拆分"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "merge",
-          "split",
-          "合并",
-          "拆分",
-          "块",
-          "文档",
-          "undo"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-merge-split",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-merge-split",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 920806298,
-      "packageZipSha256": "84d437a206e0cf2880330e92a4949a23c897f4c85d47243da9df0a1890ab0e36",
-      "repoRef": "0.9.3",
-      "size": 39634,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-merge-split@84d437a"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
       "installSize": 640864,
       "openIssues": 0,
       "package": {
@@ -263,6 +316,55 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/rss-reader@a31a9ad"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 147897,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
+          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
+        },
+        "displayName": {
+          "default": "Kosync",
+          "zh_CN": "书籍标注同步"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "koreader",
+          "webdav",
+          "highlights",
+          "reading",
+          "kosync"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-plugin-koreader-sync",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
+        "version": "0.11.24"
+      },
+      "packageZipAssetId": 920806047,
+      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
+      "repoRef": "0.11.24",
+      "size": 37017,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -321,7 +423,7 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 147897,
+      "installSize": 141812,
       "openIssues": 0,
       "package": {
         "author": "enneaa",
@@ -329,44 +431,50 @@
           "all"
         ],
         "description": {
-          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
-          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
+          "default": "Merge a whole document into another document with block-ID-preserving move, sub-document relocation and reference rewriting; split headings/list items into new documents keeping block references; merge a document reference back into the current document (content moves in, references retargeted). Fully undoable.",
+          "zh-CN": "合并拆分工具：整篇文档合并到另一文档（块 ID 不变、引用自动改写、子文档随迁为目标的子文档、原文档进回收站，可一键撤销）；标题/列表项拆分为新文档并留引用；文档引用可并回当前文档（原文档内容搬回引用位置、引用改写指向该位置、原文档进回收站）；删除确认框可选择把引用转为纯文本、清理仅被这些文档引用的附件（选择会记住）。"
         },
+        "disabledInPublish": true,
         "displayName": {
-          "default": "Kosync",
-          "zh_CN": "书籍标注同步"
+          "default": "Merge Split",
+          "zh-CN": "合并拆分"
         },
         "frontends": [
           "desktop",
           "desktop-window",
-          "browser-desktop",
           "mobile",
+          "browser-desktop",
           "browser-mobile"
         ],
         "icon": "icon.png",
-        "keywords": [
-          "koreader",
-          "webdav",
-          "highlights",
-          "reading",
-          "kosync"
+        "kernels": [
+          "all"
         ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-plugin-koreader-sync",
+        "keywords": [
+          "merge",
+          "split",
+          "合并",
+          "拆分",
+          "块",
+          "文档",
+          "undo"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-merge-split",
         "preview": "",
         "readme": {
           "default": "README.md"
         },
-        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
-        "version": "0.11.24"
+        "url": "https://github.com/enneaa/siyuan-plugin-merge-split",
+        "version": "0.9.3"
       },
-      "packageZipAssetId": 920806047,
-      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
-      "repoRef": "0.11.24",
-      "size": 37017,
+      "packageZipAssetId": 920806298,
+      "packageZipSha256": "84d437a206e0cf2880330e92a4949a23c897f4c85d47243da9df0a1890ab0e36",
+      "repoRef": "0.9.3",
+      "size": 39634,
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
+      "url": "enneaa/siyuan-plugin-merge-split@84d437a"
     },
     {
       "created": "2026-12-22T11:14:20Z",
@@ -1164,62 +1272,6 @@
       "stars": 18,
       "updated": "2026-12-22T05:33:38Z",
       "url": "svchord/siyuan-arco-calendar@ebd38e5"
-    },
-    {
-      "created": "2026-11-20T14:15:32Z",
-      "installSize": 2374880,
-      "openIssues": 0,
-      "package": {
-        "author": "ccztao",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A clean task and project manager for SiYuan: tasks bound to blocks, projects, kanban, calendar, Gantt, reminders and optional Mankeep contact mentions.",
-          "zh_CN": "简洁的思源事项与项目管理：任务绑定文档块，支持项目、看板、日历、甘特图、提醒和可选的 Mankeep 联系人提及。"
-        },
-        "displayName": {
-          "default": "Task Manager",
-          "zh_CN": "事项管理"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "task",
-          "todo",
-          "project",
-          "kanban",
-          "calendar",
-          "gantt",
-          "reminder",
-          "mankeep",
-          "事项",
-          "任务",
-          "项目",
-          "看板",
-          "日历",
-          "甘特图",
-          "提醒"
-        ],
-        "minAppVersion": "3.1.0",
-        "name": "sy-task-manage",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/ccztao/sy-task-manage",
-        "version": "0.3.24"
-      },
-      "packageZipAssetId": 919743370,
-      "packageZipSha256": "66f1e2911b8612a66d87d9e30c21c5b371740e94d41af10b9d3342641d8140b0",
-      "repoRef": "v0.3.24",
-      "size": 1589093,
-      "stars": 1,
-      "updated": "2026-12-22T05:25:50Z",
-      "url": "ccztao/sy-task-manage@66f1e29"
     },
     {
       "created": "2026-09-21T09:34:13Z",
@@ -2510,58 +2562,6 @@
       "stars": 0,
       "updated": "2026-12-21T13:41:28Z",
       "url": "ccztao/sy-homepage@e892d89"
-    },
-    {
-      "created": "2026-07-20T15:07:41Z",
-      "installSize": 2027847,
-      "openIssues": 0,
-      "package": {
-        "author": "whale🐋",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Professional annotation plugin — select text, add comments, manage in sidebar, with slide-to-annotate, tagging, cross-document navigation, and AI-powered explanation.",
-          "zh-CN": "专业批注插件：绝对安全、零污染、数据永久原始保留、万字文档秒批、可离线使用。在线AI 解释（思源原生 AI 驱动）。选中文字添加批注，侧边栏管理，支持滑动快速批注、标签分类、跨文档跳转。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "鲸鱼快速批注",
-          "en": "Whale Quick Comment"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "comment",
-          "annotation",
-          "批注",
-          "标注",
-          "笔记",
-          "AI",
-          "AI批注",
-          "人工智能",
-          "鲸鱼",
-          "快速批注"
-        ],
-        "minAppVersion": "3.9.0",
-        "name": "siyuan-comment",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README_en_US.md"
-        },
-        "url": "https://github.com/HaoCeans/siyuan-comment",
-        "version": "3.2.0"
-      },
-      "packageZipAssetId": 915528015,
-      "packageZipSha256": "99978b4839d51693ffa6308044cf1849c60ce36147c98300709ce207cbbfbe8c",
-      "repoRef": "v3.2.0",
-      "size": 1137174,
-      "stars": 6,
-      "updated": "2026-12-21T11:31:19Z",
-      "url": "HaoCeans/siyuan-comment@99978b4"
     },
     {
       "created": "2026-11-01T05:29:22Z",
