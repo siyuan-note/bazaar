@@ -1,6 +1,104 @@
 {
   "repos": [
     {
+      "created": "2026-12-22T11:53:34Z",
+      "installSize": 6170422,
+      "openIssues": 0,
+      "package": {
+        "author": "Berry-147",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Read-only Shiki syntax highlighting for SiYuan code blocks with a bundled common-language offline runtime and light/dark adaptive themes.",
+          "zh-CN": "为思源代码块提供 Shiki 只读语法高亮预览，内置常用语言离线运行时并自动适配明暗主题。",
+          "zh_CN": "为思源代码块提供 Shiki 只读语法高亮预览，内置常用语言离线运行时并自动适配明暗主题。"
+        },
+        "displayName": {
+          "default": "Shiki Code Preview",
+          "zh-CN": "Shiki 代码块预览",
+          "zh_CN": "Shiki 代码块预览"
+        },
+        "frontends": [
+          "desktop"
+        ],
+        "icon": "",
+        "keywords": [
+          "代码块",
+          "语法高亮",
+          "Shiki",
+          "VS Code",
+          "code block",
+          "syntax highlighting"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-shiki-code-preview",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/Berry-147/siyuan_plugin",
+        "version": "0.1.7"
+      },
+      "packageZipAssetId": 924901693,
+      "packageZipSha256": "b817eb41b6f965119dac2508ddbe5b6e921ff617d9bcd6411da77694c07c2255",
+      "repoRef": "v0.1.7",
+      "size": 875494,
+      "stars": 0,
+      "updated": "2026-12-23T00:58:01Z",
+      "url": "Berry-147/siyuan_plugin@b817eb4"
+    },
+    {
+      "created": "2026-12-02T10:34:57Z",
+      "installSize": 373865,
+      "openIssues": 0,
+      "package": {
+        "author": "HeathQ",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Adds browser-style tabs to the built-in AI agent panel for quick switching between sessions.",
+          "zh-CN": "为内置 AI 智能体面板添加会话标签栏，快速在多个会话之间切换。"
+        },
+        "displayName": {
+          "default": "Agent Session Tabs",
+          "zh-CN": "智能体会话标签页"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "agent",
+          "ai",
+          "tabs",
+          "session",
+          "智能体",
+          "标签页"
+        ],
+        "minAppVersion": "3.8.12",
+        "name": "siyuan-agent-session-tabs",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/qhmoonlight/siyuan-agent-session-tabs",
+        "version": "0.5.0"
+      },
+      "packageZipAssetId": 924795001,
+      "packageZipSha256": "38156a49873630a8537c5832e06856d9463426c8a2657aab3320e5ca3421e55d",
+      "repoRef": "0.5.0",
+      "size": 115491,
+      "stars": 0,
+      "updated": "2026-12-23T00:32:04Z",
+      "url": "qhmoonlight/siyuan-agent-session-tabs@38156a4"
+    },
+    {
       "created": "2026-12-22T23:50:58Z",
       "installSize": 363792,
       "openIssues": 0,
@@ -50,46 +148,6 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
-      },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
-      "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
-    },
-    {
-      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -132,6 +190,46 @@
       "stars": 0,
       "updated": "2026-12-22T23:50:57Z",
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
     },
     {
       "created": "2026-11-06T10:54:51Z",
@@ -1195,54 +1293,6 @@
       "stars": 0,
       "updated": "2026-12-22T13:06:30Z",
       "url": "walkongrass/ddd-drawio@d783883"
-    },
-    {
-      "created": "2026-12-22T11:53:34Z",
-      "installSize": 84331,
-      "openIssues": 0,
-      "package": {
-        "author": "Berry-147",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Read-only Shiki syntax highlighting for SiYuan code blocks, styled with VS Code Light+ / Dark+ themes.",
-          "zh-CN": "为思源代码块提供 Shiki 只读语法高亮，使用 VS Code Light+ / Dark+ 配色并自动适配明暗主题。",
-          "zh_CN": "为思源代码块提供 Shiki 只读语法高亮，使用 VS Code Light+ / Dark+ 配色并自动适配明暗主题。"
-        },
-        "displayName": {
-          "default": "Shiki Code Preview",
-          "zh-CN": "Shiki 代码块预览",
-          "zh_CN": "Shiki 代码块预览"
-        },
-        "frontends": [
-          "desktop"
-        ],
-        "icon": "",
-        "keywords": [
-          "代码块",
-          "语法高亮",
-          "Shiki",
-          "VS Code",
-          "code block",
-          "syntax highlighting"
-        ],
-        "minAppVersion": "3.9.0",
-        "name": "siyuan-shiki-code-preview",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/Berry-147/siyuan_plugin",
-        "version": "0.1.5"
-      },
-      "packageZipAssetId": 921251058,
-      "packageZipSha256": "576c6baf8723363cb622e5cc4dbf6cbdfb5c91382a0ebc105fd1d6b578d4d218",
-      "repoRef": "v0.1.5",
-      "size": 18464,
-      "stars": 0,
-      "updated": "2026-12-22T11:53:34Z",
-      "url": "Berry-147/siyuan_plugin@576c6ba"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -5391,56 +5441,6 @@
       "stars": 0,
       "updated": "2026-12-16T09:50:34Z",
       "url": "Fly1018/siyuan-tree-beautifier@5083342"
-    },
-    {
-      "created": "2026-12-02T10:34:57Z",
-      "installSize": 309828,
-      "openIssues": 0,
-      "package": {
-        "author": "HeathQ",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Adds browser-style tabs to the built-in AI agent panel for quick switching between sessions.",
-          "zh-CN": "为内置 AI 智能体面板添加会话标签栏，快速在多个会话之间切换。"
-        },
-        "displayName": {
-          "default": "Agent Session Tabs",
-          "zh-CN": "智能体会话标签页"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "agent",
-          "ai",
-          "tabs",
-          "session",
-          "智能体",
-          "标签页"
-        ],
-        "minAppVersion": "3.8.12",
-        "name": "siyuan-agent-session-tabs",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/qhmoonlight/siyuan-agent-session-tabs",
-        "version": "0.4.2"
-      },
-      "packageZipAssetId": 889704242,
-      "packageZipSha256": "7a3e63a729548a3e24673b7de75d8e7d7a11ea961fab676828b59e8d09dbbf9c",
-      "repoRef": "0.4.2",
-      "size": 99142,
-      "stars": 1,
-      "updated": "2026-12-16T09:34:08Z",
-      "url": "qhmoonlight/siyuan-agent-session-tabs@7a3e63a"
     },
     {
       "created": "2026-12-16T09:21:35Z",
