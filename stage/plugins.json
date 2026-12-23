@@ -1,6 +1,63 @@
 {
   "repos": [
     {
+      "created": "2026-12-23T08:50:40Z",
+      "installSize": 1729030,
+      "openIssues": 0,
+      "package": {
+        "author": "YanyingWei1997",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A SiYuan-native multi-module workbench homepage integrating Notebook Organization, Zotero Deep Literature Reading, Research Proposal Writing &amp; Prompt Studio, Research Grants Compliance, Personal Accounting with Reimbursement Sync, Project Receivables, and Xiaohongshu/WeChat Creator Studio.",
+          "zh-CN": "专为思源笔记打造的一体化个人与科研工作台：涵盖智能笔记本整理、Zotero 文献精读、课题基金写作与三栏批注 AI 工作台、科研经费材料保障、个人记账与报销联动、货款回收及小红书/公众号图文内容工坊。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Academic &amp; Personal Workbench",
+          "zh-CN": "思源全能工作台 · 主页"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "homepage",
+          "dashboard",
+          "workbench",
+          "academic",
+          "zotero",
+          "grant",
+          "accounting",
+          "pomodoro",
+          "creator",
+          "主页",
+          "工作台",
+          "科研",
+          "文献阅读",
+          "记账",
+          "课题写作"
+        ],
+        "minAppVersion": "3.5.0",
+        "name": "siyuan-plugin-carrot-home",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/YanyingWei1997/siyuan-theme",
+        "version": "2.6.0"
+      },
+      "packageZipAssetId": 926855178,
+      "packageZipSha256": "5ebcbe42719f8fb1ba000eb6ba80c8f754c8bce96c94a730674bae03f748d645",
+      "repoRef": "v2.6.0",
+      "size": 642797,
+      "stars": 0,
+      "updated": "2026-12-23T08:50:40Z",
+      "url": "YanyingWei1997/siyuan-theme@5ebcbe4"
+    },
+    {
       "created": "2026-12-18T06:44:49Z",
       "installSize": 1283617,
       "openIssues": 0,
@@ -1679,6 +1736,106 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
+      "installSize": 640864,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
+          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
+        },
+        "displayName": {
+          "default": "Jiumu Reader",
+          "zh_CN": "九木阅读"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "rss",
+          "atom",
+          "feed",
+          "reader",
+          "news"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "rss-reader",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/rss-reader",
+        "version": "0.11.15"
+      },
+      "packageZipAssetId": 920805422,
+      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
+      "repoRef": "0.11.15",
+      "size": 177940,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/rss-reader@a31a9ad"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 147531,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
+          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Block Publish",
+          "zh-CN": "块发布"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "publish",
+          "post",
+          "share",
+          "weibo",
+          "jike",
+          "发布",
+          "微博",
+          "即刻",
+          "块",
+          "动态"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-block-share",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
+        "version": "0.3.0"
+      },
+      "packageZipAssetId": 920805858,
+      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
+      "repoRef": "0.3.0",
+      "size": 45954,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-block-share@5092a35"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
       "installSize": 147897,
       "openIssues": 0,
       "package": {
@@ -1780,106 +1937,6 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 640864,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
-          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
-        },
-        "displayName": {
-          "default": "Jiumu Reader",
-          "zh_CN": "九木阅读"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "rss",
-          "atom",
-          "feed",
-          "reader",
-          "news"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "rss-reader",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/rss-reader",
-        "version": "0.11.15"
-      },
-      "packageZipAssetId": 920805422,
-      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
-      "repoRef": "0.11.15",
-      "size": 177940,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/rss-reader@a31a9ad"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 147531,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
-          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Block Publish",
-          "zh-CN": "块发布"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "publish",
-          "post",
-          "share",
-          "weibo",
-          "jike",
-          "发布",
-          "微博",
-          "即刻",
-          "块",
-          "动态"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-block-share",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
-        "version": "0.3.0"
-      },
-      "packageZipAssetId": 920805858,
-      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
-      "repoRef": "0.3.0",
-      "size": 45954,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:20Z",
