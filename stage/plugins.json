@@ -1,6 +1,58 @@
 {
   "repos": [
     {
+      "created": "2026-12-23T12:04:35Z",
+      "installSize": 759454,
+      "openIssues": 0,
+      "package": {
+        "author": "qislirus",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "思源番茄钟：倒计时与正向计时，专注记录以提示块写入日记或指定文档，支持历史记录与专注数据统计。"
+        },
+        "displayName": {
+          "default": "Tomato",
+          "zh-CN": "番茄钟"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "pomodoro",
+          "tomato",
+          "timer",
+          "focus",
+          "statistics",
+          "siyuan",
+          "番茄钟",
+          "专注",
+          "计时",
+          "统计"
+        ],
+        "minAppVersion": "3.8.8",
+        "name": "siyuan-tomato",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/qislirus/siyuan-tomato",
+        "version": "0.2.2"
+      },
+      "packageZipAssetId": 927737594,
+      "packageZipSha256": "38f9147490540c8f0a6881e51461b26cc5fc0fa55f9101cb80d48d5401222bba",
+      "repoRef": "v0.2.2",
+      "size": 609618,
+      "stars": 0,
+      "updated": "2026-12-23T12:04:35Z",
+      "url": "qislirus/siyuan-tomato@38f9147"
+    },
+    {
       "created": "2026-11-10T08:49:03Z",
       "installSize": 888570,
       "openIssues": 0,
@@ -1983,58 +2035,48 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 141812,
+      "installSize": 640864,
       "openIssues": 0,
       "package": {
         "author": "enneaa",
-        "backends": [
-          "all"
-        ],
         "description": {
-          "default": "Merge a whole document into another document with block-ID-preserving move, sub-document relocation and reference rewriting; split headings/list items into new documents keeping block references; merge a document reference back into the current document (content moves in, references retargeted). Fully undoable.",
-          "zh-CN": "合并拆分工具：整篇文档合并到另一文档（块 ID 不变、引用自动改写、子文档随迁为目标的子文档、原文档进回收站，可一键撤销）；标题/列表项拆分为新文档并留引用；文档引用可并回当前文档（原文档内容搬回引用位置、引用改写指向该位置、原文档进回收站）；删除确认框可选择把引用转为纯文本、清理仅被这些文档引用的附件（选择会记住）。"
+          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
+          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
         },
-        "disabledInPublish": true,
         "displayName": {
-          "default": "Merge Split",
-          "zh-CN": "合并拆分"
+          "default": "Jiumu Reader",
+          "zh_CN": "九木阅读"
         },
         "frontends": [
           "desktop",
-          "desktop-window",
           "mobile",
           "browser-desktop",
           "browser-mobile"
         ],
         "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
         "keywords": [
-          "merge",
-          "split",
-          "合并",
-          "拆分",
-          "块",
-          "文档",
-          "undo"
+          "rss",
+          "atom",
+          "feed",
+          "reader",
+          "news"
         ],
         "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-merge-split",
+        "name": "rss-reader",
         "preview": "",
         "readme": {
           "default": "README.md"
         },
-        "url": "https://github.com/enneaa/siyuan-plugin-merge-split",
-        "version": "0.9.3"
+        "url": "https://github.com/enneaa/rss-reader",
+        "version": "0.11.15"
       },
-      "packageZipAssetId": 920806298,
-      "packageZipSha256": "84d437a206e0cf2880330e92a4949a23c897f4c85d47243da9df0a1890ab0e36",
-      "repoRef": "0.9.3",
-      "size": 39634,
+      "packageZipAssetId": 920805422,
+      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
+      "repoRef": "0.11.15",
+      "size": 177940,
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-merge-split@84d437a"
+      "url": "enneaa/rss-reader@a31a9ad"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -2087,48 +2129,58 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 640864,
+      "installSize": 141812,
       "openIssues": 0,
       "package": {
         "author": "enneaa",
+        "backends": [
+          "all"
+        ],
         "description": {
-          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
-          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
+          "default": "Merge a whole document into another document with block-ID-preserving move, sub-document relocation and reference rewriting; split headings/list items into new documents keeping block references; merge a document reference back into the current document (content moves in, references retargeted). Fully undoable.",
+          "zh-CN": "合并拆分工具：整篇文档合并到另一文档（块 ID 不变、引用自动改写、子文档随迁为目标的子文档、原文档进回收站，可一键撤销）；标题/列表项拆分为新文档并留引用；文档引用可并回当前文档（原文档内容搬回引用位置、引用改写指向该位置、原文档进回收站）；删除确认框可选择把引用转为纯文本、清理仅被这些文档引用的附件（选择会记住）。"
         },
+        "disabledInPublish": true,
         "displayName": {
-          "default": "Jiumu Reader",
-          "zh_CN": "九木阅读"
+          "default": "Merge Split",
+          "zh-CN": "合并拆分"
         },
         "frontends": [
           "desktop",
+          "desktop-window",
           "mobile",
           "browser-desktop",
           "browser-mobile"
         ],
         "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
         "keywords": [
-          "rss",
-          "atom",
-          "feed",
-          "reader",
-          "news"
+          "merge",
+          "split",
+          "合并",
+          "拆分",
+          "块",
+          "文档",
+          "undo"
         ],
         "minAppVersion": "3.8.0",
-        "name": "rss-reader",
+        "name": "siyuan-plugin-merge-split",
         "preview": "",
         "readme": {
           "default": "README.md"
         },
-        "url": "https://github.com/enneaa/rss-reader",
-        "version": "0.11.15"
+        "url": "https://github.com/enneaa/siyuan-plugin-merge-split",
+        "version": "0.9.3"
       },
-      "packageZipAssetId": 920805422,
-      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
-      "repoRef": "0.11.15",
-      "size": 177940,
+      "packageZipAssetId": 920806298,
+      "packageZipSha256": "84d437a206e0cf2880330e92a4949a23c897f4c85d47243da9df0a1890ab0e36",
+      "repoRef": "0.9.3",
+      "size": 39634,
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/rss-reader@a31a9ad"
+      "url": "enneaa/siyuan-plugin-merge-split@84d437a"
     },
     {
       "created": "2026-12-22T11:14:21Z",
