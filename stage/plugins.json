@@ -1,6 +1,69 @@
 {
   "repos": [
     {
+      "created": "2026-12-07T10:24:46Z",
+      "installSize": 2265116,
+      "openIssues": 0,
+      "package": {
+        "author": "walkongrass",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "A daily-note-native task kanban with a CalDAV meeting column and meeting history, Markdown-rich descriptions and progress with images, a recently-completed area (collapsed by default), private tasks (interface-level masking and unlock), timeline, reminders and Markdown / HTML / zip export. Runs on desktop and the SiYuan mobile app.",
+          "zh-CN": "把日记里的原生任务汇总为四列看板：支持会议日历同步与历史会议、Markdown 富文本描述与进展（含图片）、最近完成（默认折叠）、隐私任务（界面层打码与解锁）、时间线、到期提醒与 Markdown / HTML / zip 导出；支持桌面与思源手机 App。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Daily Todo Kanban",
+          "zh-CN": "日记任务看板"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window",
+          "mobile",
+          "browser-mobile"
+        ],
+        "funding": {
+          "links": [
+            {
+              "label": "微信赞赏",
+              "url": "https://gcore.jsdelivr.net/gh/walkongrass/daily-todo-kanban@1.7.1/images/wechat-reward.png"
+            }
+          ]
+        },
+        "icon": "icon.png",
+        "keywords": [
+          "todo",
+          "task",
+          "daily note",
+          "kanban"
+        ],
+        "minAppVersion": "3.8.3",
+        "name": "daily-todo-kanban",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/walkongrass/daily-todo-kanban",
+        "version": "1.7.1"
+      },
+      "packageZipAssetId": 926119026,
+      "packageZipSha256": "f34251842afead39172d961a7f087da09937483de7a3567dc91bf09f72da527e",
+      "repoRef": "1.7.1",
+      "size": 1665352,
+      "stars": 0,
+      "updated": "2026-12-23T06:01:22Z",
+      "url": "walkongrass/daily-todo-kanban@f342518"
+    },
+    {
       "created": "2026-02-08T18:58:44Z",
       "installSize": 20967081,
       "openIssues": 0,
@@ -1443,61 +1506,6 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 147531,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
-          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Block Publish",
-          "zh-CN": "块发布"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "publish",
-          "post",
-          "share",
-          "weibo",
-          "jike",
-          "发布",
-          "微博",
-          "即刻",
-          "块",
-          "动态"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-block-share",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
-        "version": "0.3.0"
-      },
-      "packageZipAssetId": 920805858,
-      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
-      "repoRef": "0.3.0",
-      "size": 45954,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-block-share@5092a35"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
       "installSize": 141812,
       "openIssues": 0,
       "package": {
@@ -1599,6 +1607,61 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 147531,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
+          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Block Publish",
+          "zh-CN": "块发布"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "publish",
+          "post",
+          "share",
+          "weibo",
+          "jike",
+          "发布",
+          "微博",
+          "即刻",
+          "块",
+          "动态"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-block-share",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
+        "version": "0.3.0"
+      },
+      "packageZipAssetId": 920805858,
+      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
+      "repoRef": "0.3.0",
+      "size": 45954,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:20Z",
@@ -2354,69 +2417,6 @@
       "stars": 0,
       "updated": "2026-12-22T05:07:28Z",
       "url": "LunaNorth/QingTrail@5235f54"
-    },
-    {
-      "created": "2026-12-07T10:24:46Z",
-      "installSize": 2264231,
-      "openIssues": 0,
-      "package": {
-        "author": "walkongrass",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "A daily-note-native task kanban with a CalDAV meeting column and meeting history, Markdown-rich descriptions and progress with images, a recently-completed area (collapsed by default), private tasks (interface-level masking and unlock), timeline, reminders and Markdown / HTML / zip export. Runs on desktop and the SiYuan mobile app.",
-          "zh-CN": "把日记里的原生任务汇总为四列看板：支持会议日历同步与历史会议、Markdown 富文本描述与进展（含图片）、最近完成（默认折叠）、隐私任务（界面层打码与解锁）、时间线、到期提醒与 Markdown / HTML / zip 导出；支持桌面与思源手机 App。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Daily Todo Kanban",
-          "zh-CN": "日记任务看板"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window",
-          "mobile",
-          "browser-mobile"
-        ],
-        "funding": {
-          "links": [
-            {
-              "label": "微信赞赏",
-              "url": "https://gcore.jsdelivr.net/gh/walkongrass/daily-todo-kanban@1.7.0/images/wechat-reward.png"
-            }
-          ]
-        },
-        "icon": "icon.png",
-        "keywords": [
-          "todo",
-          "task",
-          "daily note",
-          "kanban"
-        ],
-        "minAppVersion": "3.8.3",
-        "name": "daily-todo-kanban",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/walkongrass/daily-todo-kanban",
-        "version": "1.7.0"
-      },
-      "packageZipAssetId": 919387562,
-      "packageZipSha256": "be5890c85bec633110b7cdb438703f5067569653dc6e858e2df13f927db8edfe",
-      "repoRef": "1.7.0",
-      "size": 1665173,
-      "stars": 0,
-      "updated": "2026-12-22T03:48:06Z",
-      "url": "walkongrass/daily-todo-kanban@be5890c"
     },
     {
       "created": "2026-12-07T10:22:55Z",
