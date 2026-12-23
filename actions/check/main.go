@@ -564,8 +564,8 @@ func resolveMaintainerChangeLegacy(packageType rules.PackageType, newOwnerRepo, 
 	if oldOwnerRepo == "" {
 		// PreviousRepos 有键时值不应为空；落到这里是内部状态异常，不是作者列表写法问题。
 		return "", "", []rules.Issue{rules.IssueFromErr(rules.LocalizedErr(
-			fmt.Sprintf("内部错误：已将 `%s` 识别为更换维护者，但缺少对应的原 `owner/repo`。请联系集市维护者。", newOwnerRepo),
-			fmt.Sprintf("Internal error: `%s` was detected as a maintainer change, but the previous `owner/repo` is missing. Please contact a bazaar maintainer.", newOwnerRepo),
+			fmt.Sprintf("内部错误：已将 `%s` 识别为更换维护者，但缺少对应的原 `owner/repo`。", newOwnerRepo),
+			fmt.Sprintf("Internal error: `%s` was detected as a maintainer change, but the previous `owner/repo` is missing.", newOwnerRepo),
 			nil,
 		))}
 	}
@@ -573,16 +573,16 @@ func resolveMaintainerChangeLegacy(packageType rules.PackageType, newOwnerRepo, 
 	if err != nil {
 		logger.Errorf("load stage repo [%s] for maintainer change failed: %s", oldOwnerRepo, err)
 		return "", "", []rules.Issue{rules.IssueFromErr(rules.LocalizedErr(
-			fmt.Sprintf("更换维护者检查失败：读取原仓库 `%s` 的 stage 条目出错：%v。请联系集市维护者。", oldOwnerRepo, err),
-			fmt.Sprintf("Maintainer-change check failed: error reading the stage entry for previous repo `%s`: %v. Please contact a bazaar maintainer.", oldOwnerRepo, err),
+			fmt.Sprintf("更换维护者检查失败：读取原仓库 `%s` 的 stage 条目出错：%v。", oldOwnerRepo, err),
+			fmt.Sprintf("Maintainer-change check failed: error reading the stage entry for previous repo `%s`: %v.", oldOwnerRepo, err),
 			err,
 		))}
 	}
 	if oldStage == nil || oldStage.Package.Name == "" {
 		// TXT 侧已是「旧路径 → 新路径」，但 stage 没有旧包元数据，无法做 name/version 连续性校验。
 		return "", "", []rules.Issue{rules.IssueFromErr(rules.LocalizedErr(
-			fmt.Sprintf("内部错误：已将 `%s` → `%s` 识别为更换维护者，但集市 stage 中没有原仓库 `%s` 的记录。请联系集市维护者。", oldOwnerRepo, newOwnerRepo, oldOwnerRepo),
-			fmt.Sprintf("Internal error: `%s` → `%s` was detected as a maintainer change, but the bazaar stage has no entry for previous repo `%s`. Please contact a bazaar maintainer.", oldOwnerRepo, newOwnerRepo, oldOwnerRepo),
+			fmt.Sprintf("内部错误：已将 `%s` → `%s` 识别为更换维护者，但集市 stage 中没有原仓库 `%s` 的记录。", oldOwnerRepo, newOwnerRepo, oldOwnerRepo),
+			fmt.Sprintf("Internal error: `%s` → `%s` was detected as a maintainer change, but the bazaar stage has no entry for previous repo `%s`.", oldOwnerRepo, newOwnerRepo, oldOwnerRepo),
 			nil,
 		))}
 	}

@@ -89,8 +89,8 @@ func fetchLatestReleaseWithZip(ctx context.Context, client *github.Client, owner
 	var info LatestRelease
 	if client == nil {
 		return info, rules.LocalizedErr(
-			"内部错误：无法获取 Latest Release，GitHub 客户端未初始化。这通常是集市检查流程配置问题，请联系维护者。",
-			"Internal error: couldn't fetch the Latest Release because the GitHub client isn't initialized. This usually means a bazaar checker config problem — please contact a maintainer.",
+			"内部错误：无法获取 Latest Release，GitHub 客户端未初始化。这通常是集市检查流程配置问题。",
+			"Internal error: couldn't fetch the Latest Release because the GitHub client isn't initialized. This usually means a bazaar checker config problem.",
 			ErrNoLatestRelease,
 		)
 	}

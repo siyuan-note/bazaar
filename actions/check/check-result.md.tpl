@@ -94,6 +94,10 @@ This PR changes the package maintainer. Please read the process guide and `@` th
 
 We found the following issues. Please fix them, rebuild `package.zip`, publish a new Release, and mark that Release as Latest.
 
+如果对检查结果有疑问或需要协助，请在本 PR 中留言说明，并在同一条评论中手动提及相关的集市维护者。
+
+If you have questions about the check result or need help, please explain the situation in a comment on this PR and mention the relevant bazaar maintainer directly in that same comment.
+
 ---
   {{- end }}
 

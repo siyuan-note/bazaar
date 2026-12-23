@@ -130,4 +130,4 @@
 
 ## 其他疑问
 
-请提交 [issue](https://github.com/siyuan-note/bazaar/issues)
+需要集市维护者协助时，请在同一条留言中说明情况，并手动提及相关的维护者。如果已有相关 Issue 或 PR，请在原帖回复；否则请提交新的 [Issue](https://github.com/siyuan-note/bazaar/issues)。

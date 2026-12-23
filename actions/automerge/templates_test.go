@@ -130,6 +130,8 @@ func TestEscalateBody(t *testing.T) {
 			"### 需人工审查（未能通知到人）/ Manual review needed (nobody notified)",
 			"未能自动请求到任何审查者",
 			"didn't reach anyone",
+			"请在本 PR 中留言请求人工审查，并在同一条评论中手动提及相关的集市维护者",
+			"mention the relevant bazaar maintainer directly in that same comment",
 			"- 原因 / Reason: `add-name-occupied`",
 		} {
 			if !strings.Contains(body, want) {

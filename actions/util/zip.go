@@ -43,8 +43,8 @@ func DownloadAndUnzipPackageZip(ctx context.Context, client *github.Client, owne
 func DownloadPackageZip(ctx context.Context, client *github.Client, owner, repo string, assetID int64) ([]byte, error) {
 	if client == nil {
 		return nil, rules.LocalizedErr(
-			"内部错误：下载 `package.zip` 时 GitHub 客户端未初始化。这通常是集市检查流程配置问题，请联系维护者。",
-			"Internal error: the GitHub client isn't initialized while downloading `package.zip`. This usually means a bazaar checker config problem — please contact a maintainer.",
+			"内部错误：下载 `package.zip` 时 GitHub 客户端未初始化。这通常是集市检查流程配置问题。",
+			"Internal error: the GitHub client isn't initialized while downloading `package.zip`. This usually means a bazaar checker config problem.",
 			nil,
 		)
 	}
@@ -112,8 +112,8 @@ func UnzipPackageZipData(data []byte) (unzipDir string, cleanup func(), err erro
 	workDir, err := os.MkdirTemp("", "bazaar-*")
 	if err != nil {
 		return "", cleanup, rules.LocalizedErr(
-			fmt.Sprintf("内部错误：解压 `package.zip` 时无法创建临时目录：%v。请联系维护者。", err),
-			fmt.Sprintf("Internal error: couldn't create a temp directory while extracting `package.zip`: %v. Please contact a maintainer.", err),
+			fmt.Sprintf("内部错误：解压 `package.zip` 时无法创建临时目录：%v。", err),
+			fmt.Sprintf("Internal error: couldn't create a temp directory while extracting `package.zip`: %v.", err),
 			err,
 		)
 	}
@@ -133,8 +133,8 @@ func unzipPackageZipData(workDir string, data []byte) (string, error) {
 	tmpZipPath := filepath.Join(workDir, "package.zip")
 	if err := os.WriteFile(tmpZipPath, data, 0644); err != nil {
 		return "", rules.LocalizedErr(
-			fmt.Sprintf("内部错误：保存 `package.zip` 时写入失败：%v。请联系维护者。", err),
-			fmt.Sprintf("Internal error: failed to save `package.zip`: %v. Please contact a maintainer.", err),
+			fmt.Sprintf("内部错误：保存 `package.zip` 时写入失败：%v。", err),
+			fmt.Sprintf("Internal error: failed to save `package.zip`: %v.", err),
 			err,
 		)
 	}

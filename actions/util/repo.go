@@ -37,8 +37,8 @@ var licenseFileNames = []string{"LICENSE", "LICENSE.txt"}
 func CheckRepoPublic(ctx context.Context, client *github.Client, owner, repo string) error {
 	if client == nil {
 		return rules.LocalizedErr(
-			"内部错误：无法检查仓库是否公开，GitHub 客户端未初始化。这通常是集市检查流程配置问题，请联系维护者。",
-			"Internal error: couldn't check whether the repository is public because the GitHub client isn't initialized. This usually means a bazaar checker config problem — please contact a maintainer.",
+			"内部错误：无法检查仓库是否公开，GitHub 客户端未初始化。这通常是集市检查流程配置问题。",
+			"Internal error: couldn't check whether the repository is public because the GitHub client isn't initialized. This usually means a bazaar checker config problem.",
 			ErrRepoNotPublic,
 		)
 	}
@@ -70,8 +70,8 @@ func CheckRepoPublic(ctx context.Context, client *github.Client, owner, repo str
 func CheckRepoLicenseFile(ctx context.Context, client *github.Client, owner, repo string) error {
 	if client == nil {
 		return rules.LocalizedErr(
-			"内部错误：无法检查许可证文件，GitHub 客户端未初始化。这通常是集市检查流程配置问题，请联系维护者。",
-			"Internal error: couldn't check for a license file because the GitHub client isn't initialized. This usually means a bazaar checker config problem — please contact a maintainer.",
+			"内部错误：无法检查许可证文件，GitHub 客户端未初始化。这通常是集市检查流程配置问题。",
+			"Internal error: couldn't check for a license file because the GitHub client isn't initialized. This usually means a bazaar checker config problem.",
 			ErrRepoNoLicense,
 		)
 	}

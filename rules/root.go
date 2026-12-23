@@ -26,8 +26,8 @@ import (
 func ResolvePackageRoot(path string) (string, error) {
 	if path == "" {
 		return "", LocalizedErr(
-			"内部错误：未能定位 `package.zip` 的解压目录。这通常是集市检查流程配置问题，请联系维护者。",
-			"Internal error: couldn't locate the extracted `package.zip` directory. This usually means a bazaar checker config problem — please contact a maintainer.",
+			"内部错误：未能定位 `package.zip` 的解压目录。这通常是集市检查流程配置问题。",
+			"Internal error: couldn't locate the extracted `package.zip` directory. This usually means a bazaar checker config problem.",
 			nil,
 		)
 	}

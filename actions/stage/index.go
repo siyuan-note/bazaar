@@ -158,8 +158,8 @@ func indexPackage(
 	if sizeErr != nil {
 		logger.Errorf("stat package [%s] size failed: %s", repoURL, sizeErr)
 		issues = stageInternalIssue(
-			"校验通过后统计解压目录体积失败。这通常是集市 Stage 流程内部问题，请联系维护者。",
-			"Failed to measure the unzipped package size after checks passed. This is usually an internal Stage issue — please contact a maintainer.",
+			"校验通过后统计解压目录体积失败。这通常是集市 Stage 流程内部问题。",
+			"Failed to measure the unzipped package size after checks passed. This is usually an internal Stage issue.",
 		)
 		return
 	}
@@ -173,8 +173,8 @@ func indexPackage(
 	if uploadErr := util.UploadOSS(githubContext, key, data); uploadErr != nil {
 		logger.Errorf("upload package [%s] failed: %s", repoURL, uploadErr)
 		issues = stageInternalIssue(
-			"上传 `package.zip` 到对象存储失败。这通常是集市 Stage 流程或存储配置问题，请联系维护者。",
-			"Failed to upload `package.zip` to object storage. This is usually a Stage pipeline or storage config issue — please contact a maintainer.",
+			"上传 `package.zip` 到对象存储失败。这通常是集市 Stage 流程或存储配置问题。",
+			"Failed to upload `package.zip` to object storage. This is usually a Stage pipeline or storage config issue.",
 		)
 		return
 	}
@@ -191,8 +191,8 @@ func indexPackage(
 	if waitErr := g.Wait(); waitErr != nil {
 		logger.Errorf("upload package [%s] root files failed: %s", repoURL, waitErr)
 		issues = stageInternalIssue(
-			"上传包根目录文件到对象存储失败。这通常是集市 Stage 流程或存储配置问题，请联系维护者。",
-			"Failed to upload package root files to object storage. This is usually a Stage pipeline or storage config issue — please contact a maintainer.",
+			"上传包根目录文件到对象存储失败。这通常是集市 Stage 流程或存储配置问题。",
+			"Failed to upload package root files to object storage. This is usually a Stage pipeline or storage config issue.",
 		)
 		return
 	}

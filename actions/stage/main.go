@@ -449,8 +449,8 @@ func performStage(packageType rules.PackageType, occupiedNames map[string]struct
 					Release:     releaseInfo,
 					Hash:        hash,
 					Issues: stageInternalIssue(
-						"获取仓库 Star / Open Issues 统计失败，本轮未更新入库。请稍后重试；若持续失败请联系维护者。",
-						"Failed to fetch repository star / open-issue stats, so this run did not update the staged package. Please retry later; if it keeps failing, contact a maintainer.",
+						"获取仓库 Star / Open Issues 统计失败，本轮未更新入库。请稍后重试。",
+						"Failed to fetch repository star / open-issue stats, so this run did not update the staged package. Please retry later.",
 					),
 				})
 				return nil

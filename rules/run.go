@@ -58,8 +58,8 @@ func stepOwnerRepo(c *Context) {
 	}
 	if strings.TrimSpace(c.OwnerRepo) == "" {
 		c.Add(issue(
-			"内部错误：未提供待检查的 GitHub 仓库（`owner/repo`）。这通常是集市检查流程配置问题，请联系维护者。",
-			"Internal error: no GitHub repo (`owner/repo`) was provided for checking. This usually means a bazaar checker config problem — please contact a maintainer.",
+			"内部错误：未提供待检查的 GitHub 仓库（`owner/repo`）。这通常是集市检查流程配置问题。",
+			"Internal error: no GitHub repo (`owner/repo`) was provided for checking. This usually means a bazaar checker config problem.",
 		))
 		c.Halt()
 		return
@@ -159,8 +159,8 @@ func stepManifest(c *Context) {
 	if !ok {
 		// stepOwnerRepo 已通过时不应发生；仍记一条内部错误，避免静默跳过字段校验。
 		c.Add(issue(
-			fmt.Sprintf("内部错误：仓库标识 `%s` 无法解析为 `owner/repo`。这通常是集市检查流程内部状态不一致，请联系维护者。", c.OwnerRepo),
-			fmt.Sprintf("Internal error: repo id `%s` couldn't be parsed as `owner/repo`. This usually means inconsistent checker state — please contact a maintainer.", c.OwnerRepo),
+			fmt.Sprintf("内部错误：仓库标识 `%s` 无法解析为 `owner/repo`。这通常是集市检查流程内部状态不一致。", c.OwnerRepo),
+			fmt.Sprintf("Internal error: repo id `%s` couldn't be parsed as `owner/repo`. This usually means inconsistent checker state.", c.OwnerRepo),
 		))
 		return
 	}

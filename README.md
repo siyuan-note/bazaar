@@ -130,4 +130,4 @@ The name is inspired by the book _[The Cathedral and the Bazaar](https://en.wiki
 
 ## Other questions
 
-Please open an [issue](https://github.com/siyuan-note/bazaar/issues).
+If you need help from a bazaar maintainer, describe the situation and mention the relevant maintainer directly in the same message. Reply in the relevant issue or PR if one exists; otherwise, open a new [issue](https://github.com/siyuan-note/bazaar/issues).

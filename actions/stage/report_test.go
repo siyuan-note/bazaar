@@ -102,8 +102,8 @@ func TestFormatStageFailIssueBody(t *testing.T) {
 		"A separate pull request is not required",
 		"数小时内自动同步",
 		"within a few hours",
-		"可直接在本 Issue 中回复",
-		"please reply in this issue",
+		"请在本 Issue 中回复说明，并在同一条评论中手动提及相关的集市维护者",
+		"explain the situation in a comment on this issue and mention the relevant bazaar maintainer directly in that same comment",
 		"检查的 Release / Checked release: [v1.2.3](https://github.com/owner/repo/releases/tag/v1.2.3)",
 		"package hash `abc123`",
 		"发布（或更新）标记为 Latest 的 GitHub Release",
@@ -116,6 +116,9 @@ func TestFormatStageFailIssueBody(t *testing.T) {
 		if !strings.Contains(body, want) {
 			t.Fatalf("formatStageFailIssueBody missing %q\nbody:\n%s", want, body)
 		}
+	}
+	if strings.Count(body, "@") != 1 {
+		t.Fatalf("only the package owner should be mentioned\n%s", body)
 	}
 	introIdx := strings.Index(body, "请先修复下列问题")
 	issueIdx := strings.Index(body, "[01]")

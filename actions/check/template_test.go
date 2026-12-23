@@ -74,6 +74,8 @@ func TestCheckResultTemplate(t *testing.T) {
 		"Latest Release: [v0.0.1](https://github.com/siyuan-note/plugin-sample/releases/tag/v0.0.1)",
 		"检测到以下问题，请在修复之后重新打包 `package.zip` 发布新的 Release，并将 Release 标记为 Latest。",
 		"We found the following issues. Please fix them, rebuild `package.zip`, publish a new Release, and mark that Release as Latest.",
+		"请在本 PR 中留言说明，并在同一条评论中手动提及相关的集市维护者",
+		"explain the situation in a comment on this PR and mention the relevant bazaar maintainer directly in that same comment",
 		// 安装入口只在检查通过且取到 Release 的仓库下给出，一行小字号，带上仓库路径、tag 与语种
 		"<sub>[在思源中试用本次 Release](https://siyuan-note.github.io/bazaar/install/?repo=siyuan-note/plugin-sample&tag=v0.0.1&lang=zh-CN)",
 		"[Try this Release in SiYuan](https://siyuan-note.github.io/bazaar/install/?repo=siyuan-note/plugin-sample&tag=v0.0.1&lang=en)</sub>",
@@ -142,8 +144,9 @@ func TestCheckResultTemplate_ParseError(t *testing.T) {
 		"Fix this file in the PR (one `owner/repo` per line, with no extra blank lines or repeated entries), then push a new commit.",
 		// bazaar 主分支的副本：明确与本 PR 无关，指引等维护者
 		"#### `themes.txt` — bazaar 主分支最新版本 / latest bazaar main",
-		"这不是本 PR 引入的问题：这份副本由 bazaar 维护者维护。",
+		"这不是本 PR 引入的问题：这份副本由集市维护者维护。",
 		"This is not caused by this PR: bazaar maintainers own this copy.",
+		"mention the relevant bazaar maintainer directly in that same comment",
 		"add the `Check` label to rerun the check.",
 	} {
 		if !strings.Contains(out, want) {

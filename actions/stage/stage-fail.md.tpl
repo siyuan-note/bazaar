@@ -9,9 +9,9 @@ Hello. Your bazaar package [{{ .OwnerRepo }}]({{ repoURL .OwnerRepo }}) (`{{ .Pa
 
 Please fix the issues listed below first, then rebuild `package.zip`, and publish (or update) a GitHub Release marked as Latest that includes the new `package.zip`. A separate pull request is not required; the index is usually synchronized automatically within a few hours.
 
-若对检查结果有疑问，可直接在本 Issue 中回复，集市维护者看到后会处理。
+如果对检查结果有疑问或需要协助，请在本 Issue 中回复说明，并在同一条评论中手动提及相关的集市维护者。
 
-If you have questions about the check result, please reply in this issue. Bazaar maintainers will follow up when they see it.
+If you have questions about the check result or need help, please explain the situation in a comment on this issue and mention the relevant bazaar maintainer directly in that same comment.
 {{- if .Release.URL }}
 
 检查的 Release / Checked release: [{{ .Release.Tag }}]({{ .Release.URL }}){{- if .Hash }} · package hash `{{ .Hash }}`{{- end }}
