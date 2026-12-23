@@ -1,6 +1,56 @@
 {
   "repos": [
     {
+      "created": "2026-12-02T10:34:57Z",
+      "installSize": 387337,
+      "openIssues": 0,
+      "package": {
+        "author": "HeathQ",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Adds browser-style tabs to the built-in AI agent panel for quick switching between sessions.",
+          "zh-CN": "为内置 AI 智能体面板添加会话标签栏，快速在多个会话之间切换。"
+        },
+        "displayName": {
+          "default": "Agent Session Tabs",
+          "zh-CN": "智能体会话标签页"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "agent",
+          "ai",
+          "tabs",
+          "session",
+          "智能体",
+          "标签页"
+        ],
+        "minAppVersion": "3.8.12",
+        "name": "siyuan-agent-session-tabs",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/qhmoonlight/siyuan-agent-session-tabs",
+        "version": "0.5.1"
+      },
+      "packageZipAssetId": 925009442,
+      "packageZipSha256": "6719c7df1e1995f3ae680b3c867445bf876c08bedf72ac865087b9dafcd5da05",
+      "repoRef": "0.5.1",
+      "size": 118326,
+      "stars": 0,
+      "updated": "2026-12-23T01:24:23Z",
+      "url": "qhmoonlight/siyuan-agent-session-tabs@6719c7d"
+    },
+    {
       "created": "2026-12-22T11:53:34Z",
       "installSize": 6170422,
       "openIssues": 0,
@@ -47,56 +97,6 @@
       "stars": 0,
       "updated": "2026-12-23T00:58:01Z",
       "url": "Berry-147/siyuan_plugin@b817eb4"
-    },
-    {
-      "created": "2026-12-02T10:34:57Z",
-      "installSize": 373865,
-      "openIssues": 0,
-      "package": {
-        "author": "HeathQ",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Adds browser-style tabs to the built-in AI agent panel for quick switching between sessions.",
-          "zh-CN": "为内置 AI 智能体面板添加会话标签栏，快速在多个会话之间切换。"
-        },
-        "displayName": {
-          "default": "Agent Session Tabs",
-          "zh-CN": "智能体会话标签页"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "agent",
-          "ai",
-          "tabs",
-          "session",
-          "智能体",
-          "标签页"
-        ],
-        "minAppVersion": "3.8.12",
-        "name": "siyuan-agent-session-tabs",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/qhmoonlight/siyuan-agent-session-tabs",
-        "version": "0.5.0"
-      },
-      "packageZipAssetId": 924795001,
-      "packageZipSha256": "38156a49873630a8537c5832e06856d9463426c8a2657aab3320e5ca3421e55d",
-      "repoRef": "0.5.0",
-      "size": 115491,
-      "stars": 0,
-      "updated": "2026-12-23T00:32:04Z",
-      "url": "qhmoonlight/siyuan-agent-session-tabs@38156a4"
     },
     {
       "created": "2026-12-22T23:50:58Z",
@@ -148,6 +148,46 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -190,46 +230,6 @@
       "stars": 0,
       "updated": "2026-12-22T23:50:57Z",
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
-    },
-    {
-      "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
-      },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
-      "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
     },
     {
       "created": "2026-11-06T10:54:51Z",
@@ -1296,51 +1296,6 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 640864,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
-          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
-        },
-        "displayName": {
-          "default": "Jiumu Reader",
-          "zh_CN": "九木阅读"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "rss",
-          "atom",
-          "feed",
-          "reader",
-          "news"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "rss-reader",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/rss-reader",
-        "version": "0.11.15"
-      },
-      "packageZipAssetId": 920805422,
-      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
-      "repoRef": "0.11.15",
-      "size": 177940,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/rss-reader@a31a9ad"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
       "installSize": 147531,
       "openIssues": 0,
       "package": {
@@ -1448,6 +1403,51 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 640864,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
+          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
+        },
+        "displayName": {
+          "default": "Jiumu Reader",
+          "zh_CN": "九木阅读"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "rss",
+          "atom",
+          "feed",
+          "reader",
+          "news"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "rss-reader",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/rss-reader",
+        "version": "0.11.15"
+      },
+      "packageZipAssetId": 920805422,
+      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
+      "repoRef": "0.11.15",
+      "size": 177940,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/rss-reader@a31a9ad"
     },
     {
       "created": "2026-12-22T11:14:21Z",
