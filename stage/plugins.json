@@ -1,6 +1,169 @@
 {
   "repos": [
     {
+      "created": "2026-12-07T10:22:55Z",
+      "installSize": 563062,
+      "openIssues": 0,
+      "package": {
+        "author": "xwndo",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A traditional 3-pane folder &amp; note navigator for SiYuan Note.",
+          "zh_CN": "书页（Folio）：为思源笔记打造的传统三分栏目录与文档浏览插件（左侧双栏停靠面板 + 原生主编辑区）。"
+        },
+        "displayName": {
+          "default": "Folio",
+          "zh_CN": "书页"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "folio",
+          "书页",
+          "navigator",
+          "folder",
+          "three-pane",
+          "三分栏",
+          "目录",
+          "导航"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "folio",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/xwndo/folio",
+        "version": "0.4.15"
+      },
+      "packageZipAssetId": 932126275,
+      "packageZipSha256": "b6c6123bb7bf1db0f51e4430097ab926e8917582bad1efff9311941066e98178",
+      "repoRef": "v0.4.15",
+      "size": 263966,
+      "stars": 1,
+      "updated": "2026-12-24T03:38:05Z",
+      "url": "xwndo/folio@b6c6123"
+    },
+    {
+      "created": "2026-12-21T16:52:28Z",
+      "installSize": 271317,
+      "openIssues": 0,
+      "package": {
+        "author": "clovv-tinypanda",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin"
+        ],
+        "description": {
+          "default": "Browse and manage your SiYuan document tree with large icons, just like in Windows File Explorer.",
+          "zh-CN": "像使用 Windows 文件资源管理器一样，以大图标方式浏览和管理思源文档树。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Document Explorer",
+          "zh-CN": "文档资源管理器"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "document tree",
+          "file explorer",
+          "grid",
+          "文档树",
+          "大图标",
+          "批量管理"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-plugin-document-explorer",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/clovv-tinypanda/siyuan-plugin-document-explorer",
+        "version": "1.4.1"
+      },
+      "packageZipAssetId": 932089787,
+      "packageZipSha256": "4cf85d15fdda8bd220c5a26ab7318a9eee9a494b8c58682021b2c0553dd40b38",
+      "repoRef": "v1.4.1",
+      "size": 178021,
+      "stars": 1,
+      "updated": "2026-12-24T03:28:40Z",
+      "url": "clovv-tinypanda/siyuan-plugin-document-explorer@4cf85d1"
+    },
+    {
+      "created": "2025-09-09T13:36:20Z",
+      "installSize": 915155,
+      "openIssues": 0,
+      "package": {
+        "author": "zxb",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "ios",
+          "android",
+          "harmony",
+          "docker"
+        ],
+        "description": {
+          "en_US": "Export Markdown, HTML or ZIP, choose attachments and manage S3 resources without changing your notes.",
+          "zh_CN": "导出 Markdown、HTML 或 ZIP，选传图片与附件，管理 S3 资源，不改原笔记。"
+        },
+        "displayName": {
+          "en_US": "S3 Export &amp; Assets",
+          "zh_CN": "S3 导出与资源管理"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "S3",
+          "Markdown",
+          "导出",
+          "资源管理",
+          "图床",
+          "附件",
+          "MinIO",
+          "OSS",
+          "COS",
+          "R2",
+          "PicList"
+        ],
+        "minAppVersion": "3.2.1",
+        "name": "siyuan-plugin-export-s3-markdown",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/zxbdzh/siyuan-plugin-export-s3-markdown",
+        "version": "1.2.0"
+      },
+      "packageZipAssetId": 932065746,
+      "packageZipSha256": "ed390f0d8bd7cde5c3b2a0f7dc628ee763a614e50e5c652973c33e348eb8d642",
+      "repoRef": "v1.2.0",
+      "size": 418467,
+      "stars": 3,
+      "updated": "2026-12-24T03:22:40Z",
+      "url": "zxbdzh/siyuan-plugin-export-s3-markdown@ed390f0"
+    },
+    {
       "created": "2026-11-07T07:20:52Z",
       "installSize": 3998556,
       "openIssues": 0,
@@ -826,58 +989,6 @@
       "stars": 54,
       "updated": "2026-12-23T17:45:28Z",
       "url": "mm-o/siyuan-media-player@624d50f"
-    },
-    {
-      "created": "2026-12-21T16:52:28Z",
-      "installSize": 270997,
-      "openIssues": 0,
-      "package": {
-        "author": "clovv-tinypanda",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin"
-        ],
-        "description": {
-          "default": "Browse and manage your SiYuan document tree with large icons, just like in Windows File Explorer.",
-          "zh-CN": "像使用 Windows 文件资源管理器一样，以大图标方式浏览和管理思源文档树。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Document Explorer",
-          "zh-CN": "文档资源管理器"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "document tree",
-          "file explorer",
-          "grid",
-          "文档树",
-          "大图标",
-          "批量管理"
-        ],
-        "minAppVersion": "3.9.0",
-        "name": "siyuan-plugin-document-explorer",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/clovv-tinypanda/siyuan-plugin-document-explorer",
-        "version": "1.4.0"
-      },
-      "packageZipAssetId": 929468402,
-      "packageZipSha256": "c1d6e16c75b8479d886b49aecf031b09e5cf25c492d64b4e52e7f8423d1b951f",
-      "repoRef": "v1.4.0",
-      "size": 177890,
-      "stars": 1,
-      "updated": "2026-12-23T17:38:30Z",
-      "url": "clovv-tinypanda/siyuan-plugin-document-explorer@c1d6e16"
     },
     {
       "created": "2025-11-26T14:43:52Z",
@@ -2321,61 +2432,6 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 147531,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
-          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Block Publish",
-          "zh-CN": "块发布"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "publish",
-          "post",
-          "share",
-          "weibo",
-          "jike",
-          "发布",
-          "微博",
-          "即刻",
-          "块",
-          "动态"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-block-share",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
-        "version": "0.3.0"
-      },
-      "packageZipAssetId": 920805858,
-      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
-      "repoRef": "0.3.0",
-      "size": 45954,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-block-share@5092a35"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
       "installSize": 640864,
       "openIssues": 0,
       "package": {
@@ -2418,6 +2474,55 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/rss-reader@a31a9ad"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 147897,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
+          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
+        },
+        "displayName": {
+          "default": "Kosync",
+          "zh_CN": "书籍标注同步"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "koreader",
+          "webdav",
+          "highlights",
+          "reading",
+          "kosync"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-plugin-koreader-sync",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
+        "version": "0.11.24"
+      },
+      "packageZipAssetId": 920806047,
+      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
+      "repoRef": "0.11.24",
+      "size": 37017,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -2476,7 +2581,7 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 147897,
+      "installSize": 147531,
       "openIssues": 0,
       "package": {
         "author": "enneaa",
@@ -2484,44 +2589,50 @@
           "all"
         ],
         "description": {
-          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
-          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
+          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
+          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
         },
+        "disabledInPublish": true,
         "displayName": {
-          "default": "Kosync",
-          "zh_CN": "书籍标注同步"
+          "default": "Block Publish",
+          "zh-CN": "块发布"
         },
         "frontends": [
           "desktop",
           "desktop-window",
-          "browser-desktop",
           "mobile",
+          "browser-desktop",
           "browser-mobile"
         ],
         "icon": "icon.png",
         "keywords": [
-          "koreader",
-          "webdav",
-          "highlights",
-          "reading",
-          "kosync"
+          "publish",
+          "post",
+          "share",
+          "weibo",
+          "jike",
+          "发布",
+          "微博",
+          "即刻",
+          "块",
+          "动态"
         ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-plugin-koreader-sync",
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-block-share",
         "preview": "",
         "readme": {
           "default": "README.md"
         },
-        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
-        "version": "0.11.24"
+        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
+        "version": "0.3.0"
       },
-      "packageZipAssetId": 920806047,
-      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
-      "repoRef": "0.11.24",
-      "size": 37017,
+      "packageZipAssetId": 920805858,
+      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
+      "repoRef": "0.3.0",
+      "size": 45954,
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
+      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:20Z",
@@ -3144,55 +3255,6 @@
       "stars": 0,
       "updated": "2026-12-22T05:07:28Z",
       "url": "LunaNorth/QingTrail@5235f54"
-    },
-    {
-      "created": "2026-12-07T10:22:55Z",
-      "installSize": 555548,
-      "openIssues": 0,
-      "package": {
-        "author": "xwndo",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A traditional 3-pane folder &amp; note navigator for SiYuan Note.",
-          "zh_CN": "书页（Folio）：为思源笔记打造的传统三分栏目录与文档浏览插件（左侧双栏停靠面板 + 原生主编辑区）。"
-        },
-        "displayName": {
-          "default": "Folio",
-          "zh_CN": "书页"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "folio",
-          "书页",
-          "navigator",
-          "folder",
-          "three-pane",
-          "三分栏",
-          "目录",
-          "导航"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "folio",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/xwndo/folio",
-        "version": "0.4.14"
-      },
-      "packageZipAssetId": 919351406,
-      "packageZipSha256": "574e32abe57441d4740bc34f30c6485a1f250201a428d9101ac29b2c17d250ea",
-      "repoRef": "v0.4.14",
-      "size": 261973,
-      "stars": 1,
-      "updated": "2026-12-22T03:38:25Z",
-      "url": "xwndo/folio@574e32a"
     },
     {
       "created": "2026-12-18T16:33:19Z",
@@ -30140,63 +30202,6 @@
       "stars": 1,
       "updated": "2026-02-07T16:14:28Z",
       "url": "gnakilgnoh/siyuan-task-planner@18fd5f1"
-    },
-    {
-      "created": "2025-09-09T13:36:20Z",
-      "installSize": 695463,
-      "openIssues": 1,
-      "package": {
-        "author": "zxb",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "ios",
-          "android",
-          "harmony",
-          "docker"
-        ],
-        "description": {
-          "en_US": "Upload to S3 and export as Markdown",
-          "zh_CN": "一键导出当前文章，并自动上传对象存储（支持直接导出到剪切板）"
-        },
-        "displayName": {
-          "en_US": "Upload to S3 and export as Markdown",
-          "zh_CN": "上传s3并导出markdown"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "funding": {
-          "custom": [
-            ""
-          ]
-        },
-        "keywords": [
-          "s3",
-          "minio",
-          "导出"
-        ],
-        "minAppVersion": "3.2.1",
-        "name": "siyuan-plugin-export-s3-markdown",
-        "readme": {
-          "en_US": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/zxbdzh/siyuan-plugin-export-s3-markdown",
-        "version": "1.0.3"
-      },
-      "packageZipAssetId": 349505684,
-      "packageZipSha256": "c072a6a7364374df8c1b812d24cfde94fcfcdd11628527ee0fcb459e83a8883b",
-      "repoRef": "v1.0.3",
-      "size": 405531,
-      "stars": 3,
-      "updated": "2026-02-02T10:36:40Z",
-      "url": "zxbdzh/siyuan-plugin-export-s3-markdown@c072a6a"
     },
     {
       "created": "2025-08-03T01:32:48Z",
