@@ -1,6 +1,52 @@
 {
   "repos": [
     {
+      "created": "2026-12-24T10:56:11Z",
+      "installSize": 119888,
+      "openIssues": 0,
+      "package": {
+        "author": "Juan José Ochoa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A SiYuan plugin that converts LaTeX math formulas into TikZ graph code diagrams. Designed to work alongside plugins that enable writing or rendering TikZ.",
+          "es": "Un plugin de SiYuan que convierte fórmulas matemáticas de LaTeX en diagramas de código TikZ. Diseñado para funcionar junto a plugins que permitan escribir o renderizar TikZ.",
+          "zh-CN": "这是一个 SiYuan 插件，可将 LaTeX 数学公式转换为 TikZ 图形代码图。它旨在与能够编写或渲染 TikZ 的插件配合使用。"
+        },
+        "displayName": {
+          "default": "Formula2TikZGraph"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "TikZ",
+          "LaTeX",
+          "graph",
+          "math"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "Formula2TikZGraph",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "es": "README.es.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/ochuxx/Formula2TikZGraph",
+        "version": "0.1.3"
+      },
+      "packageZipAssetId": 936991954,
+      "packageZipSha256": "ebd891651041752747e3a1255b29042b38daa6a7e8d96ddce5e8d6cc2e586e4f",
+      "repoRef": "v0.1.3",
+      "size": 65352,
+      "stars": 1,
+      "updated": "2026-12-24T22:05:23Z",
+      "url": "ochuxx/Formula2TikZGraph@ebd8916"
+    },
+    {
       "created": "2026-09-15T09:58:38Z",
       "installSize": 40148586,
       "openIssues": 0,
@@ -1587,52 +1633,6 @@
       "url": "jinghua1126/siyuan-nine-grid@8d6b5bd"
     },
     {
-      "created": "2026-12-24T10:56:11Z",
-      "installSize": 119012,
-      "openIssues": 0,
-      "package": {
-        "author": "Juan José Ochoa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A SiYuan plugin that converts LaTeX math formulas into TikZ graph code diagrams. Designed to work alongside plugins that enable writing or rendering TikZ.",
-          "es": "Un plugin de SiYuan que convierte fórmulas matemáticas de LaTeX en diagramas de código TikZ. Diseñado para funcionar junto a plugins que permitan escribir o renderizar TikZ.",
-          "zh-CN": "这是一个 SiYuan 插件，可将 LaTeX 数学公式转换为 TikZ 图形代码图。它旨在与能够编写或渲染 TikZ 的插件配合使用。"
-        },
-        "displayName": {
-          "default": "Formula2TikZGraph"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "TikZ",
-          "LaTeX",
-          "graph",
-          "math"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "Formula2TikZGraph",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "es": "README.es.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/ochuxx/Formula2TikZGraph",
-        "version": "0.1.2"
-      },
-      "packageZipAssetId": 932995181,
-      "packageZipSha256": "29cc09c2cc513d05a213054bcc9c52cd59d5768e9a0e84d083752a8d1cda6eca",
-      "repoRef": "v0.1.2",
-      "size": 65036,
-      "stars": 0,
-      "updated": "2026-12-24T10:56:11Z",
-      "url": "ochuxx/Formula2TikZGraph@29cc09c"
-    },
-    {
       "created": "2026-07-25T10:32:59Z",
       "installSize": 3123223,
       "openIssues": 7,
@@ -3015,46 +3015,6 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
-      },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
-      "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
-    },
-    {
-      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -3097,6 +3057,46 @@
       "stars": 0,
       "updated": "2026-12-22T23:50:57Z",
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
     },
     {
       "created": "2026-12-17T02:36:49Z",
@@ -3271,6 +3271,55 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
+      "installSize": 147897,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
+          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
+        },
+        "displayName": {
+          "default": "Kosync",
+          "zh_CN": "书籍标注同步"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "koreader",
+          "webdav",
+          "highlights",
+          "reading",
+          "kosync"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-plugin-koreader-sync",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
+        "version": "0.11.24"
+      },
+      "packageZipAssetId": 920806047,
+      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
+      "repoRef": "0.11.24",
+      "size": 37017,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
       "installSize": 141812,
       "openIssues": 0,
       "package": {
@@ -3323,55 +3372,6 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 147897,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
-          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
-        },
-        "displayName": {
-          "default": "Kosync",
-          "zh_CN": "书籍标注同步"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "koreader",
-          "webdav",
-          "highlights",
-          "reading",
-          "kosync"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-plugin-koreader-sync",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
-        "version": "0.11.24"
-      },
-      "packageZipAssetId": 920806047,
-      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
-      "repoRef": "0.11.24",
-      "size": 37017,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
     },
     {
       "created": "2026-12-22T11:14:21Z",
