@@ -1,6 +1,58 @@
 {
   "repos": [
     {
+      "created": "2026-12-21T16:52:28Z",
+      "installSize": 279013,
+      "openIssues": 0,
+      "package": {
+        "author": "clovv-tinypanda",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin"
+        ],
+        "description": {
+          "default": "Browse and manage your SiYuan document tree with large icons, just like in Windows File Explorer.",
+          "zh-CN": "像使用 Windows 文件资源管理器一样，以大图标方式浏览和管理思源文档树。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Document Explorer",
+          "zh-CN": "文档资源管理器"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "document tree",
+          "file explorer",
+          "grid",
+          "文档树",
+          "大图标",
+          "批量管理"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-plugin-document-explorer",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/clovv-tinypanda/siyuan-plugin-document-explorer",
+        "version": "1.4.3"
+      },
+      "packageZipAssetId": 934897783,
+      "packageZipSha256": "d74f5285694566d9a9db9f9251c641125de4489fd612b238a0649869560ace25",
+      "repoRef": "v1.4.3",
+      "size": 185806,
+      "stars": 1,
+      "updated": "2026-12-24T14:13:42Z",
+      "url": "clovv-tinypanda/siyuan-plugin-document-explorer@d74f528"
+    },
+    {
       "created": "2026-12-03T22:28:09Z",
       "installSize": 632369,
       "openIssues": 0,
@@ -1103,58 +1155,6 @@
       "stars": 9,
       "updated": "2026-12-24T09:49:15Z",
       "url": "DilyarEziz/siyuan-plugin-asset-management@83fa694"
-    },
-    {
-      "created": "2026-12-21T16:52:28Z",
-      "installSize": 271444,
-      "openIssues": 0,
-      "package": {
-        "author": "clovv-tinypanda",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin"
-        ],
-        "description": {
-          "default": "Browse and manage your SiYuan document tree with large icons, just like in Windows File Explorer.",
-          "zh-CN": "像使用 Windows 文件资源管理器一样，以大图标方式浏览和管理思源文档树。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Document Explorer",
-          "zh-CN": "文档资源管理器"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "document tree",
-          "file explorer",
-          "grid",
-          "文档树",
-          "大图标",
-          "批量管理"
-        ],
-        "minAppVersion": "3.9.0",
-        "name": "siyuan-plugin-document-explorer",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/clovv-tinypanda/siyuan-plugin-document-explorer",
-        "version": "1.4.2"
-      },
-      "packageZipAssetId": 933414431,
-      "packageZipSha256": "20aca1dd9571fe7cf7cc426a2ccb96a8cb28e2d7eaa4dbbcb32d3eaef7dd90d6",
-      "repoRef": "v1.4.2",
-      "size": 178081,
-      "stars": 1,
-      "updated": "2026-12-24T08:55:38Z",
-      "url": "clovv-tinypanda/siyuan-plugin-document-explorer@20aca1d"
     },
     {
       "created": "2026-12-08T09:10:42Z",
@@ -2599,6 +2599,46 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -2641,46 +2681,6 @@
       "stars": 0,
       "updated": "2026-12-22T23:50:57Z",
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
-    },
-    {
-      "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
-      },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
-      "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
     },
     {
       "created": "2026-11-02T01:20:16Z",
@@ -2853,6 +2853,61 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
+      "installSize": 141812,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Merge a whole document into another document with block-ID-preserving move, sub-document relocation and reference rewriting; split headings/list items into new documents keeping block references; merge a document reference back into the current document (content moves in, references retargeted). Fully undoable.",
+          "zh-CN": "合并拆分工具：整篇文档合并到另一文档（块 ID 不变、引用自动改写、子文档随迁为目标的子文档、原文档进回收站，可一键撤销）；标题/列表项拆分为新文档并留引用；文档引用可并回当前文档（原文档内容搬回引用位置、引用改写指向该位置、原文档进回收站）；删除确认框可选择把引用转为纯文本、清理仅被这些文档引用的附件（选择会记住）。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Merge Split",
+          "zh-CN": "合并拆分"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "merge",
+          "split",
+          "合并",
+          "拆分",
+          "块",
+          "文档",
+          "undo"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-merge-split",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-merge-split",
+        "version": "0.9.3"
+      },
+      "packageZipAssetId": 920806298,
+      "packageZipSha256": "84d437a206e0cf2880330e92a4949a23c897f4c85d47243da9df0a1890ab0e36",
+      "repoRef": "0.9.3",
+      "size": 39634,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-merge-split@84d437a"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
       "installSize": 147531,
       "openIssues": 0,
       "package": {
@@ -2954,61 +3009,6 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 141812,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Merge a whole document into another document with block-ID-preserving move, sub-document relocation and reference rewriting; split headings/list items into new documents keeping block references; merge a document reference back into the current document (content moves in, references retargeted). Fully undoable.",
-          "zh-CN": "合并拆分工具：整篇文档合并到另一文档（块 ID 不变、引用自动改写、子文档随迁为目标的子文档、原文档进回收站，可一键撤销）；标题/列表项拆分为新文档并留引用；文档引用可并回当前文档（原文档内容搬回引用位置、引用改写指向该位置、原文档进回收站）；删除确认框可选择把引用转为纯文本、清理仅被这些文档引用的附件（选择会记住）。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Merge Split",
-          "zh-CN": "合并拆分"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "merge",
-          "split",
-          "合并",
-          "拆分",
-          "块",
-          "文档",
-          "undo"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-merge-split",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-merge-split",
-        "version": "0.9.3"
-      },
-      "packageZipAssetId": 920806298,
-      "packageZipSha256": "84d437a206e0cf2880330e92a4949a23c897f4c85d47243da9df0a1890ab0e36",
-      "repoRef": "0.9.3",
-      "size": 39634,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-merge-split@84d437a"
     },
     {
       "created": "2026-12-22T11:14:21Z",
