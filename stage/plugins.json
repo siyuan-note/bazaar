@@ -1,6 +1,156 @@
 {
   "repos": [
     {
+      "created": "2026-10-07T05:01:39Z",
+      "installSize": 449691,
+      "openIssues": 0,
+      "package": {
+        "author": "5kyfkr",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Browse notebooks and child documents with a document tree, preview cards, custom bookmarks, color labels, a two-column layout, and responsive navigation.",
+          "zh_CN": "通过文档树与卡片浏览笔记本和子文档，支持正文摘要、层级导航、自定义书签、颜色标注、双列布局与移动端适配。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Card Document Tree",
+          "zh_CN": "卡片文档树"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "cards",
+          "document-tree",
+          "卡片",
+          "文档树"
+        ],
+        "minAppVersion": "3.8.6",
+        "name": "siyuan-plugin-card-tree",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/5kyfkr/siyuan-plugin-card-tree",
+        "version": "1.1.6"
+      },
+      "packageZipAssetId": 947498125,
+      "packageZipSha256": "d332f633f2a05987a5a3f3b353a88d59961939d124a04580faac3503eb655948",
+      "repoRef": "v1.1.6",
+      "size": 179352,
+      "stars": 1,
+      "updated": "2026-12-26T16:25:25Z",
+      "url": "5kyfkr/siyuan-plugin-card-tree@d332f63"
+    },
+    {
+      "created": "2026-12-26T12:21:59Z",
+      "installSize": 5334778,
+      "openIssues": 0,
+      "package": {
+        "author": "CherryGS",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Browse SiYuan assets, inspect references and check for missing or duplicate files.",
+          "zh-CN": "浏览和预览思源资源，查询引用，检查缺失文件与重复副本。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Asset Hub",
+          "zh-CN": "资源中心"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "资源管理",
+          "附件",
+          "引用",
+          "重复文件",
+          "assets"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "sy-asset-hub",
+        "preview": "",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/CherryGS/sy-asset-hub",
+        "version": "0.1.4"
+      },
+      "packageZipAssetId": 947409906,
+      "packageZipSha256": "a288f9e2526444d2643f4744e4acf15b93488e14262af22e62c597800fa66a4f",
+      "repoRef": "v0.1.4",
+      "size": 1829854,
+      "stars": 0,
+      "updated": "2026-12-26T16:24:22Z",
+      "url": "CherryGS/sy-asset-hub@a288f9e"
+    },
+    {
+      "created": "2026-11-22T14:19:09Z",
+      "installSize": 330951,
+      "openIssues": 0,
+      "package": {
+        "author": "chen",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Shows a live child-document and referenced-document tree above every document, plus a right-side H1-H6 heading outline, with per-level pinning, #tags, reading markers (unread/read or custom tags via document custom attributes), temporary name/time sorting, and a sticky toolbar, without writing to the document.",
+          "zh-CN": "在当前文档上方显示真实子文档与逐篇引用目录，右侧显示 H1–H6 标题大纲，支持阅读标记（未读/已读或自定义 tag，存于文档自定义属性）、层级置顶、文档 #标签、引用与被引用关系、拖拽移动、移动确认、多选删除和吸顶工具栏，不写入正文。"
+        },
+        "displayName": {
+          "default": "Auto Directory",
+          "zh-CN": "自动目录"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "目录",
+          "文档树",
+          "子文档",
+          "自动目录",
+          "directory",
+          "outline",
+          "toc",
+          "置顶",
+          "标签",
+          "标题大纲",
+          "排序",
+          "sort",
+          "阅读标记"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-auto-directory",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/Ouaaye/siyuan-auto-directory",
+        "version": "1.6.2"
+      },
+      "packageZipAssetId": 947446022,
+      "packageZipSha256": "9935778f55013756f72632e9391724d9776981f28b2dc8a5ec4b51370ac46736",
+      "repoRef": "v1.6.2",
+      "size": 119541,
+      "stars": 0,
+      "updated": "2026-12-26T16:21:31Z",
+      "url": "Ouaaye/siyuan-auto-directory@9935778"
+    },
+    {
       "created": "2026-02-08T18:58:44Z",
       "installSize": 21119034,
       "openIssues": 0,
@@ -460,55 +610,6 @@
       "stars": 10,
       "updated": "2026-12-26T12:25:13Z",
       "url": "suka233/siyuan-kmind-zen@f75e5aa"
-    },
-    {
-      "created": "2026-12-26T12:21:59Z",
-      "installSize": 523291,
-      "openIssues": 0,
-      "package": {
-        "author": "CherryGS",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Browse SiYuan assets, inspect references and check for missing or duplicate files.",
-          "zh-CN": "浏览和预览思源资源，查询引用，检查缺失文件与重复副本。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Asset Hub",
-          "zh-CN": "资源中心"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "资源管理",
-          "附件",
-          "引用",
-          "重复文件",
-          "assets"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "sy-asset-hub",
-        "preview": "",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/CherryGS/sy-asset-hub",
-        "version": "0.1.3"
-      },
-      "packageZipAssetId": 946297234,
-      "packageZipSha256": "60ba2f02c000fcdc1b98f842db6fa94074885b8c2b86fd8c9481252469a555e9",
-      "repoRef": "v0.1.3",
-      "size": 174044,
-      "stars": 0,
-      "updated": "2026-12-26T12:21:59Z",
-      "url": "CherryGS/sy-asset-hub@60ba2f0"
     },
     {
       "created": "2026-12-14T16:25:46Z",
@@ -1801,51 +1902,6 @@
       "stars": 3,
       "updated": "2026-12-25T14:08:43Z",
       "url": "mixyoung/siyuanmaster@8a9f542"
-    },
-    {
-      "created": "2026-10-07T05:01:39Z",
-      "installSize": 403426,
-      "openIssues": 0,
-      "package": {
-        "author": "5kyfkr",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Browse notebooks and child documents with a document tree, preview cards, custom bookmarks, color labels, a two-column layout, and responsive navigation.",
-          "zh_CN": "通过文档树与卡片浏览笔记本和子文档，支持正文摘要、层级导航、自定义书签、颜色标注、双列布局与移动端适配。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Card Document Tree",
-          "zh_CN": "卡片文档树"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "cards",
-          "document-tree",
-          "卡片",
-          "文档树"
-        ],
-        "minAppVersion": "3.8.6",
-        "name": "siyuan-plugin-card-tree",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/5kyfkr/siyuan-plugin-card-tree",
-        "version": "1.1.5"
-      },
-      "packageZipAssetId": 940700311,
-      "packageZipSha256": "9c662248a12d00180a42a48f3d5db8259ea4f925d1e5bc9a1c73c549e4eb2a78",
-      "repoRef": "v1.1.5",
-      "size": 170511,
-      "stars": 1,
-      "updated": "2026-12-25T13:11:59Z",
-      "url": "5kyfkr/siyuan-plugin-card-tree@9c66224"
     },
     {
       "created": "2026-07-20T15:07:41Z",
@@ -9320,60 +9376,6 @@
       "stars": 124,
       "updated": "2026-12-09T17:12:17Z",
       "url": "yangtaihong59/siyuan-plugins-mcp-sisyphus@c5a7bf2"
-    },
-    {
-      "created": "2026-11-22T14:19:09Z",
-      "installSize": 325420,
-      "openIssues": 0,
-      "package": {
-        "author": "chen",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Shows a live child-document and referenced-document tree above every document, plus a right-side H1-H6 heading outline, with per-level pinning, #tags, reading markers (unread/read or custom tags via document custom attributes), temporary name/time sorting, and a sticky toolbar, without writing to the document.",
-          "zh-CN": "在当前文档上方显示真实子文档与逐篇引用目录，右侧显示 H1–H6 标题大纲，支持阅读标记（未读/已读或自定义 tag，存于文档自定义属性）、层级置顶、文档 #标签、引用与被引用关系、拖拽移动、移动确认、多选删除和吸顶工具栏，不写入正文。"
-        },
-        "displayName": {
-          "default": "Auto Directory",
-          "zh-CN": "自动目录"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "目录",
-          "文档树",
-          "子文档",
-          "自动目录",
-          "directory",
-          "outline",
-          "toc",
-          "置顶",
-          "标签",
-          "标题大纲",
-          "排序",
-          "sort",
-          "阅读标记"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-auto-directory",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/Ouaaye/siyuan-auto-directory",
-        "version": "1.6.1"
-      },
-      "packageZipAssetId": 856321120,
-      "packageZipSha256": "0c8eb793fdcadbfb7430484a5b286543adc1bc55697733c1607b8f89acbb2cd6",
-      "repoRef": "v1.6.1",
-      "size": 118882,
-      "stars": 0,
-      "updated": "2026-12-09T16:53:44Z",
-      "url": "Ouaaye/siyuan-auto-directory@0c8eb79"
     },
     {
       "created": "2026-11-25T08:42:52Z",
