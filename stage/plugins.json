@@ -1,6 +1,48 @@
 {
   "repos": [
     {
+      "created": "2026-11-07T07:20:52Z",
+      "installSize": 3866568,
+      "openIssues": 0,
+      "package": {
+        "author": "chings-yan",
+        "backends": [
+          "windows"
+        ],
+        "description": {
+          "default": "Read and take notes side by side in SiYuan, discuss ideas with AI, and turn next steps into tasks.",
+          "zh-CN": "在思源里并排阅读和记笔记，与 AI 讨论，把下一步安排成待办。"
+        },
+        "displayName": {
+          "default": "Hermes Workbench"
+        },
+        "frontends": [
+          "desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "AI",
+          "context",
+          "collaboration"
+        ],
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-ai-collab",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/chings-yan/siyuan-ai-work",
+        "version": "0.4.43"
+      },
+      "packageZipAssetId": 944470594,
+      "packageZipSha256": "d82023472d8cfe33bcc7e5cdad663463327a4ca898b180e48f4935b81280389a",
+      "repoRef": "v0.4.43",
+      "size": 1097129,
+      "stars": 0,
+      "updated": "2026-12-26T04:38:14Z",
+      "url": "chings-yan/siyuan-ai-work@d820234"
+    },
+    {
       "created": "2026-09-15T09:58:38Z",
       "installSize": 41194118,
       "openIssues": 0,
@@ -1131,48 +1173,6 @@
       "stars": 0,
       "updated": "2026-12-25T08:46:45Z",
       "url": "bluestar2048/siyuan-doc-created-at@c5c9e69"
-    },
-    {
-      "created": "2026-11-07T07:20:52Z",
-      "installSize": 4059155,
-      "openIssues": 0,
-      "package": {
-        "author": "chings-yan",
-        "backends": [
-          "windows"
-        ],
-        "description": {
-          "default": "One workspace to read documents, PDFs, and EPUBs, ask AI as you read, take notes, and review.",
-          "zh-CN": "把读（文档、PDF 和 EPUB），导（边读边问 AI)，记（做笔记和复习）融合在同一个工作区。"
-        },
-        "displayName": {
-          "default": "Hermes Workbench"
-        },
-        "frontends": [
-          "desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "AI",
-          "context",
-          "collaboration"
-        ],
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-ai-collab",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/chings-yan/siyuan-ai-work",
-        "version": "0.4.37"
-      },
-      "packageZipAssetId": 939229236,
-      "packageZipSha256": "39e280b599df75884ac99a6fe36a9dbbe676ee388eb265142f96e7a21b168d85",
-      "repoRef": "v0.4.37",
-      "size": 1092969,
-      "stars": 0,
-      "updated": "2026-12-25T07:28:52Z",
-      "url": "chings-yan/siyuan-ai-work@39e280b"
     },
     {
       "created": "2026-12-25T05:35:29Z",
@@ -4220,6 +4220,55 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
+      "installSize": 147897,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
+          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
+        },
+        "displayName": {
+          "default": "Kosync",
+          "zh_CN": "书籍标注同步"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "koreader",
+          "webdav",
+          "highlights",
+          "reading",
+          "kosync"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-plugin-koreader-sync",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
+        "version": "0.11.24"
+      },
+      "packageZipAssetId": 920806047,
+      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
+      "repoRef": "0.11.24",
+      "size": 37017,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
       "installSize": 147531,
       "openIssues": 0,
       "package": {
@@ -4272,55 +4321,6 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-block-share@5092a35"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 147897,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
-          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
-        },
-        "displayName": {
-          "default": "Kosync",
-          "zh_CN": "书籍标注同步"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "koreader",
-          "webdav",
-          "highlights",
-          "reading",
-          "kosync"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-plugin-koreader-sync",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
-        "version": "0.11.24"
-      },
-      "packageZipAssetId": 920806047,
-      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
-      "repoRef": "0.11.24",
-      "size": 37017,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
     },
     {
       "created": "2026-12-22T11:14:21Z",
