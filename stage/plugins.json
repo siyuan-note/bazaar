@@ -1,6 +1,57 @@
 {
   "repos": [
     {
+      "created": "2026-12-27T09:33:58Z",
+      "installSize": 497126,
+      "openIssues": 0,
+      "package": {
+        "author": "7ommy",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker"
+        ],
+        "description": {
+          "default": "Send and receive WeChat messages through the official ilink bot gateway, saving them into SiYuan notes.",
+          "zh-CN": "通过腾讯官方 ilink 机器人在微信与思源笔记之间收发消息：文本、图片、语音、文件、公众号文章自动存入思源笔记。"
+        },
+        "displayName": {
+          "default": "WXLink",
+          "zh-CN": "WXLink 微信桥接"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "微信",
+          "WeChat",
+          "WXLink",
+          "微信机器人",
+          "笔记同步"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-plugin-wxlink",
+        "preview": "",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/TommyMerlin/siyuan-plugin-wxlink",
+        "version": "0.1.0"
+      },
+      "packageZipAssetId": 951339049,
+      "packageZipSha256": "da396666fb3961353c547859b0b3f1efa52db15373ec98a147f5c57d5469f453",
+      "repoRef": "v0.1.0",
+      "size": 181813,
+      "stars": 0,
+      "updated": "2026-12-27T09:33:58Z",
+      "url": "TommyMerlin/siyuan-plugin-wxlink@da39666"
+    },
+    {
       "created": "2026-12-27T09:31:30Z",
       "installSize": 112862,
       "openIssues": 0,
@@ -1677,60 +1728,6 @@
       "url": "jiangeeeeee/siyuan-native-workspace@32d0113"
     },
     {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 326014128,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record and transcribe audio offline, identify speakers and follow the transcript in SiYuan. Save terms and preview corrections before applying them.",
-          "zh-CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。",
-          "zh_CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full",
-          "zh_CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.6"
-      },
-      "packageZipAssetId": 946284178,
-      "packageZipSha256": "48c37daa627722e3a164f3021d703f64d314a25e7a8c18996328eeeead5359f9",
-      "repoRef": "v0.9.6",
-      "size": 216397951,
-      "stars": 1,
-      "updated": "2026-12-26T12:18:37Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@48c37da"
-    },
-    {
       "created": "2026-11-15T09:20:05Z",
       "installSize": 4938179,
       "openIssues": 0,
@@ -1783,6 +1780,60 @@
       "stars": 0,
       "updated": "2026-12-26T12:18:37Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@d599f27"
+    },
+    {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 326014128,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record and transcribe audio offline, identify speakers and follow the transcript in SiYuan. Save terms and preview corrections before applying them.",
+          "zh-CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。",
+          "zh_CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full",
+          "zh_CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.6"
+      },
+      "packageZipAssetId": 946284178,
+      "packageZipSha256": "48c37daa627722e3a164f3021d703f64d314a25e7a8c18996328eeeead5359f9",
+      "repoRef": "v0.9.6",
+      "size": 216397951,
+      "stars": 1,
+      "updated": "2026-12-26T12:18:37Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@48c37da"
     },
     {
       "created": "2026-09-15T09:58:38Z",
@@ -4908,61 +4959,6 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 147531,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
-          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Block Publish",
-          "zh-CN": "块发布"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "publish",
-          "post",
-          "share",
-          "weibo",
-          "jike",
-          "发布",
-          "微博",
-          "即刻",
-          "块",
-          "动态"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-block-share",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
-        "version": "0.3.0"
-      },
-      "packageZipAssetId": 920805858,
-      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
-      "repoRef": "0.3.0",
-      "size": 45954,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-block-share@5092a35"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
       "installSize": 147897,
       "openIssues": 0,
       "package": {
@@ -5064,6 +5060,61 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 147531,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
+          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Block Publish",
+          "zh-CN": "块发布"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "publish",
+          "post",
+          "share",
+          "weibo",
+          "jike",
+          "发布",
+          "微博",
+          "即刻",
+          "块",
+          "动态"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-block-share",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
+        "version": "0.3.0"
+      },
+      "packageZipAssetId": 920805858,
+      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
+      "repoRef": "0.3.0",
+      "size": 45954,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:20Z",
