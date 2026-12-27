@@ -1,6 +1,122 @@
 {
   "repos": [
     {
+      "created": "2026-12-25T18:44:54Z",
+      "installSize": 768097,
+      "openIssues": 0,
+      "package": {
+        "author": "Yap",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Offline voice dictation and local audio file transcription inside SiYuan using on-device Whisper WebAssembly. Supports 99 languages, workspace vocabulary, voice templates, and zero cloud audio uploads.",
+          "zh-CN": "基于本地 Whisper WebAssembly 的思源笔记离线语音听写与音频转录插件。支持中英文及 99 种语言、工作空间词库、语音模板，无需 API 密钥，音频永不上传云端。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Yap Voice Dictation",
+          "zh-CN": "Yap 离线语音听写"
+        },
+        "frontends": [
+          "all"
+        ],
+        "funding": {
+          "custom": [
+            "https://yapapp.cc/siyuan"
+          ]
+        },
+        "icon": "icon.png",
+        "keywords": [
+          "voice dictation",
+          "speech to text",
+          "whisper",
+          "offline",
+          "audio transcription",
+          "voice notes",
+          "yap",
+          "语音输入",
+          "语音听写",
+          "语音转文字",
+          "离线语音",
+          "音频转录"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "yap-siyuan",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/founden-bot/yap-siyuan",
+        "version": "1.0.2"
+      },
+      "packageZipAssetId": 953605467,
+      "packageZipSha256": "6dd0e2101499d38828759ff1fd89022f1eb78e4e52ba14e861f2019f6c506247",
+      "repoRef": "1.0.2",
+      "size": 309701,
+      "stars": 0,
+      "updated": "2026-12-27T17:51:17Z",
+      "url": "founden-bot/yap-siyuan@6dd0e21"
+    },
+    {
+      "created": "2026-11-14T18:05:05Z",
+      "installSize": 116584854,
+      "openIssues": 0,
+      "package": {
+        "author": "Clymer-git",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "ios",
+          "android",
+          "harmony",
+          "docker"
+        ],
+        "description": {
+          "default": "Visual math input with a customized MathLive virtual keyboard",
+          "zh_CN": "点击公式块时弹出定制的 MathLive 虚拟键盘，可视化输入数学公式"
+        },
+        "displayName": {
+          "default": "Formula Key · Liyue",
+          "zh_CN": "公式键·鲤跃"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "math",
+          "mathlive",
+          "keyboard",
+          "数学",
+          "公式",
+          "虚拟键盘"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-plugin-math-keyboard",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/Clymer-git/siyuan-plugin-math-keyboard",
+        "version": "1.2.0"
+      },
+      "packageZipAssetId": 953589752,
+      "packageZipSha256": "5517db0da2890d343b0ebd3b6af630a45ff34e4a98aa84091356fac5ea67b5f4",
+      "repoRef": "v1.2.0",
+      "size": 83541189,
+      "stars": 0,
+      "updated": "2026-12-27T17:47:34Z",
+      "url": "Clymer-git/siyuan-plugin-math-keyboard@5517db0"
+    },
+    {
       "created": "2026-08-11T04:14:37Z",
       "installSize": 1293342,
       "openIssues": 0,
@@ -2825,65 +2941,6 @@
       "stars": 0,
       "updated": "2026-12-26T06:34:13Z",
       "url": "ca1773130n/hypepaper-siyuan@94ef50c"
-    },
-    {
-      "created": "2026-12-25T18:44:54Z",
-      "installSize": 768042,
-      "openIssues": 0,
-      "package": {
-        "author": "Yap",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Offline voice dictation and local audio file transcription inside SiYuan using on-device Whisper WebAssembly. Supports 99 languages, workspace vocabulary, voice templates, and zero cloud audio uploads.",
-          "zh-CN": "基于本地 Whisper WebAssembly 的思源笔记离线语音听写与音频转录插件。支持中英文及 99 种语言、工作空间词库、语音模板，无需 API 密钥，音频永不上传云端。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Yap Voice Dictation",
-          "zh-CN": "Yap 离线语音听写"
-        },
-        "frontends": [
-          "all"
-        ],
-        "funding": {
-          "custom": [
-            "https://yapapp.cc/siyuan"
-          ]
-        },
-        "icon": "icon.png",
-        "keywords": [
-          "voice dictation",
-          "speech to text",
-          "whisper",
-          "offline",
-          "audio transcription",
-          "voice notes",
-          "yap",
-          "语音输入",
-          "语音听写",
-          "语音转文字",
-          "离线语音",
-          "音频转录"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "yap-siyuan",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/founden-bot/yap-siyuan",
-        "version": "1.0.1"
-      },
-      "packageZipAssetId": 942562086,
-      "packageZipSha256": "786576ea25593492b662c43abb5213e7bfa903b74b674a2e1e4edc2be63d60c1",
-      "repoRef": "1.0.1",
-      "size": 309673,
-      "stars": 0,
-      "updated": "2026-12-25T20:15:03Z",
-      "url": "founden-bot/yap-siyuan@786576e"
     },
     {
       "created": "2025-08-06T01:05:15Z",
@@ -8962,63 +9019,6 @@
       "stars": 0,
       "updated": "2026-12-13T23:21:58Z",
       "url": "JeffeyChou/siyuan-link-share@4dc1bf0"
-    },
-    {
-      "created": "2026-11-14T18:05:05Z",
-      "installSize": 1356888,
-      "openIssues": 0,
-      "package": {
-        "author": "Clymer-git",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "ios",
-          "android",
-          "harmony",
-          "docker"
-        ],
-        "description": {
-          "default": "Visual math input with a customized MathLive virtual keyboard",
-          "zh_CN": "点击公式块时弹出定制的 MathLive 虚拟键盘，可视化输入数学公式"
-        },
-        "displayName": {
-          "default": "Formula Key · Liyue",
-          "zh_CN": "公式键·鲤跃"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "math",
-          "mathlive",
-          "keyboard",
-          "数学",
-          "公式",
-          "虚拟键盘"
-        ],
-        "minAppVersion": "3.9.0",
-        "name": "siyuan-plugin-math-keyboard",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/Clymer-git/siyuan-plugin-math-keyboard",
-        "version": "1.1.0"
-      },
-      "packageZipAssetId": 875771550,
-      "packageZipSha256": "5ca89b70f1e8642d2adcfc29248ba0086e2186e178d5ea021432bbedc7e482a0",
-      "repoRef": "v1.1.0",
-      "size": 691120,
-      "stars": 0,
-      "updated": "2026-12-13T18:09:23Z",
-      "url": "Clymer-git/siyuan-plugin-math-keyboard@5ca89b7"
     },
     {
       "created": "2026-11-14T19:01:11Z",
