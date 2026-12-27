@@ -1,6 +1,60 @@
 {
   "repos": [
     {
+      "created": "2026-12-14T10:08:09Z",
+      "installSize": 363805,
+      "openIssues": 0,
+      "package": {
+        "author": "jinghua1126",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "ios",
+          "android",
+          "docker"
+        ],
+        "description": {
+          "default": "Native nine-grid card notes stored as SiYuan documents, with PNG/JPG export; works on desktop tabs and mobile full-screen panel.",
+          "zh-CN": "以思源原生文档保存九宫格卡片笔记，支持导出 PNG/JPG；桌面走页签，手机走全屏面板。"
+        },
+        "displayName": {
+          "default": "Nine Grid Cards",
+          "zh-CN": "九宫格卡片"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "九宫格",
+          "卡片笔记",
+          "导出图片",
+          "nine grid",
+          "card notes"
+        ],
+        "minAppVersion": "2.10.0",
+        "name": "siyuan-nine-grid",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/jinghua1126/siyuan-nine-grid",
+        "version": "0.2.10"
+      },
+      "packageZipAssetId": 951148622,
+      "packageZipSha256": "7102ff305614b0b23e09715eff172596ab3338960a514ead5376ec9502c5ab66",
+      "repoRef": "v0.2.10",
+      "size": 152129,
+      "stars": 0,
+      "updated": "2026-12-27T08:24:54Z",
+      "url": "jinghua1126/siyuan-nine-grid@7102ff3"
+    },
+    {
       "created": "2026-10-07T05:01:39Z",
       "installSize": 513502,
       "openIssues": 0,
@@ -479,74 +533,6 @@
       "url": "xiaolv-suite/siyuan-exam@f427104"
     },
     {
-      "created": "2026-09-30T07:55:46Z",
-      "installSize": 6874449,
-      "openIssues": 3,
-      "package": {
-        "author": "xiaolv-suite",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Organize SiYuan clippings and imports into a document-attribute reading library with status triage and daily resurfacing. Optional AI enrichment is manual and requires a configured provider.",
-          "zh-CN": "小驴拾遗：把思源剪藏和导入文章整理为基于文档属性的读库，支持状态分拣和每日重浮；AI 富化可选且默认手动，需要配置模型。",
-          "zh_CN": "小驴拾遗：把思源剪藏和导入文章整理为基于文档属性的读库，支持状态分拣和每日重浮；AI 富化可选且默认手动，需要配置模型。"
-        },
-        "displayName": {
-          "default": "Lv Glean",
-          "zh-CN": "小驴拾遗",
-          "zh_CN": "小驴拾遗"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "小驴",
-          "小驴拾遗",
-          "xiaolv",
-          "lv",
-          "剪藏",
-          "稍后读",
-          "阅读管理",
-          "收件箱",
-          "文章库",
-          "读库",
-          "收藏管理",
-          "网页剪藏",
-          "阅读队列",
-          "重浮",
-          "web clipper",
-          "read later",
-          "reading list",
-          "inbox"
-        ],
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-glean",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en-US.md",
-          "en-US": "README.en-US.md",
-          "en_US": "README.en-US.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/xiaolv-suite/siyuan-glean",
-        "version": "2026.12.48"
-      },
-      "packageZipAssetId": 950520601,
-      "packageZipSha256": "558b9dc9538d500dcc94a9b98541239618a9b72b087d7e2ec8f994215ce7c173",
-      "repoRef": "v2026.12.48",
-      "size": 2339632,
-      "stars": 0,
-      "updated": "2026-12-27T05:33:14Z",
-      "url": "xiaolv-suite/siyuan-glean@558b9dc"
-    },
-    {
       "created": "2026-10-10T02:49:57Z",
       "installSize": 5869458,
       "openIssues": 2,
@@ -620,6 +606,74 @@
       "stars": 0,
       "updated": "2026-12-27T05:33:14Z",
       "url": "xiaolv-suite/siyuan-home@bd8020a"
+    },
+    {
+      "created": "2026-09-30T07:55:46Z",
+      "installSize": 6874449,
+      "openIssues": 3,
+      "package": {
+        "author": "xiaolv-suite",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Organize SiYuan clippings and imports into a document-attribute reading library with status triage and daily resurfacing. Optional AI enrichment is manual and requires a configured provider.",
+          "zh-CN": "小驴拾遗：把思源剪藏和导入文章整理为基于文档属性的读库，支持状态分拣和每日重浮；AI 富化可选且默认手动，需要配置模型。",
+          "zh_CN": "小驴拾遗：把思源剪藏和导入文章整理为基于文档属性的读库，支持状态分拣和每日重浮；AI 富化可选且默认手动，需要配置模型。"
+        },
+        "displayName": {
+          "default": "Lv Glean",
+          "zh-CN": "小驴拾遗",
+          "zh_CN": "小驴拾遗"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "小驴",
+          "小驴拾遗",
+          "xiaolv",
+          "lv",
+          "剪藏",
+          "稍后读",
+          "阅读管理",
+          "收件箱",
+          "文章库",
+          "读库",
+          "收藏管理",
+          "网页剪藏",
+          "阅读队列",
+          "重浮",
+          "web clipper",
+          "read later",
+          "reading list",
+          "inbox"
+        ],
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-glean",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en-US.md",
+          "en-US": "README.en-US.md",
+          "en_US": "README.en-US.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/xiaolv-suite/siyuan-glean",
+        "version": "2026.12.48"
+      },
+      "packageZipAssetId": 950520601,
+      "packageZipSha256": "558b9dc9538d500dcc94a9b98541239618a9b72b087d7e2ec8f994215ce7c173",
+      "repoRef": "v2026.12.48",
+      "size": 2339632,
+      "stars": 0,
+      "updated": "2026-12-27T05:33:14Z",
+      "url": "xiaolv-suite/siyuan-glean@558b9dc"
     },
     {
       "created": "2026-10-10T01:59:12Z",
@@ -3425,60 +3479,6 @@
       "url": "taotaochen86/siyuan-plugin-attachment-kit@ed8f117"
     },
     {
-      "created": "2026-12-14T10:08:09Z",
-      "installSize": 362690,
-      "openIssues": 0,
-      "package": {
-        "author": "jinghua1126",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "ios",
-          "android",
-          "docker"
-        ],
-        "description": {
-          "default": "Native nine-grid card notes stored as SiYuan documents, with PNG/JPG export; works on desktop tabs and mobile full-screen panel.",
-          "zh-CN": "以思源原生文档保存九宫格卡片笔记，支持导出 PNG/JPG；桌面走页签，手机走全屏面板。"
-        },
-        "displayName": {
-          "default": "Nine Grid Cards",
-          "zh-CN": "九宫格卡片"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "九宫格",
-          "卡片笔记",
-          "导出图片",
-          "nine grid",
-          "card notes"
-        ],
-        "minAppVersion": "2.10.0",
-        "name": "siyuan-nine-grid",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jinghua1126/siyuan-nine-grid",
-        "version": "0.2.9"
-      },
-      "packageZipAssetId": 937240504,
-      "packageZipSha256": "0974a2a8520764f75a0acab716309b94b5bdbe1620a3b103db2c327699992a95",
-      "repoRef": "v0.2.9",
-      "size": 151653,
-      "stars": 0,
-      "updated": "2026-12-24T23:08:05Z",
-      "url": "jinghua1126/siyuan-nine-grid@0974a2a"
-    },
-    {
       "created": "2026-12-11T05:42:22Z",
       "installSize": 348618,
       "openIssues": 0,
@@ -4810,6 +4810,55 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
+      "installSize": 147897,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
+          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
+        },
+        "displayName": {
+          "default": "Kosync",
+          "zh_CN": "书籍标注同步"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "koreader",
+          "webdav",
+          "highlights",
+          "reading",
+          "kosync"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-plugin-koreader-sync",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
+        "version": "0.11.24"
+      },
+      "packageZipAssetId": 920806047,
+      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
+      "repoRef": "0.11.24",
+      "size": 37017,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
       "installSize": 147531,
       "openIssues": 0,
       "package": {
@@ -4917,55 +4966,6 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 147897,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
-          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
-        },
-        "displayName": {
-          "default": "Kosync",
-          "zh_CN": "书籍标注同步"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "koreader",
-          "webdav",
-          "highlights",
-          "reading",
-          "kosync"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-plugin-koreader-sync",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
-        "version": "0.11.24"
-      },
-      "packageZipAssetId": 920806047,
-      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
-      "repoRef": "0.11.24",
-      "size": 37017,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
     },
     {
       "created": "2026-12-22T11:14:21Z",
