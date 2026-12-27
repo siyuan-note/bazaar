@@ -1,6 +1,111 @@
 {
   "repos": [
     {
+      "created": "2026-08-11T04:14:37Z",
+      "installSize": 1293342,
+      "openIssues": 0,
+      "package": {
+        "author": "mixyoung",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Let a trusted AI assistant search and edit selected SiYuan notebooks via MCP. Preview moves and renames before approving them.",
+          "zh-CN": "选好笔记本，让 AI 助手通过 MCP 查原文、整理标签、修改段落。移动和改名先预览，确认后再执行。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuanMaster",
+          "zh-CN": "思源大师"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "MCP",
+          "AI",
+          "Agent",
+          "SiYuanMaster",
+          "思源大师",
+          "访问控制",
+          "标签",
+          "Codex",
+          "笔记整理",
+          "全文检索",
+          "笔记本权限"
+        ],
+        "minAppVersion": "3.8.1",
+        "name": "siyuanmaster",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/mixyoung/siyuanmaster",
+        "version": "0.8.3"
+      },
+      "packageZipAssetId": 953290770,
+      "packageZipSha256": "e42cf453e517beabab7599d969943a5ef95ee99abc2ec307afecc9e028bf8879",
+      "repoRef": "v0.8.3",
+      "size": 781054,
+      "stars": 3,
+      "updated": "2026-12-27T16:41:32Z",
+      "url": "mixyoung/siyuanmaster@e42cf45"
+    },
+    {
+      "created": "2026-01-14T08:45:20Z",
+      "installSize": 645713,
+      "openIssues": 0,
+      "package": {
+        "author": "gradypark86",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Quickly create a new or go to diary or weekly notes on the calendar panel, with support for periodic note templates",
+          "zh_CN": "在日历面板上快速新建或转到日记与周记，支持周期笔记模板"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Siyuan Calendar Panel",
+          "zh_CN": "思源日历面板"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "calendar",
+          "日历",
+          "日记",
+          "daily",
+          "weekly",
+          "周记"
+        ],
+        "minAppVersion": "2.13.0",
+        "name": "siyuan-plugin-calendar",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README_en_US.md",
+          "zh_CN": "README.md"
+        },
+        "url": "https://github.com/gradypark86/siyuan-plugin-calendar",
+        "version": "1.1.0"
+      },
+      "packageZipAssetId": 953183587,
+      "packageZipSha256": "bed599480793d95b5cb9e23ba3f6b700467d7b2f965a48937d4701d0ad72f818",
+      "repoRef": "v1.1.0",
+      "size": 302878,
+      "stars": 5,
+      "updated": "2026-12-27T16:19:19Z",
+      "url": "gradypark86/siyuan-plugin-calendar@bed5994"
+    },
+    {
       "created": "2026-12-27T15:42:09Z",
       "installSize": 769130,
       "openIssues": 0,
@@ -367,54 +472,6 @@
       "stars": 3,
       "updated": "2026-12-27T14:38:00Z",
       "url": "famotime/siyuan-assets-manager@176de7e"
-    },
-    {
-      "created": "2026-01-14T08:45:20Z",
-      "installSize": 681361,
-      "openIssues": 0,
-      "package": {
-        "author": "gradypark86",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Quickly create a new or go to diary or weekly notes on the calendar panel, with support for periodic note templates",
-          "zh_CN": "在日历面板上快速新建或转到日记与周记，支持周期笔记模板"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Siyuan Calendar Panel",
-          "zh_CN": "思源日历面板"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "calendar",
-          "日历",
-          "日记",
-          "daily",
-          "weekly",
-          "周记"
-        ],
-        "minAppVersion": "2.13.0",
-        "name": "siyuan-plugin-calendar",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README_en_US.md",
-          "zh_CN": "README.md"
-        },
-        "url": "https://github.com/gradypark86/siyuan-plugin-calendar",
-        "version": "1.0.0"
-      },
-      "packageZipAssetId": 952495098,
-      "packageZipSha256": "99e5b7798a395fba1f8f5e8f344bc5fd04567ac6417226946f658e6313c5f0a6",
-      "repoRef": "v1.0.0",
-      "size": 307907,
-      "stars": 5,
-      "updated": "2026-12-27T13:50:24Z",
-      "url": "gradypark86/siyuan-plugin-calendar@99e5b77"
     },
     {
       "created": "2026-12-24T14:35:25Z",
@@ -2395,60 +2452,6 @@
       "url": "jiangeeeeee/siyuan-native-workspace@32d0113"
     },
     {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 326014128,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record and transcribe audio offline, identify speakers and follow the transcript in SiYuan. Save terms and preview corrections before applying them.",
-          "zh-CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。",
-          "zh_CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full",
-          "zh_CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.6"
-      },
-      "packageZipAssetId": 946284178,
-      "packageZipSha256": "48c37daa627722e3a164f3021d703f64d314a25e7a8c18996328eeeead5359f9",
-      "repoRef": "v0.9.6",
-      "size": 216397951,
-      "stars": 1,
-      "updated": "2026-12-26T12:18:37Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@48c37da"
-    },
-    {
       "created": "2026-11-15T09:20:05Z",
       "installSize": 4938179,
       "openIssues": 0,
@@ -2501,6 +2504,60 @@
       "stars": 0,
       "updated": "2026-12-26T12:18:37Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@d599f27"
+    },
+    {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 326014128,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record and transcribe audio offline, identify speakers and follow the transcript in SiYuan. Save terms and preview corrections before applying them.",
+          "zh-CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。",
+          "zh_CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full",
+          "zh_CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.6"
+      },
+      "packageZipAssetId": 946284178,
+      "packageZipSha256": "48c37daa627722e3a164f3021d703f64d314a25e7a8c18996328eeeead5359f9",
+      "repoRef": "v0.9.6",
+      "size": 216397951,
+      "stars": 1,
+      "updated": "2026-12-26T12:18:37Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@48c37da"
     },
     {
       "created": "2026-09-15T09:58:38Z",
@@ -3175,59 +3232,6 @@
       "stars": 1,
       "updated": "2026-12-25T14:33:44Z",
       "url": "MDfox-ChaosZone/siyuan-font-studio@e5f3177"
-    },
-    {
-      "created": "2026-08-11T04:14:37Z",
-      "installSize": 1584670,
-      "openIssues": 0,
-      "package": {
-        "author": "mixyoung",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "SiYuanMaster: policy-aware note access and safe write tools for trusted local agents.",
-          "zh-CN": "思源大师：为可信本机 Agent 提供笔记本范围控制、安全写入与受控 MCP 工具。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuanMaster",
-          "zh-CN": "思源大师"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "MCP",
-          "AI",
-          "Agent",
-          "SiYuanMaster",
-          "思源大师",
-          "访问控制",
-          "标签"
-        ],
-        "minAppVersion": "3.8.1",
-        "name": "siyuanmaster",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/mixyoung/siyuanmaster",
-        "version": "0.8.2"
-      },
-      "packageZipAssetId": 940949721,
-      "packageZipSha256": "8a9f54205b6924ebbc69c0f8df1285808fcb573361a4c4f9e80499d33d1a2d30",
-      "repoRef": "v0.8.2",
-      "size": 1047235,
-      "stars": 3,
-      "updated": "2026-12-25T14:08:43Z",
-      "url": "mixyoung/siyuanmaster@8a9f542"
     },
     {
       "created": "2026-07-20T15:07:41Z",
@@ -5214,6 +5218,46 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -5256,101 +5300,6 @@
       "stars": 0,
       "updated": "2026-12-22T23:50:57Z",
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
-    },
-    {
-      "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
-      },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
-      "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 147531,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
-          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Block Publish",
-          "zh-CN": "块发布"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "publish",
-          "post",
-          "share",
-          "weibo",
-          "jike",
-          "发布",
-          "微博",
-          "即刻",
-          "块",
-          "动态"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-block-share",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
-        "version": "0.3.0"
-      },
-      "packageZipAssetId": 920805858,
-      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
-      "repoRef": "0.3.0",
-      "size": 45954,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -5406,6 +5355,61 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 147531,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
+          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Block Publish",
+          "zh-CN": "块发布"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "publish",
+          "post",
+          "share",
+          "weibo",
+          "jike",
+          "发布",
+          "微博",
+          "即刻",
+          "块",
+          "动态"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-block-share",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
+        "version": "0.3.0"
+      },
+      "packageZipAssetId": 920805858,
+      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
+      "repoRef": "0.3.0",
+      "size": 45954,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:21Z",
