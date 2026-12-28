@@ -1,6 +1,114 @@
 {
   "repos": [
     {
+      "created": "2026-12-07T10:24:46Z",
+      "installSize": 2289548,
+      "openIssues": 0,
+      "package": {
+        "author": "walkongrass",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker",
+          "android",
+          "ios"
+        ],
+        "description": {
+          "default": "A daily-note-native task kanban with a CalDAV meeting column and meeting history, Markdown-rich descriptions and progress with images, a recently-completed area (collapsed by default), private tasks (interface-level masking and unlock), a calendar date picker marking weekends and Chinese public holidays, timeline, reminders and Markdown / HTML / zip export. Runs on desktop and the SiYuan mobile app.",
+          "zh-CN": "把日记里的原生任务汇总为四列看板：支持会议日历同步与历史会议、Markdown 富文本描述与进展（含图片）、最近完成（默认折叠）、隐私任务（界面层打码与解锁）、标注周末与中国法定节假日的日历日期选择、时间线、到期提醒与 Markdown / HTML / zip 导出；支持桌面与思源手机 App。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Daily Todo Kanban",
+          "zh-CN": "日记任务看板"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window",
+          "mobile",
+          "browser-mobile"
+        ],
+        "funding": {
+          "links": [
+            {
+              "label": "微信赞赏",
+              "url": "https://gcore.jsdelivr.net/gh/walkongrass/daily-todo-kanban@1.7.4/images/wechat-reward.png"
+            }
+          ]
+        },
+        "icon": "icon.png",
+        "keywords": [
+          "todo",
+          "task",
+          "daily note",
+          "kanban"
+        ],
+        "minAppVersion": "3.8.3",
+        "name": "daily-todo-kanban",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/walkongrass/daily-todo-kanban",
+        "version": "1.7.4"
+      },
+      "packageZipAssetId": 956140327,
+      "packageZipSha256": "f5d341c797eb1b925666fa90ff3a38f1fddc72fee457b28b1cbc9eaec9b0e991",
+      "repoRef": "1.7.4",
+      "size": 1672080,
+      "stars": 0,
+      "updated": "2026-12-28T04:14:46Z",
+      "url": "walkongrass/daily-todo-kanban@f5d341c"
+    },
+    {
+      "created": "2026-10-07T05:01:39Z",
+      "installSize": 559287,
+      "openIssues": 0,
+      "package": {
+        "author": "5kyfkr",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Browse notebooks and child documents with a document tree, preview cards, custom bookmarks, color labels, a two-column layout, and responsive navigation.",
+          "zh_CN": "通过文档树与卡片浏览笔记本和子文档，支持正文摘要、层级导航、自定义书签、颜色标注、双列布局与移动端适配。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Card Document Tree",
+          "zh_CN": "卡片文档树"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "cards",
+          "document-tree",
+          "卡片",
+          "文档树"
+        ],
+        "minAppVersion": "3.8.6",
+        "name": "siyuan-plugin-card-tree",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/5kyfkr/siyuan-plugin-card-tree",
+        "version": "1.1.9"
+      },
+      "packageZipAssetId": 956029329,
+      "packageZipSha256": "dd7fe0b949e96bdd63093c12b35a2602d40efe8fe6037770c3840ed2e8bbded4",
+      "repoRef": "v1.1.9",
+      "size": 250716,
+      "stars": 1,
+      "updated": "2026-12-28T03:22:25Z",
+      "url": "5kyfkr/siyuan-plugin-card-tree@dd7fe0b"
+    },
+    {
       "created": "2026-11-07T07:20:52Z",
       "installSize": 4241090,
       "openIssues": 0,
@@ -1098,51 +1206,6 @@
       "stars": 35,
       "updated": "2026-12-27T15:17:39Z",
       "url": "mm-o/siyuan-sireader@be09bc7"
-    },
-    {
-      "created": "2026-10-07T05:01:39Z",
-      "installSize": 535359,
-      "openIssues": 0,
-      "package": {
-        "author": "5kyfkr",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Browse notebooks and child documents with a document tree, preview cards, custom bookmarks, color labels, a two-column layout, and responsive navigation.",
-          "zh_CN": "通过文档树与卡片浏览笔记本和子文档，支持正文摘要、层级导航、自定义书签、颜色标注、双列布局与移动端适配。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Card Document Tree",
-          "zh_CN": "卡片文档树"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "cards",
-          "document-tree",
-          "卡片",
-          "文档树"
-        ],
-        "minAppVersion": "3.8.6",
-        "name": "siyuan-plugin-card-tree",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/5kyfkr/siyuan-plugin-card-tree",
-        "version": "1.1.8"
-      },
-      "packageZipAssetId": 952873337,
-      "packageZipSha256": "3dd872ee8cf9355c3e5a48854caac35653d630db3ba0594f4b7d17ef4d1c0aaa",
-      "repoRef": "v1.1.8",
-      "size": 246020,
-      "stars": 1,
-      "updated": "2026-12-27T15:10:33Z",
-      "url": "5kyfkr/siyuan-plugin-card-tree@3dd872e"
     },
     {
       "created": "2026-12-05T10:33:05Z",
@@ -3237,69 +3300,6 @@
       "stars": 1,
       "updated": "2026-12-25T14:55:04Z",
       "url": "TCOTC/Whisper-Plus@0acc5e4"
-    },
-    {
-      "created": "2026-12-07T10:24:46Z",
-      "installSize": 2267235,
-      "openIssues": 0,
-      "package": {
-        "author": "walkongrass",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker",
-          "android",
-          "ios"
-        ],
-        "description": {
-          "default": "A daily-note-native task kanban with a CalDAV meeting column and meeting history, Markdown-rich descriptions and progress with images, a recently-completed area (collapsed by default), private tasks (interface-level masking and unlock), timeline, reminders and Markdown / HTML / zip export. Runs on desktop and the SiYuan mobile app.",
-          "zh-CN": "把日记里的原生任务汇总为四列看板：支持会议日历同步与历史会议、Markdown 富文本描述与进展（含图片）、最近完成（默认折叠）、隐私任务（界面层打码与解锁）、时间线、到期提醒与 Markdown / HTML / zip 导出；支持桌面与思源手机 App。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Daily Todo Kanban",
-          "zh-CN": "日记任务看板"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window",
-          "mobile",
-          "browser-mobile"
-        ],
-        "funding": {
-          "links": [
-            {
-              "label": "微信赞赏",
-              "url": "https://gcore.jsdelivr.net/gh/walkongrass/daily-todo-kanban@1.7.3/images/wechat-reward.png"
-            }
-          ]
-        },
-        "icon": "icon.png",
-        "keywords": [
-          "todo",
-          "task",
-          "daily note",
-          "kanban"
-        ],
-        "minAppVersion": "3.8.3",
-        "name": "daily-todo-kanban",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/walkongrass/daily-todo-kanban",
-        "version": "1.7.3"
-      },
-      "packageZipAssetId": 941148135,
-      "packageZipSha256": "64d19532f3d1166ac63482e898e2f146286f39bb92a59c4c313e909fd4181bce",
-      "repoRef": "1.7.3",
-      "size": 1665949,
-      "stars": 0,
-      "updated": "2026-12-25T14:52:37Z",
-      "url": "walkongrass/daily-todo-kanban@64d1953"
     },
     {
       "created": "2026-08-19T15:37:15Z",
