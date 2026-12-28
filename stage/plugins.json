@@ -1,6 +1,54 @@
 {
   "repos": [
     {
+      "created": "2026-12-28T19:25:34Z",
+      "installSize": 48042,
+      "openIssues": 0,
+      "package": {
+        "author": "cookie8023",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Add a hover fold button to blocks without native folding, such as blockquotes and superblocks. Its visibility mirrors the native gutter: the button appears to the left of the parent block icon whenever the native gutter shows a block&#39;s first-line icons, and hides together with them. It folds or expands in sync with SiYuan&#39;s native state without covering block icons or insert buttons. Supports light and dark themes and can be turned off in settings.",
+          "zh-CN": "为引述块、超级块等没有原生折叠箭头的块添加左侧折叠按钮。按钮显隐完全跟随原生块标：原生 gutter 显示该块首行块标时同步显示在父级块标左侧，原生切到后续行或隐藏时同步隐藏；点击即可折叠或展开并与原生状态同步，不遮挡块标和插入按钮，支持深浅主题，可在设置中关闭。"
+        },
+        "displayName": {
+          "default": "Left Fold Button",
+          "zh-CN": "左侧折叠按钮"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "折叠",
+          "左侧折叠",
+          "折叠按钮",
+          "引述块",
+          "超级块",
+          "fold",
+          "gutter"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-left-fold-button",
+        "preview": "",
+        "readme": {
+          "default": "README.en.md",
+          "zh-CN": "README.md"
+        },
+        "url": "https://github.com/cookie8023/siyuan-left-fold-button",
+        "version": "1.5.3"
+      },
+      "packageZipAssetId": 959512163,
+      "packageZipSha256": "fc70c6c0e338db95cd4da8017b4114b9fae84a934d9262e8c2df3abe103aa4da",
+      "repoRef": "1.5.3",
+      "size": 23208,
+      "stars": 0,
+      "updated": "2026-12-28T19:25:34Z",
+      "url": "cookie8023/siyuan-left-fold-button@fc70c6c"
+    },
+    {
       "created": "2026-10-10T14:18:12Z",
       "installSize": 10557283,
       "openIssues": 0,
@@ -5662,58 +5710,48 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 147531,
+      "installSize": 640864,
       "openIssues": 0,
       "package": {
         "author": "enneaa",
-        "backends": [
-          "all"
-        ],
         "description": {
-          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
-          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
+          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
+          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
         },
-        "disabledInPublish": true,
         "displayName": {
-          "default": "Block Publish",
-          "zh-CN": "块发布"
+          "default": "Jiumu Reader",
+          "zh_CN": "九木阅读"
         },
         "frontends": [
           "desktop",
-          "desktop-window",
           "mobile",
           "browser-desktop",
           "browser-mobile"
         ],
         "icon": "icon.png",
         "keywords": [
-          "publish",
-          "post",
-          "share",
-          "weibo",
-          "jike",
-          "发布",
-          "微博",
-          "即刻",
-          "块",
-          "动态"
+          "rss",
+          "atom",
+          "feed",
+          "reader",
+          "news"
         ],
         "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-block-share",
+        "name": "rss-reader",
         "preview": "",
         "readme": {
           "default": "README.md"
         },
-        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
-        "version": "0.3.0"
+        "url": "https://github.com/enneaa/rss-reader",
+        "version": "0.11.15"
       },
-      "packageZipAssetId": 920805858,
-      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
-      "repoRef": "0.3.0",
-      "size": 45954,
+      "packageZipAssetId": 920805422,
+      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
+      "repoRef": "0.11.15",
+      "size": 177940,
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-block-share@5092a35"
+      "url": "enneaa/rss-reader@a31a9ad"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -5821,48 +5859,58 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 640864,
+      "installSize": 147531,
       "openIssues": 0,
       "package": {
         "author": "enneaa",
+        "backends": [
+          "all"
+        ],
         "description": {
-          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
-          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
+          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
+          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
         },
+        "disabledInPublish": true,
         "displayName": {
-          "default": "Jiumu Reader",
-          "zh_CN": "九木阅读"
+          "default": "Block Publish",
+          "zh-CN": "块发布"
         },
         "frontends": [
           "desktop",
+          "desktop-window",
           "mobile",
           "browser-desktop",
           "browser-mobile"
         ],
         "icon": "icon.png",
         "keywords": [
-          "rss",
-          "atom",
-          "feed",
-          "reader",
-          "news"
+          "publish",
+          "post",
+          "share",
+          "weibo",
+          "jike",
+          "发布",
+          "微博",
+          "即刻",
+          "块",
+          "动态"
         ],
         "minAppVersion": "3.8.0",
-        "name": "rss-reader",
+        "name": "siyuan-plugin-block-share",
         "preview": "",
         "readme": {
           "default": "README.md"
         },
-        "url": "https://github.com/enneaa/rss-reader",
-        "version": "0.11.15"
+        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
+        "version": "0.3.0"
       },
-      "packageZipAssetId": 920805422,
-      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
-      "repoRef": "0.11.15",
-      "size": 177940,
+      "packageZipAssetId": 920805858,
+      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
+      "repoRef": "0.3.0",
+      "size": 45954,
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/rss-reader@a31a9ad"
+      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:20Z",
