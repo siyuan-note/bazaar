@@ -1,6 +1,56 @@
 {
   "repos": [
     {
+      "created": "2026-12-29T10:52:09Z",
+      "installSize": 129169,
+      "openIssues": 0,
+      "package": {
+        "author": "wquanoo",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin"
+        ],
+        "description": {
+          "default": "Track edits inline, add comments and accept or reject changes in SiYuan. Chinese interface.",
+          "zh-CN": "在思源正文中实时显示增删痕迹，手动添加批注，逐条接受或拒绝修订。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Review",
+          "zh-CN": "审阅与修订"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "审阅",
+          "修订",
+          "批注",
+          "track changes",
+          "comments"
+        ],
+        "minAppVersion": "3.9.1",
+        "name": "siyuan-review",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/wquanoo/siyuan-review",
+        "version": "0.4.1"
+      },
+      "packageZipAssetId": 964482144,
+      "packageZipSha256": "52175e949ee318ed4c5c9593239d9ad180d7541090a18cdeb08fb086436c1a57",
+      "repoRef": "v0.4.1",
+      "size": 101635,
+      "stars": 0,
+      "updated": "2026-12-29T10:52:09Z",
+      "url": "wquanoo/siyuan-review@52175e9"
+    },
+    {
       "created": "2026-09-04T04:34:58Z",
       "installSize": 4093300,
       "openIssues": 0,
@@ -3540,60 +3590,6 @@
       "url": "jiangeeeeee/siyuan-native-workspace@32d0113"
     },
     {
-      "created": "2026-11-15T09:20:05Z",
-      "installSize": 4938179,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record audio, import subtitles and proofread as you listen. Save terms and review each correction. Lite does not bundle speech models.",
-          "zh-CN": "点顶栏的声波图标录音或导入音频，配上字幕就能边听边校对。Lite 带专业词库，不含离线语音模型。",
-          "zh_CN": "点顶栏的声波图标录音或导入音频，配上字幕就能边听边校对。Lite 带专业词库，不含离线语音模型。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Lite",
-          "zh-CN": "思源语音 Lite",
-          "zh_CN": "思源语音 Lite"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes-lite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
-        "version": "0.9.6"
-      },
-      "packageZipAssetId": 946281444,
-      "packageZipSha256": "d599f27e9aba25fe6e60caedd4c502014add5dc09fa4d65f0f4294432121f02a",
-      "repoRef": "v0.9.6",
-      "size": 3909761,
-      "stars": 0,
-      "updated": "2026-12-26T12:18:37Z",
-      "url": "jiangeeeeee/siyuan-voice-notes-lite@d599f27"
-    },
-    {
       "created": "2026-11-14T15:22:56Z",
       "installSize": 326014128,
       "openIssues": 0,
@@ -3646,6 +3642,60 @@
       "stars": 1,
       "updated": "2026-12-26T12:18:37Z",
       "url": "jiangeeeeee/siyuan-voice-notes@48c37da"
+    },
+    {
+      "created": "2026-11-15T09:20:05Z",
+      "installSize": 4938179,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record audio, import subtitles and proofread as you listen. Save terms and review each correction. Lite does not bundle speech models.",
+          "zh-CN": "点顶栏的声波图标录音或导入音频，配上字幕就能边听边校对。Lite 带专业词库，不含离线语音模型。",
+          "zh_CN": "点顶栏的声波图标录音或导入音频，配上字幕就能边听边校对。Lite 带专业词库，不含离线语音模型。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Lite",
+          "zh-CN": "思源语音 Lite",
+          "zh_CN": "思源语音 Lite"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes-lite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
+        "version": "0.9.6"
+      },
+      "packageZipAssetId": 946281444,
+      "packageZipSha256": "d599f27e9aba25fe6e60caedd4c502014add5dc09fa4d65f0f4294432121f02a",
+      "repoRef": "v0.9.6",
+      "size": 3909761,
+      "stars": 0,
+      "updated": "2026-12-26T12:18:37Z",
+      "url": "jiangeeeeee/siyuan-voice-notes-lite@d599f27"
     },
     {
       "created": "2026-09-15T09:58:38Z",
@@ -5763,6 +5813,46 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -5807,44 +5897,49 @@
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
     },
     {
-      "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 640864,
       "openIssues": 0,
       "package": {
         "author": "enneaa",
         "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
+          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
         },
-        "disabledInPublish": true,
         "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
+          "default": "Jiumu Reader",
+          "zh_CN": "九木阅读"
         },
         "frontends": [
           "desktop",
-          "desktop-window",
           "mobile",
           "browser-desktop",
           "browser-mobile"
         ],
         "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
+        "keywords": [
+          "rss",
+          "atom",
+          "feed",
+          "reader",
+          "news"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "rss-reader",
         "preview": "",
         "readme": {
           "default": "README.md"
         },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
+        "url": "https://github.com/enneaa/rss-reader",
+        "version": "0.11.15"
       },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
+      "packageZipAssetId": 920805422,
+      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
+      "repoRef": "0.11.15",
+      "size": 177940,
       "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/rss-reader@a31a9ad"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -6004,51 +6099,6 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 640864,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
-          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
-        },
-        "displayName": {
-          "default": "Jiumu Reader",
-          "zh_CN": "九木阅读"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "rss",
-          "atom",
-          "feed",
-          "reader",
-          "news"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "rss-reader",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/rss-reader",
-        "version": "0.11.15"
-      },
-      "packageZipAssetId": 920805422,
-      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
-      "repoRef": "0.11.15",
-      "size": 177940,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/rss-reader@a31a9ad"
     },
     {
       "created": "2026-12-22T11:14:20Z",
