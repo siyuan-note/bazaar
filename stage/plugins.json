@@ -1,6 +1,53 @@
 {
   "repos": [
     {
+      "created": "2026-04-07T15:42:15Z",
+      "installSize": 302808,
+      "openIssues": 1,
+      "package": {
+        "author": "bytemain",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Sync SiYuan settings across devices via cloud storage",
+          "zh_CN": "通过云端同步，在不同设备间同步思源笔记配置"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Settings Sync",
+          "zh_CN": "配置同步"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "settings",
+          "sync",
+          "configuration",
+          "配置同步",
+          "多设备"
+        ],
+        "minAppVersion": "3.5.10",
+        "name": "siyuan-plugin-settings-sync",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/bytemain/siyuan-plugin-settings-sync",
+        "version": "0.3.6"
+      },
+      "packageZipAssetId": 965743669,
+      "packageZipSha256": "eb29b87a46f2f4a0d4e0c100da9efc60326e09fb3d0c59486f4231c6381a3263",
+      "repoRef": "v0.3.6",
+      "size": 215729,
+      "stars": 2,
+      "updated": "2026-12-29T15:03:41Z",
+      "url": "bytemain/siyuan-plugin-settings-sync@eb29b87"
+    },
+    {
       "created": "2026-12-17T02:36:49Z",
       "installSize": 1089916,
       "openIssues": 0,
@@ -933,53 +980,6 @@
       "stars": 4,
       "updated": "2026-12-29T08:14:43Z",
       "url": "LunaNorth/siyuan-deco@42cd75d"
-    },
-    {
-      "created": "2026-04-07T15:42:15Z",
-      "installSize": 300716,
-      "openIssues": 1,
-      "package": {
-        "author": "bytemain",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Sync SiYuan settings across devices via cloud storage",
-          "zh_CN": "通过云端同步，在不同设备间同步思源笔记配置"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Settings Sync",
-          "zh_CN": "配置同步"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "settings",
-          "sync",
-          "configuration",
-          "配置同步",
-          "多设备"
-        ],
-        "minAppVersion": "3.5.10",
-        "name": "siyuan-plugin-settings-sync",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/bytemain/siyuan-plugin-settings-sync",
-        "version": "0.3.5"
-      },
-      "packageZipAssetId": 963734128,
-      "packageZipSha256": "b96dc502e53b388ce026caa0a91bbe2e9afdc7a949d057cedc7ca61874d870b4",
-      "repoRef": "v0.3.5",
-      "size": 215191,
-      "stars": 2,
-      "updated": "2026-12-29T08:08:09Z",
-      "url": "bytemain/siyuan-plugin-settings-sync@b96dc50"
     },
     {
       "created": "2026-12-29T07:54:47Z",
@@ -5859,46 +5859,6 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
-      },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
-      "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
-    },
-    {
-      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -5941,6 +5901,46 @@
       "stars": 0,
       "updated": "2026-12-22T23:50:57Z",
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -6048,6 +6048,51 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
+      "installSize": 640864,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
+          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
+        },
+        "displayName": {
+          "default": "Jiumu Reader",
+          "zh_CN": "九木阅读"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "rss",
+          "atom",
+          "feed",
+          "reader",
+          "news"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "rss-reader",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/rss-reader",
+        "version": "0.11.15"
+      },
+      "packageZipAssetId": 920805422,
+      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
+      "repoRef": "0.11.15",
+      "size": 177940,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/rss-reader@a31a9ad"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
       "installSize": 147531,
       "openIssues": 0,
       "package": {
@@ -6100,51 +6145,6 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-block-share@5092a35"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 640864,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
-          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
-        },
-        "displayName": {
-          "default": "Jiumu Reader",
-          "zh_CN": "九木阅读"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "rss",
-          "atom",
-          "feed",
-          "reader",
-          "news"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "rss-reader",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/rss-reader",
-        "version": "0.11.15"
-      },
-      "packageZipAssetId": 920805422,
-      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
-      "repoRef": "0.11.15",
-      "size": 177940,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/rss-reader@a31a9ad"
     },
     {
       "created": "2026-12-22T11:14:20Z",
