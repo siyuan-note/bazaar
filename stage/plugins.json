@@ -1,6 +1,51 @@
 {
   "repos": [
     {
+      "created": "2026-10-07T05:01:39Z",
+      "installSize": 577946,
+      "openIssues": 0,
+      "package": {
+        "author": "5kyfkr",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Browse notebooks and child documents with a document tree, preview cards, custom bookmarks, color labels, a two-column layout, and responsive navigation.",
+          "zh_CN": "通过文档树与卡片浏览笔记本和子文档，支持正文摘要、层级导航、自定义书签、颜色标注、双列布局与移动端适配。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Card Document Tree",
+          "zh_CN": "卡片文档树"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "cards",
+          "document-tree",
+          "卡片",
+          "文档树"
+        ],
+        "minAppVersion": "3.8.6",
+        "name": "siyuan-plugin-card-tree",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/5kyfkr/siyuan-plugin-card-tree",
+        "version": "1.2.1"
+      },
+      "packageZipAssetId": 962472786,
+      "packageZipSha256": "8911b151b56e813a7effe39d1015c4679d774fe877198441081e6e0d0972a8fd",
+      "repoRef": "v1.2.1",
+      "size": 212063,
+      "stars": 1,
+      "updated": "2026-12-29T03:15:30Z",
+      "url": "5kyfkr/siyuan-plugin-card-tree@8911b15"
+    },
+    {
       "created": "2026-09-04T04:34:58Z",
       "installSize": 4079330,
       "openIssues": 0,
@@ -693,51 +738,6 @@
       "stars": 0,
       "updated": "2026-12-28T19:25:34Z",
       "url": "cookie8023/siyuan-left-fold-button@fc70c6c"
-    },
-    {
-      "created": "2026-10-07T05:01:39Z",
-      "installSize": 573406,
-      "openIssues": 0,
-      "package": {
-        "author": "5kyfkr",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Browse notebooks and child documents with a document tree, preview cards, custom bookmarks, color labels, a two-column layout, and responsive navigation.",
-          "zh_CN": "通过文档树与卡片浏览笔记本和子文档，支持正文摘要、层级导航、自定义书签、颜色标注、双列布局与移动端适配。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Card Document Tree",
-          "zh_CN": "卡片文档树"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "cards",
-          "document-tree",
-          "卡片",
-          "文档树"
-        ],
-        "minAppVersion": "3.8.6",
-        "name": "siyuan-plugin-card-tree",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/5kyfkr/siyuan-plugin-card-tree",
-        "version": "1.2.0"
-      },
-      "packageZipAssetId": 960110172,
-      "packageZipSha256": "7d503aedeaecc3e2d8a3c25720a625c8830a98d655fcaf0918d61836fe5ec92c",
-      "repoRef": "v1.2.0",
-      "size": 210986,
-      "stars": 1,
-      "updated": "2026-12-28T18:19:11Z",
-      "url": "5kyfkr/siyuan-plugin-card-tree@7d503ae"
     },
     {
       "created": "2026-12-25T07:31:11Z",
@@ -3348,60 +3348,6 @@
       "url": "jiangeeeeee/siyuan-native-workspace@32d0113"
     },
     {
-      "created": "2026-11-15T09:20:05Z",
-      "installSize": 4938179,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record audio, import subtitles and proofread as you listen. Save terms and review each correction. Lite does not bundle speech models.",
-          "zh-CN": "点顶栏的声波图标录音或导入音频，配上字幕就能边听边校对。Lite 带专业词库，不含离线语音模型。",
-          "zh_CN": "点顶栏的声波图标录音或导入音频，配上字幕就能边听边校对。Lite 带专业词库，不含离线语音模型。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Lite",
-          "zh-CN": "思源语音 Lite",
-          "zh_CN": "思源语音 Lite"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes-lite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
-        "version": "0.9.6"
-      },
-      "packageZipAssetId": 946281444,
-      "packageZipSha256": "d599f27e9aba25fe6e60caedd4c502014add5dc09fa4d65f0f4294432121f02a",
-      "repoRef": "v0.9.6",
-      "size": 3909761,
-      "stars": 0,
-      "updated": "2026-12-26T12:18:37Z",
-      "url": "jiangeeeeee/siyuan-voice-notes-lite@d599f27"
-    },
-    {
       "created": "2026-11-14T15:22:56Z",
       "installSize": 326014128,
       "openIssues": 0,
@@ -3454,6 +3400,60 @@
       "stars": 1,
       "updated": "2026-12-26T12:18:37Z",
       "url": "jiangeeeeee/siyuan-voice-notes@48c37da"
+    },
+    {
+      "created": "2026-11-15T09:20:05Z",
+      "installSize": 4938179,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record audio, import subtitles and proofread as you listen. Save terms and review each correction. Lite does not bundle speech models.",
+          "zh-CN": "点顶栏的声波图标录音或导入音频，配上字幕就能边听边校对。Lite 带专业词库，不含离线语音模型。",
+          "zh_CN": "点顶栏的声波图标录音或导入音频，配上字幕就能边听边校对。Lite 带专业词库，不含离线语音模型。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Lite",
+          "zh-CN": "思源语音 Lite",
+          "zh_CN": "思源语音 Lite"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes-lite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
+        "version": "0.9.6"
+      },
+      "packageZipAssetId": 946281444,
+      "packageZipSha256": "d599f27e9aba25fe6e60caedd4c502014add5dc09fa4d65f0f4294432121f02a",
+      "repoRef": "v0.9.6",
+      "size": 3909761,
+      "stars": 0,
+      "updated": "2026-12-26T12:18:37Z",
+      "url": "jiangeeeeee/siyuan-voice-notes-lite@d599f27"
     },
     {
       "created": "2026-09-15T09:58:38Z",
@@ -5625,6 +5625,46 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -5667,46 +5707,6 @@
       "stars": 0,
       "updated": "2026-12-22T23:50:57Z",
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
-    },
-    {
-      "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
-      },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
-      "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
     },
     {
       "created": "2026-12-22T11:14:21Z",
