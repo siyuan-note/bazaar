@@ -29,8 +29,8 @@ If you have developed a plugin, theme, icon, template or widget and want to list
 
    - One `owner/repo` per line, with no extra commas, empty lines, or repeated entries.
    - Example: `siyuan-note/plugin-sample`.
-   - Lines are sorted by `owner/repo`, so each author's packages stay together. Put the new line near that position; a misplaced line won't fail the check — the `Reorder Lists` workflow re-sorts the file after merge.
-   - Each PR may only be one of: add exactly 1 new package; change maintainer (add 1 new `owner/repo` and delete the old `owner/repo` with the same type and same GitHub repository name); or delist one or more packages only. Do not mix adding/changing with unrelated delistings in the same PR.
+   - Insert the new line in alphabetical order by `owner/repo`, keeping each author's packages together. The exact position does not affect the check.
+   - Each PR may add one package, change the maintainer of one package, or delist one or more packages. For a maintainer change, replace the `owner/repo` entry in the same list and keep the GitHub repository name unchanged.
 
 3. **Open a PR**
 
@@ -38,33 +38,33 @@ If you have developed a plugin, theme, icon, template or widget and want to list
 
 4. **Wait for review and merge**
 
-   The PR Check workflow runs automatically to verify that the new package meets bazaar rules (e.g. release, required files, metadata fields). Maintainers will also review. Please make changes as requested.
+   PR Check verifies that the latest release, required files, and package manifest meet the bazaar guidelines.
 
-   If your account already has packages listed in the bazaar and the PR only adds one of your own packages or delists your own packages, it will be merged automatically with no manual review. Maintainer changes, first-time listings, and anything outside your own entries still require review.
+   If you already have a package listed, PRs to add or delist your own packages usually merge automatically. First-time listings, maintainer changes, and submissions on behalf of others require manual review.
 
-   Automatic merges are retried about every 30 minutes, so the merge can lag a few minutes behind the check. If the bazaar index is still being rebuilt, it waits for the index to catch up first (normally minutes; if some package keeps failing to index, up to about 6 hours). A PR may also be sent to maintainers instead — for example when the package name is already taken, or when delisting a package marked as deprecated — and you will get a comment explaining why. Either way there is no need to reopen the PR.
+   Automatic merging may take some time after checks pass. Please watch the PR for updates.
 
-   If the PR Check workflow fails, update your changes using the check output. Do not open a new pull request. After you fix the package repo (e.g. update the Latest Release / `package.zip`), a scheduled job runs about every 20 minutes and re-checks open PRs that are not yet `ci-passed` by activity (Release changes are prioritized; idle PRs are checked less often) and updates the check comment. Maintainers can also add the `Check` label or run the workflow manually for an immediate re-check.
+   If a check fails, follow the latest feedback on the PR. Push fixes to the same PR to run the checks again. If you only updated the release or `package.zip` in your package repository, wait for the next scheduled check.
 
 5. **Successfully listed**
 
-   After the review passes and the PR is merged, the bazaar index will update within minutes and the package will appear in the SiYuan bazaar (you may need to restart SiYuan once to refresh the bazaar index cache).
+   New packages usually appear in the bazaar within a few minutes of the merge. If you still don't see your package, restart SiYuan to refresh the list.
 
 ## Updating a bazaar package
 
-No need to open another PR. Release a new version in your package repository. The bazaar index will pull updates automatically.
+Increment `version` in the package manifest, then publish a new release with the updated `package.zip` in your package repository. You don't need to open another PR.
 
-Under normal circumstances, the community bazaar repo updates the index and deploys every hour. You can check the deployment status on the [Stage workflow page](https://github.com/siyuan-note/bazaar/actions/workflows/stage.yml).
+The bazaar checks for new releases periodically. You can track updates on the [Stage workflow page](https://github.com/siyuan-note/bazaar/actions/workflows/stage.yml).
 
-If it has not been updated for a long time, there may be an issue with the update (for example, the metadata version was not bumped). First check whether your repository has an open [Stage check failure issue](https://github.com/siyuan-note/bazaar/issues?q=is%3Aissue+is%3Aopen+label%3Astage-fail) (label `stage-fail`); you can also inspect the latest Stage workflow logs.
+If the new version hasn't appeared, look for your repository in the [open Stage failure issues](https://github.com/siyuan-note/bazaar/issues?q=is%3Aissue+is%3Aopen+label%3Astage-fail) or check the latest Stage logs.
 
 ## Deprecating a bazaar package
 
-Deprecation is a recommendation state for a package that remains available but is no longer a good default choice, for example because it is no longer maintained or has a maintained successor. It is different from delisting or a security block: a deprecated package stays in its type TXT list and continues to be indexed, released, installed, updated and enabled.
+Consider deprecating a package if it is no longer maintained or has a maintained replacement. The bazaar stops recommending deprecated packages to new users, but users can still install, enable, and update them.
 
 The bazaar maintainers own the central [`deprecated.json`](./deprecated.json) registry and make the final decision on every deprecation. Package authors and community members may propose a change through a dedicated PR, but a package must not declare its own deprecation metadata in `plugin.json`, `theme.json` or another package manifest.
 
-A deprecation PR must modify only `deprecated.json`. The root object contains `plugins`, `themes`, `icons`, `templates` and `widgets`; each object is keyed by the exact listed `owner/repo`. The presence of a key marks that package as deprecated. An empty object uses the generic client message; an optional localized `reason` must include `default`; optional `alternatives` are ordered `owner/repo` values that must each belong to exactly one type list. Alternatives may cross package types, for example a widget pointing at a plugin.
+Change only `deprecated.json` in the PR. Under the appropriate package type, add an entry using the exact `owner/repo` from the list. For example:
 
 ```json
 {
@@ -84,7 +84,11 @@ A deprecation PR must modify only `deprecated.json`. The root object contains `p
 }
 ```
 
-Both the deprecated source and every alternative must remain listed in the corresponding type TXT file, and each alternative must be listed in exactly one type. Alternatives may themselves be deprecated, although maintainers should verify that the recommendation is still useful. Stage then writes two generated fields: `alternatives`, which keeps only same-type targets as package names for clients that open an alternative using the source package type, and `choices`, which carries every target as `{"packageType", "name"}` and is what clients need to jump across package types. To restore a package to the normal state, remove its key from `deprecated.json`; the next Stage run clears the generated deprecation fields. Do not edit `stage/*.json` manually.
+- Use `{}` for the standard message. To explain the deprecation, provide a `reason` with a `default` message and any translations.
+- Optionally list replacements by `owner/repo` in `alternatives`, in order of preference. You can recommend a different package type, such as a plugin to replace a widget.
+- Keep the original package and its replacements listed. Each replacement must appear in exactly one type list. If a replacement is also deprecated, make sure it is still worth recommending.
+
+To undo deprecation, remove the entry from `deprecated.json`. The bazaar updates automatically. You don't need to edit `stage/*.json`.
 
 ## Changing maintainers
 
@@ -98,7 +102,7 @@ If the original author can no longer maintain a listed bazaar package, a new mai
 
 2. **Edit the bazaar package list TXT file**
 
-   In the list file for the corresponding type: remove the old `owner/repo` line and add the new `owner/repo` line.
+   Replace the original `owner/repo` entry with the new one in the same list.
 
    - Example: change `alice/foo-plugin` to `bob/foo-plugin`.
    - The `name` in the package metadata should stay the same as the previously listed package so users still recognize it as the same bazaar package; the `url` must be updated to the new repository address.
@@ -106,9 +110,7 @@ If the original author can no longer maintain a listed bazaar package, a new mai
 
 3. **Open a PR and ask the original maintainer to confirm**
 
-   After opening a Pull Request to the `main` branch of this repository, `@` the original maintainer in the PR, explain why you are taking over and your maintenance plan, and ask them to confirm they agree to the change.
-
-   If the original maintainer does not agree, the PR will not be merged.
+   Open a PR against this repository's `main` branch. Mention the original maintainer, explain why you are taking over and how you plan to maintain the package, and ask them to confirm in a reply.
 
 4. **Wait for review and merge**
 
@@ -118,11 +120,11 @@ If the original author can no longer maintain a listed bazaar package, a new mai
 
 Bazaar package statistics are currently keyed by `owner/repo`. After a maintainer change, statistics from the old repository (such as download counts) are **not inherited by default**.
 
-To migrate statistics, all of the following are required:
+To transfer these statistics:
 
-1. The new maintainer requests the migration in the PR, or by opening a new [issue](https://github.com/siyuan-note/bazaar/issues) in this repository;
-2. The original author replies and agrees;
-3. After confirmation, a SiYuan maintainer migrates the data manually on the server side.
+1. The new maintainer requests the transfer in the PR or opens an [issue](https://github.com/siyuan-note/bazaar/issues).
+2. The original author replies to confirm their consent.
+3. A SiYuan maintainer verifies the request and transfers the statistics.
 
 ## Why is the repo named bazaar?
 
