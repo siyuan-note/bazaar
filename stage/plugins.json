@@ -1,6 +1,298 @@
 {
   "repos": [
     {
+      "created": "2026-12-30T06:58:46Z",
+      "installSize": 869336,
+      "openIssues": 0,
+      "package": {
+        "author": "失焦",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "An ebook reader in the same dashboard style as Project Hub: bookshelf with continue-reading banner, cover grid and filters, a clean reader for EPUB / TXT / Markdown with table of contents, highlights in five colors, notes, bookmarks, in-book search and read-aloud, a reading-notes view that exports to SiYuan documents, reading-time goals, 16 skins, follow-SiYuan theme and deep-night mode. Files live in the workspace, data syncs with the workspace.",
+          "zh_CN": "电子书阅读器：书架支持继续阅读横幅、封面网格、筛选排序与拖拽导入；阅读页支持 EPUB / TXT / Markdown，含目录、五色划线、想法批注、书签、书内搜索、朗读与排版设置；读书笔记可按书查看并一键导出为思源文档；附阅读时长目标、16 套皮肤、跟随思源与深夜模式，与「项目管家」「个人主页」同一套三栏仪表盘风格。"
+        },
+        "displayName": {
+          "default": "Study",
+          "zh_CN": "书房"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "电子书",
+          "阅读",
+          "阅读器",
+          "书架",
+          "epub",
+          "txt",
+          "markdown",
+          "pdf",
+          "划线",
+          "笔记",
+          "读书笔记",
+          "书签",
+          "朗读",
+          "reader",
+          "bookshelf"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "swc-reader",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/TIYU54/swc-reader",
+        "version": "1.0.1"
+      },
+      "packageZipAssetId": 970602046,
+      "packageZipSha256": "39c5cb0c2f3126f2b9efcaf583a2507d80ed0ad383f4e85d1a294992108f2892",
+      "repoRef": "1.0.1",
+      "size": 348285,
+      "stars": 0,
+      "updated": "2026-12-30T09:05:53Z",
+      "url": "TIYU54/swc-reader@39c5cb0"
+    },
+    {
+      "created": "2026-11-03T02:56:17Z",
+      "installSize": 356533,
+      "openIssues": 0,
+      "package": {
+        "author": "dudull",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Visual settings for the Mist theme: per-region colours and opacity, background image, floating-panel glass and pop animation, fonts, sizes and weights, table width fitting, doc-tree icons, global contrast, and block-reference weight, text colour, underline colour and thickness. Works only while the Mist theme is active and unloads itself on theme switch.",
+          "zh-CN": "为「薄雾」主题提供可视化设置：分区颜色与透明度、背景图、浮动面板玻璃与弹出动画、字体字号与字重、表格宽度自适应、文档树图标、全局对比度、双链文字粗度与颜色及虚线颜色粗细。仅在薄雾主题下生效，切换主题自动停用。"
+        },
+        "displayName": {
+          "default": "Mist Settings",
+          "zh-CN": "薄雾设置"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "mist",
+          "薄雾",
+          "theme settings",
+          "主题设置",
+          "opacity",
+          "透明度",
+          "background",
+          "背景图",
+          "font",
+          "字体",
+          "icon",
+          "图标",
+          "contrast",
+          "对比度",
+          "floating panel",
+          "浮动面板",
+          "glass",
+          "玻璃",
+          "table",
+          "表格",
+          "weight",
+          "字重",
+          "font weight"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "mist-enhancer",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/dudull852/mist-enhancer",
+        "version": "0.2.39"
+      },
+      "packageZipAssetId": 970530813,
+      "packageZipSha256": "7b27dc04b12fa12b9e3277b583cd772d508727b364551e3b710ff860c6c6238c",
+      "repoRef": "0.2.39",
+      "size": 167933,
+      "stars": 0,
+      "updated": "2026-12-30T08:50:50Z",
+      "url": "dudull852/mist-enhancer@7b27dc0"
+    },
+    {
+      "created": "2026-12-08T10:11:49Z",
+      "installSize": 49815621,
+      "openIssues": 0,
+      "package": {
+        "author": "Typst Notes contributors",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker"
+        ],
+        "description": {
+          "default": "Write and typeset notes with Typst: local CLI or offline WebAssembly, plus optional TinyMist language intelligence.",
+          "zh-CN": "在思源中用 Typst 书写与排版：支持本地 CLI、离线 WebAssembly 和可选的 TinyMist 智能编辑。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Typst Notes",
+          "zh-CN": "Typst 笔记"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "typst",
+          "pdf",
+          "typesetting",
+          "排版",
+          "笔记"
+        ],
+        "minAppVersion": "3.8.5",
+        "name": "siyuan-typst-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/symmetriae/siyuan-typst-notes",
+        "version": "0.7.3"
+      },
+      "packageZipAssetId": 970463713,
+      "packageZipSha256": "fc1fb4075c9b4a14a26b72377da2284d354ed1de7fa8e8c4c4de5c65474f1cc4",
+      "repoRef": "v0.7.3",
+      "size": 24975865,
+      "stars": 0,
+      "updated": "2026-12-30T08:37:10Z",
+      "url": "symmetriae/siyuan-typst-notes@fc1fb40"
+    },
+    {
+      "created": "2026-11-07T07:20:52Z",
+      "installSize": 4822039,
+      "openIssues": 0,
+      "package": {
+        "author": "chings-yan",
+        "backends": [
+          "windows"
+        ],
+        "description": {
+          "default": "Read and take notes side by side in SiYuan. Capture your next steps as tasks and drag them onto the calendar.",
+          "zh-CN": "边读边记，与 AI 深度对话，用思维导图梳理知识，把想法变成任务，把任务排进日程。"
+        },
+        "displayName": {
+          "default": "读 · 行",
+          "zh-CN": "读 · 行 阅读与任务"
+        },
+        "frontends": [
+          "desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "AI",
+          "context",
+          "collaboration",
+          "读行",
+          "阅读",
+          "笔记",
+          "任务",
+          "待办",
+          "Hermes"
+        ],
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-ai-collab",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/chings-yan/siyuan-ai-work",
+        "version": "0.4.84"
+      },
+      "packageZipAssetId": 970400684,
+      "packageZipSha256": "6fc43da51e69ba6f605c52d2cfb96364f53963e633be2576b1d92b802252776c",
+      "repoRef": "v0.4.84",
+      "size": 1564117,
+      "stars": 0,
+      "updated": "2026-12-30T08:22:54Z",
+      "url": "chings-yan/siyuan-ai-work@6fc43da"
+    },
+    {
+      "created": "2026-09-04T04:34:58Z",
+      "installSize": 4074291,
+      "openIssues": 0,
+      "package": {
+        "author": "xiaolv-suite",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "A local-first SiYuan navigation and work-context platform with a unified switcher, desktop snippet lab, and floating-ball actions.",
+          "zh-CN": "本地优先的思源导航与工作上下文平台，集成极速切换器、桌面片段实验室和全局智能悬浮球。",
+          "zh_CN": "本地优先的思源导航与工作上下文平台，集成极速切换器、桌面片段实验室和全局智能悬浮球。"
+        },
+        "displayName": {
+          "default": "Lv Speed Switch",
+          "zh-CN": "小驴雷切",
+          "zh_CN": "小驴雷切"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "小驴",
+          "小驴雷切",
+          "xiaolv",
+          "lv",
+          "页签切换",
+          "tab switch",
+          "标签页",
+          "快捷入口",
+          "quick switcher",
+          "command palette",
+          "快速切换",
+          "命令面板",
+          "speed switch",
+          "lv speed switch",
+          "代码片段",
+          "snippet studio",
+          "悬浮球"
+        ],
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-speed-switch",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "en": "README.en-US.md",
+          "en-US": "README.en-US.md",
+          "en_US": "README.en-US.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/xiaolv-suite/siyuan-speed-switch",
+        "version": "2026.12.64"
+      },
+      "packageZipAssetId": 970401283,
+      "packageZipSha256": "8f2ec69f658efcd70f84b7c1eb86e7c97dec76934802aa78f76f04c9f1285657",
+      "repoRef": "v2026.12.64",
+      "size": 1292831,
+      "stars": 1,
+      "updated": "2026-12-30T08:22:49Z",
+      "url": "xiaolv-suite/siyuan-speed-switch@8f2ec69"
+    },
+    {
       "created": "2026-09-16T16:58:03Z",
       "installSize": 5810533,
       "openIssues": 1,
@@ -720,63 +1012,6 @@
       "url": "TIYU54/swc-homepage@4bbb419"
     },
     {
-      "created": "2026-12-30T06:58:46Z",
-      "installSize": 868882,
-      "openIssues": 0,
-      "package": {
-        "author": "失焦",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "An ebook reader in the same dashboard style as Project Hub: bookshelf with continue-reading banner, cover grid and filters, a clean reader for EPUB / TXT / Markdown with table of contents, highlights in five colors, notes, bookmarks, in-book search and read-aloud, a reading-notes view that exports to SiYuan documents, reading-time goals, 16 skins, follow-SiYuan theme and deep-night mode. Files live in the workspace, data syncs with the workspace.",
-          "zh_CN": "电子书阅读器：书架支持继续阅读横幅、封面网格、筛选排序与拖拽导入；阅读页支持 EPUB / TXT / Markdown，含目录、五色划线、想法批注、书签、书内搜索、朗读与排版设置；读书笔记可按书查看并一键导出为思源文档；附阅读时长目标、16 套皮肤、跟随思源与深夜模式，与「项目管家」「个人主页」同一套三栏仪表盘风格。"
-        },
-        "displayName": {
-          "default": "Study",
-          "zh_CN": "书房"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "电子书",
-          "阅读",
-          "阅读器",
-          "书架",
-          "epub",
-          "txt",
-          "markdown",
-          "pdf",
-          "划线",
-          "笔记",
-          "读书笔记",
-          "书签",
-          "朗读",
-          "reader",
-          "bookshelf"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "swc-reader",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/TIYU54/swc-reader",
-        "version": "1.0.0"
-      },
-      "packageZipAssetId": 969994850,
-      "packageZipSha256": "9687763bc0ce38fd567261d1f8b3f88fb85e7f8fbd57f782d4232d8d2ee36ba5",
-      "repoRef": "1.0.0",
-      "size": 347599,
-      "stars": 0,
-      "updated": "2026-12-30T06:58:46Z",
-      "url": "TIYU54/swc-reader@9687763"
-    },
-    {
       "created": "2026-12-24T12:03:04Z",
       "installSize": 150425,
       "openIssues": 0,
@@ -917,55 +1152,6 @@
       "url": "wquanoo/siyuan-review@6880277"
     },
     {
-      "created": "2026-11-07T07:20:52Z",
-      "installSize": 4765352,
-      "openIssues": 0,
-      "package": {
-        "author": "chings-yan",
-        "backends": [
-          "windows"
-        ],
-        "description": {
-          "default": "Read and take notes side by side in SiYuan. Capture your next steps as tasks and drag them onto the calendar.",
-          "zh-CN": "边读边记，与 AI 深度对话，用思维导图梳理知识，把想法变成任务，把任务排进日程。"
-        },
-        "displayName": {
-          "default": "读 · 行",
-          "zh-CN": "读 · 行 阅读与任务"
-        },
-        "frontends": [
-          "desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "AI",
-          "context",
-          "collaboration",
-          "读行",
-          "阅读",
-          "笔记",
-          "任务",
-          "待办",
-          "Hermes"
-        ],
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-ai-collab",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/chings-yan/siyuan-ai-work",
-        "version": "0.4.80"
-      },
-      "packageZipAssetId": 969421326,
-      "packageZipSha256": "0d43daca1edff9193fbc348bb089f173692659ba48ee87af7c9395ee6c5da313",
-      "repoRef": "v0.4.80",
-      "size": 1549142,
-      "stars": 0,
-      "updated": "2026-12-30T04:36:35Z",
-      "url": "chings-yan/siyuan-ai-work@0d43dac"
-    },
-    {
       "created": "2026-02-14T08:32:58Z",
       "installSize": 882176,
       "openIssues": 2,
@@ -1055,73 +1241,6 @@
       "stars": 0,
       "updated": "2026-12-30T03:48:34Z",
       "url": "zgp2686/wp-homepage@2fd40e6"
-    },
-    {
-      "created": "2026-09-04T04:34:58Z",
-      "installSize": 4068329,
-      "openIssues": 0,
-      "package": {
-        "author": "xiaolv-suite",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A local-first SiYuan navigation and work-context platform with a unified switcher, desktop snippet lab, and floating-ball actions.",
-          "zh-CN": "本地优先的思源导航与工作上下文平台，集成极速切换器、桌面片段实验室和全局智能悬浮球。",
-          "zh_CN": "本地优先的思源导航与工作上下文平台，集成极速切换器、桌面片段实验室和全局智能悬浮球。"
-        },
-        "displayName": {
-          "default": "Lv Speed Switch",
-          "zh-CN": "小驴雷切",
-          "zh_CN": "小驴雷切"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "小驴",
-          "小驴雷切",
-          "xiaolv",
-          "lv",
-          "页签切换",
-          "tab switch",
-          "标签页",
-          "快捷入口",
-          "quick switcher",
-          "command palette",
-          "快速切换",
-          "命令面板",
-          "speed switch",
-          "lv speed switch",
-          "代码片段",
-          "snippet studio",
-          "悬浮球"
-        ],
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-speed-switch",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "en": "README.en-US.md",
-          "en-US": "README.en-US.md",
-          "en_US": "README.en-US.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/xiaolv-suite/siyuan-speed-switch",
-        "version": "2026.12.62"
-      },
-      "packageZipAssetId": 969201316,
-      "packageZipSha256": "a7c2a8a09dbbd96f7e6bb94ff5153042fab44be0104883e8c743a284a6f96dcc",
-      "repoRef": "v2026.12.62",
-      "size": 1290663,
-      "stars": 1,
-      "updated": "2026-12-30T03:43:16Z",
-      "url": "xiaolv-suite/siyuan-speed-switch@a7c2a8a"
     },
     {
       "created": "2026-12-02T10:34:57Z",
@@ -6222,46 +6341,6 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
-      },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
-      "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
-    },
-    {
-      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -6304,6 +6383,46 @@
       "stars": 0,
       "updated": "2026-12-22T23:50:57Z",
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -6353,61 +6472,6 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 147531,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
-          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Block Publish",
-          "zh-CN": "块发布"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "publish",
-          "post",
-          "share",
-          "weibo",
-          "jike",
-          "发布",
-          "微博",
-          "即刻",
-          "块",
-          "动态"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-block-share",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
-        "version": "0.3.0"
-      },
-      "packageZipAssetId": 920805858,
-      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
-      "repoRef": "0.3.0",
-      "size": 45954,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -6463,6 +6527,61 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 147531,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
+          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Block Publish",
+          "zh-CN": "块发布"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "publish",
+          "post",
+          "share",
+          "weibo",
+          "jike",
+          "发布",
+          "微博",
+          "即刻",
+          "块",
+          "动态"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-block-share",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
+        "version": "0.3.0"
+      },
+      "packageZipAssetId": 920805858,
+      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
+      "repoRef": "0.3.0",
+      "size": 45954,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -9555,58 +9674,6 @@
       "stars": 10,
       "updated": "2026-12-14T12:28:19Z",
       "url": "famotime/siyuan-canvas@b772c3a"
-    },
-    {
-      "created": "2026-12-08T10:11:49Z",
-      "installSize": 49799336,
-      "openIssues": 0,
-      "package": {
-        "author": "Typst Notes contributors",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker"
-        ],
-        "description": {
-          "default": "Write and typeset notes with Typst: local CLI or offline WebAssembly, plus optional TinyMist language intelligence.",
-          "zh-CN": "在思源中用 Typst 书写与排版：支持本地 CLI、离线 WebAssembly 和可选的 TinyMist 智能编辑。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Typst Notes",
-          "zh-CN": "Typst 笔记"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "typst",
-          "pdf",
-          "typesetting",
-          "排版",
-          "笔记"
-        ],
-        "minAppVersion": "3.8.5",
-        "name": "siyuan-typst-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/symmetriae/siyuan-typst-notes",
-        "version": "0.7.1"
-      },
-      "packageZipAssetId": 878353978,
-      "packageZipSha256": "0a9c9622de9030e3badc0308bcfc6f40d8c7affb1b56f34ca19a43444fb747ee",
-      "repoRef": "v0.7.1",
-      "size": 24970959,
-      "stars": 0,
-      "updated": "2026-12-14T07:15:32Z",
-      "url": "symmetriae/siyuan-typst-notes@0a9c962"
     },
     {
       "created": "2024-12-01T16:40:09Z",
@@ -14990,73 +15057,6 @@
       "stars": 10,
       "updated": "2026-11-18T02:36:53Z",
       "url": "alone-tree/siyuan-bridge@e6e3085"
-    },
-    {
-      "created": "2026-11-03T02:56:17Z",
-      "installSize": 342188,
-      "openIssues": 0,
-      "package": {
-        "author": "dudull",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Visual settings for the Mist theme: per-region colours and opacity, background image, floating-panel glass and pop animation, fonts, sizes and weights, table width fitting, doc-tree icons, global contrast. Works only while the Mist theme is active and unloads itself on theme switch.",
-          "zh-CN": "为「薄雾」主题提供可视化设置：分区颜色与透明度、背景图、浮动面板玻璃与弹出动画、字体字号与字重、表格宽度自适应、文档树图标、全局对比度。仅在薄雾主题下生效，切换主题自动停用。"
-        },
-        "displayName": {
-          "default": "Mist Settings",
-          "zh-CN": "薄雾设置"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "mist",
-          "薄雾",
-          "theme settings",
-          "主题设置",
-          "opacity",
-          "透明度",
-          "background",
-          "背景图",
-          "font",
-          "字体",
-          "icon",
-          "图标",
-          "contrast",
-          "对比度",
-          "floating panel",
-          "浮动面板",
-          "glass",
-          "玻璃",
-          "table",
-          "表格",
-          "weight",
-          "字重",
-          "font weight"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "mist-enhancer",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/dudull852/mist-enhancer",
-        "version": "0.2.37"
-      },
-      "packageZipAssetId": 761231232,
-      "packageZipSha256": "f06cd6c9a31e42cf7324c2ed5417bbec38b80dffd331d792c46d80927e50b9fb",
-      "repoRef": "0.2.37",
-      "size": 161687,
-      "stars": 0,
-      "updated": "2026-11-18T00:33:47Z",
-      "url": "dudull852/mist-enhancer@f06cd6c"
     },
     {
       "created": "2026-11-17T16:02:58Z",
