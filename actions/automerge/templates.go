@@ -82,23 +82,46 @@ func mergeAuditBody(dryRun bool, intent *util.MergeIntent, sha string, verdict r
 	return buf.String(), nil
 }
 
+var reviewExplanations = map[reason]struct{ zh, en string }{
+	reasonAddOwnerMismatch: {
+		"PR 提交者不是仓库所有者，代为上架需要人工审查。",
+		"The PR author does not own the repository. Submissions on behalf of another owner require manual review.",
+	},
+	reasonAddOwnerUnlisted: {
+		"集市中目前没有该作者的包，本次申请需按首次上架流程进行人工审查。",
+		"The author has no packages currently listed in the bazaar, so this PR requires manual review as a first submission.",
+	},
+	reasonDelistOwnership: {
+		"本次下架涉及其他所有者的仓库，代为下架需要人工审查。",
+		"This PR includes repositories that the PR author does not own. Delisting them requires manual review.",
+	},
+	reasonDelistDeprecated: {
+		"本次下架涉及已弃用的包，需由维护者同步移除弃用记录。",
+		"This PR delists a deprecated package, so a maintainer must also remove its deprecation entry.",
+	},
+}
+
 // escalateData 是「转人工」评论的可变部分。
 type escalateData struct {
 	Marker   string
 	Notified bool
-	Reason   reason
-	HeadSHA  string
+	ReasonZH string
+	ReasonEN string
 }
 
 // escalateBody 渲染「转人工」评论正文；Marker 行带上 head SHA，供 alreadyEscalated 去重。
 // notified=false 表示没能在 GitHub 上请求到任何审查者，文案要如实说明。
 func escalateBody(pr *github.PullRequest, verdict reason, notified bool) (string, error) {
+	explanation, ok := reviewExplanations[verdict]
+	if !ok {
+		return "", fmt.Errorf("missing manual review explanation for %q", verdict)
+	}
 	var buf bytes.Buffer
 	err := escalateTemplate.Execute(&buf, escalateData{
 		Marker:   escalateCommentMarker + " " + pr.GetHead().GetSHA() + " -->",
 		Notified: notified,
-		Reason:   verdict,
-		HeadSHA:  pr.GetHead().GetSHA(),
+		ReasonZH: explanation.zh,
+		ReasonEN: explanation.en,
 	})
 	if err != nil {
 		return "", fmt.Errorf("render escalation comment: %w", err)

@@ -18,9 +18,9 @@
 - `{{ .Type }}`: `{{ .Repo }}`
 {{ end }}
 {{ if .AlreadyApplied -}}
-这些改动已经体现在 `main` 上（此前一轮推送成功，但收尾时中断），因此本次只关闭 PR，未产生新提交。
+这些改动已经体现在 `main` 上，因此本次只关闭 PR，未产生新提交。
 
-These changes are already on `main` (an earlier run pushed them but was interrupted before closing the PR), so this run only closed the PR and created no new commit.
+These changes are already on `main`, so this run only closed the PR and created no new commit.
 {{ else if .DryRun -}}
 本 PR 满足自动合并条件，但当前为预演模式，未写入 `main`。
 

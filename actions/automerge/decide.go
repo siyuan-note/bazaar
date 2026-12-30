@@ -32,6 +32,7 @@ type decideOptions struct {
 	// stagingPending 为真表示列表里有刚加入、索引尚未生成的仓库（Stage 窗口未关闭）。
 	// 此时 package.name 占用集是滞后的，允许 add 会放过同名包的并发。
 	stagingPending bool
+	reservedNames  map[string]struct{}
 	// deprecated 是已弃用条目集合，键为「类型/owner-repo」（小写）。
 	deprecated map[string]struct{}
 }
@@ -45,120 +46,99 @@ func (o decideOptions) isDeprecated(typ rules.PackageType, repoPath string) bool
 	return ok
 }
 
-// alreadyApplied 判断意图是否已经体现在当前 main 上。
-//
-// 用于覆盖「推送成功但收尾前进程中断」的窗口：此时内容已在 main，但 PR 仍是 open。
-// 只在全部目标都满足时才成立；部分满足说明 main 与预期不一致，留给人工处理。
-func alreadyApplied(intent *util.MergeIntent, lists *listSnapshot) bool {
-	if intent == nil || lists == nil {
-		return false
-	}
-	switch intent.Kind {
-	case util.MergeIntentAddKind:
-		typ, ok := rules.ParsePackageType(intent.Entries[0].Type)
-		return ok && lists.hasRepo(typ, intent.Entries[0].Repo)
-	case util.MergeIntentDelistKind:
-		for _, entry := range intent.Entries {
-			typ, ok := rules.ParsePackageType(entry.Type)
-			if !ok || lists.hasRepo(typ, entry.Repo) {
-				return false
-			}
-		}
-		return true
-	default:
-		return false
-	}
-}
-
-// decide 判断该意图能否在本轮自动执行。
-//
-// 全部依据都来自**实时** PR 状态与**当前** main 列表：意图只提供「检查时通过了什么」，
-// 不构成授权。返回原因是带分类的值，调用方据此决定是否转人工（见 reason.go）。
-func decide(intent *util.MergeIntent, pr *github.PullRequest, lists *listSnapshot, occupied map[string]struct{}, opts decideOptions) (ok bool, reason reason) {
+func decide(intent *util.MergeIntent, pr *github.PullRequest, lists *listSnapshot, occupied map[string]struct{}, opts decideOptions) (reason, *util.MergeIntent) {
 	if intent == nil || pr == nil || lists == nil {
-		return false, reasonInvalidInput
+		return reasonInvalidInput, nil
 	}
 	// 意图来自 artifact，本不必再校验；但 decide 要能独立于来源成立（单测、将来换数据源），
 	// 因此这里是有意的二次校验，而不是与 ParseMergeIntent 重复。
 	if err := util.ValidateMergeIntent(intent); err != nil {
-		return false, reasonInvalidIntent
+		return reasonInvalidIntent, nil
 	}
 	if pr.GetNumber() != intent.Number || intent.Number < 1 {
-		return false, reasonNumberMismatch
+		return reasonNumberMismatch, nil
 	}
 	if pr.GetState() != "open" {
-		return false, reasonNotOpen
+		return reasonNotOpen, nil
 	}
 	if pr.GetDraft() {
-		return false, reasonDraft
+		return reasonDraft, nil
 	}
 	if pr.GetBase().GetRef() != "main" {
-		return false, reasonBaseNotMain
+		return reasonBaseNotMain, nil
 	}
 	// SHA 绑定：意图由某次检查产出，PR 之后只要再推一次提交就作废。
 	if pr.GetHead().GetSHA() != intent.HeadSHA {
-		return false, reasonStaleHead
+		return reasonStaleHead, nil
 	}
 	for _, label := range pr.Labels {
 		switch label.GetName() {
+		case util.CheckLabel:
+			return reasonCheckPending, nil
 		case "manual-review":
-			return false, reasonManualReview
+			return reasonManualReview, nil
 		case "ci-skip":
-			return false, reasonCISkip
+			return reasonCISkip, nil
 		case "ci-failed":
 			// 意图绑定的是 PR head SHA，包仓库的 Release 却可以在 PR 不变的情况下更换。
 			// 检查失败过就说明旧意图不再代表当前被测对象，等新的通过结论再动。
-			return false, reasonCIFailed
+			return reasonCIFailed, nil
 		}
 	}
 	login := pr.GetUser().GetLogin()
 	if login == "" {
-		return false, reasonMissingAuthor
+		return reasonMissingAuthor, nil
 	}
 	if strings.HasSuffix(strings.ToLower(login), "[bot]") {
-		return false, reasonBotAuthor
+		return reasonBotAuthor, nil
 	}
 
 	switch intent.Kind {
 	case util.MergeIntentAddKind:
 		e := intent.Entries[0]
 		typ, _ := rules.ParsePackageType(e.Type)
-		// 只允许把自己的仓库加到自己已上架的 owner 名下。
 		if !strings.EqualFold(util.OwnerOf(e.Repo), login) {
-			return false, reasonAddOwnerMismatch
-		}
-		if !lists.hasOwner(login) {
-			return false, reasonAddOwnerUnlisted
+			return reasonAddOwnerMismatch, nil
 		}
 		if lists.hasRepo(typ, e.Repo) {
-			return false, reasonAddRepoExists
+			return reasonAlreadyApplied, intent
 		}
-		// 同名包并发：占用集必须按当前 stage 索引重算，不能复用检查时的快照。
-		if _, taken := occupied[strings.ToLower(e.PackageName)]; taken {
-			return false, reasonAddNameOccupied
+		name := strings.ToLower(e.PackageName)
+		if _, taken := occupied[name]; taken {
+			return reasonAddNameOccupied, nil
 		}
-		// Stage 窗口未关闭时占用集是滞后的，宁可晚几分钟合并。
+		if _, reserved := opts.reservedNames[name]; reserved {
+			return reasonAddStagePending, nil
+		}
+		if !lists.hasOwner(login) {
+			return reasonAddOwnerUnlisted, nil
+		}
 		if opts.stagingPending {
-			return false, reasonAddStagePending
+			return reasonAddStagePending, nil
 		}
-		return true, reasonAdd
+		return reasonAdd, intent
 	case util.MergeIntentDelistKind:
+		remaining := make([]util.MergeIntentEntry, 0, len(intent.Entries))
 		for _, e := range intent.Entries {
-			typ, _ := rules.ParsePackageType(e.Type)
 			if !strings.EqualFold(util.OwnerOf(e.Repo), login) {
-				return false, reasonDelistOwnership
+				return reasonDelistOwnership, nil
 			}
+			typ, _ := rules.ParsePackageType(e.Type)
 			if !lists.hasRepo(typ, e.Repo) {
-				return false, reasonDelistMissing
+				continue
 			}
-			// 已弃用的包从列表移除后，deprecated.json 会留下指向不存在源包的过期条目，
-			// 而该注册表由维护者集中维护，不由自动合并改动。
 			if opts.isDeprecated(typ, e.Repo) {
-				return false, reasonDelistDeprecated
+				return reasonDelistDeprecated, nil
 			}
+			remaining = append(remaining, e)
 		}
-		return true, reasonDelist
+		if len(remaining) == 0 {
+			return reasonAlreadyApplied, intent
+		}
+		effective := *intent
+		effective.Entries = remaining
+		return reasonDelist, &effective
 	default:
-		return false, reasonUnknownKind
+		return reasonInvalidIntent, nil
 	}
 }

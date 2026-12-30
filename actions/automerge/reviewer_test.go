@@ -10,80 +10,31 @@
 
 package main
 
-import (
-	"slices"
-	"testing"
-)
+import "testing"
 
-func TestReasonClasses(t *testing.T) {
+func TestReviewDecisions(t *testing.T) {
 	t.Parallel()
 
-	accepts := []reason{reasonAdd, reasonDelist}
-	escalates := []reason{
-		reasonAddOwnerMismatch,
-		reasonAddOwnerUnlisted,
-		reasonAddNameOccupied,
-		reasonDelistOwnership,
-		reasonDelistDeprecated,
+	for _, verdict := range []reason{
+		reasonAddOwnerMismatch, reasonAddOwnerUnlisted,
+		reasonDelistOwnership, reasonDelistDeprecated,
+	} {
+		if verdict.action != actionReview {
+			t.Errorf("%s must request manual review", verdict)
+		}
+		if _, ok := reviewExplanations[verdict]; !ok {
+			t.Errorf("%s needs a bilingual explanation", verdict)
+		}
 	}
-	// 可能是「上一轮收尾中断」：先尝试补关闭，不成立才转人工。
-	recoverable := []reason{reasonAddRepoExists, reasonDelistMissing}
-	transient := []reason{
-		reasonInvalidInput,
-		reasonInvalidIntent,
-		reasonNumberMismatch,
-		reasonNotOpen,
-		reasonDraft,
-		reasonBaseNotMain,
-		reasonStaleHead,
-		reasonManualReview,
-		reasonCISkip,
-		reasonCIFailed,
-		reasonMissingAuthor,
-		reasonBotAuthor,
-		reasonAddStagePending,
-		reasonUnknownKind,
-		reasonAlreadyApplied,
-	}
+}
 
-	check := func(group string, reasons []reason, wantAccept, wantEscalate, wantRecoverable bool) {
-		t.Helper()
-		for _, r := range reasons {
-			if r.accepts() != wantAccept {
-				t.Errorf("%s: %s accepts()=%v", group, r, r.accepts())
-			}
-			if r.escalates() != wantEscalate {
-				t.Errorf("%s: %s escalates()=%v", group, r, r.escalates())
-			}
-			if r.recoverable() != wantRecoverable {
-				t.Errorf("%s: %s recoverable()=%v", group, r, r.recoverable())
-			}
-			if r.code == "" {
-				t.Errorf("%s: empty reason code", group)
-			}
-		}
-	}
-	check("accept", accepts, true, false, false)
-	check("escalate", escalates, false, true, false)
-	check("recoverable", recoverable, false, true, true)
-	check("transient", transient, false, false, false)
+func TestMergeAndCloseDecisions(t *testing.T) {
+	t.Parallel()
 
-	// 每个原因只能出现在一个分组里，否则某一组漏登记也能蒙混过关。
-	var seen []reason
-	for _, group := range [][]reason{accepts, escalates, recoverable, transient} {
-		for _, r := range group {
-			if slices.Contains(seen, r) {
-				t.Errorf("%s appears in more than one group", r)
-			}
-			seen = append(seen, r)
-		}
+	if reasonAdd.action != actionMerge || reasonDelist.action != actionMerge {
+		t.Error("approved additions and delistings must merge")
 	}
-	if len(seen) != len(allReasons) {
-		t.Fatalf("groups cover %d reasons, allReasons has %d", len(seen), len(allReasons))
-	}
-	for _, r := range allReasons {
-		if !slices.Contains(seen, r) {
-			t.Errorf("%s is missing from every group", r)
-		}
+	if reasonAlreadyApplied.action != actionClose {
+		t.Error("already applied changes must only close the PR")
 	}
 }

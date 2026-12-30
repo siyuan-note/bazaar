@@ -24,14 +24,11 @@ const (
 	// 打标签后可以按它筛出这批 PR 复核。名字与颜色沿用维护者手工打的那一个。
 	autoMergeLabel      = "Auto-merge"
 	autoMergeLabelColor = "32f445"
+	checkLabelColor     = "0969DA"
 )
 
-// addAutoMergeLabel 给 PR 打上自动合并标记；仓库里没有该标签时先创建再重试。
-//
-// 先直接打标、碰到 404 才补标签：正常情况下只花一个请求，也不用每次运行都查一遍仓库标签。
-// 标签只是检索用，调用方出错时只记日志：合并已经完成，收尾不应因此中断。
-func addAutoMergeLabel(ctx context.Context, client *github.Client, owner, repo string, number int) error {
-	labels := []string{autoMergeLabel}
+func addPRLabel(ctx context.Context, client *github.Client, owner, repo string, number int, name, color string) error {
+	labels := []string{name}
 	_, _, err := client.Issues.AddLabelsToIssue(ctx, owner, repo, number, labels)
 	if err == nil {
 		return nil
@@ -40,7 +37,7 @@ func addAutoMergeLabel(ctx context.Context, client *github.Client, owner, repo s
 	if !util.IsGitHubNotFound(err) {
 		return err
 	}
-	if _, err := util.EnsureRepoLabel(ctx, client, owner, repo, autoMergeLabel, autoMergeLabelColor, ""); err != nil {
+	if _, err := util.EnsureRepoLabel(ctx, client, owner, repo, name, color, ""); err != nil {
 		return err
 	}
 	_, _, err = client.Issues.AddLabelsToIssue(ctx, owner, repo, number, labels)

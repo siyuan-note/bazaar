@@ -25,7 +25,6 @@ var BAZAAR_REVIEWERS = os.Getenv("BAZAAR_REVIEWERS")
 const escalateCommentMarker = "<!-- bazaar-automerge-escalate"
 
 // escalate 把「本可自动合并但被拒」的 PR 交回人工：请求审查者并留一条说明原因的评论。
-// 是否该转人工由 reason 的分类决定（见 reason.go 的 escalates），不在这里再判一次。
 //
 // 同一 head SHA 只做一次，避免定时扫描每轮重复打扰；PR 更新后（新 head）会重新提示。
 // 评论一定会发：请求审查是尽力而为，名单为空或 API 失败时也要让作者知道「需要人工」

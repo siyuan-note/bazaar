@@ -30,7 +30,8 @@ func TestMergeAuditBody(t *testing.T) {
 			"- PR head: `" + testHeadSHA + "`",
 			"- 合并提交 / Commit: `abc1234`",
 			"- `plugin`: `alice/new`",
-			"如需撤销",
+			"若需要维护者撤销此提交",
+			"To request a revert",
 		} {
 			if !strings.Contains(body, want) {
 				t.Fatalf("merged body missing %q:\n%s", want, body)
@@ -100,16 +101,17 @@ func TestEscalateBody(t *testing.T) {
 	t.Parallel()
 
 	pr := testPR(100, "alice", testHeadSHA)
+	const firstSubmission = "\n\n原因：集市中目前没有该作者的包，本次申请需按首次上架流程进行人工审查。\n\nReason: The author has no packages currently listed in the bazaar, so this PR requires manual review as a first submission."
 
 	t.Run("notified", func(t *testing.T) {
-		body, err := escalateBody(pr, reasonAddNameOccupied, true)
+		body, err := escalateBody(pr, reasonAddOwnerUnlisted, true)
 		if err != nil {
 			t.Fatal(err)
 		}
 		for _, want := range []string{
 			escalateCommentMarker + " " + testHeadSHA + " -->",
 			"### 已转人工审查 / Sent for manual review",
-			"- 原因 / Reason: `add-name-occupied`",
+			"for review." + firstSubmission,
 		} {
 			if !strings.Contains(body, want) {
 				t.Fatalf("escalation body missing %q:\n%s", want, body)
@@ -122,7 +124,7 @@ func TestEscalateBody(t *testing.T) {
 	})
 
 	t.Run("nobody notified", func(t *testing.T) {
-		body, err := escalateBody(pr, reasonAddNameOccupied, false)
+		body, err := escalateBody(pr, reasonAddOwnerUnlisted, false)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -131,8 +133,7 @@ func TestEscalateBody(t *testing.T) {
 			"未能自动请求到任何审查者",
 			"didn't reach anyone",
 			"请在本 PR 中留言请求人工审查，并在同一条评论中手动提及相关的集市维护者",
-			"mention the relevant bazaar maintainer directly in that same comment",
-			"- 原因 / Reason: `add-name-occupied`",
+			"mention the relevant bazaar maintainer directly in that same comment." + firstSubmission,
 		} {
 			if !strings.Contains(body, want) {
 				t.Fatalf("escalation body missing %q:\n%s", want, body)
@@ -143,6 +144,24 @@ func TestEscalateBody(t *testing.T) {
 			t.Fatalf("body must not claim the PR was sent to maintainers:\n%s", body)
 		}
 	})
+}
+
+func TestEscalationReasons(t *testing.T) {
+	t.Parallel()
+
+	pr := testPR(100, "alice", testHeadSHA)
+	for r, explanation := range reviewExplanations {
+		t.Run(r.code, func(t *testing.T) {
+			body, err := escalateBody(pr, r, true)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if r.action != actionReview || strings.TrimSpace(explanation.zh) == "" || strings.TrimSpace(explanation.en) == "" ||
+				!strings.Contains(body, "\n\n原因："+explanation.zh+"\n\nReason: "+explanation.en) || strings.Contains(body, r.code) {
+				t.Fatalf("expected a bilingual explanation instead of a reason code:\n%s", body)
+			}
+		})
+	}
 }
 
 func TestMergeAuditBodyAlreadyApplied(t *testing.T) {

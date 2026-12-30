@@ -57,14 +57,16 @@ func (added batchAdditions) recordPush(intent *util.MergeIntent) {
 }
 
 // 每次对齐 main 后重新核对；外部下架的仓库不能继续占名或享有本轮豁免。
-func (added batchAdditions) reserveNames(lists *listSnapshot, occupied map[string]struct{}) {
+func (added batchAdditions) reservedNames(lists *listSnapshot) map[string]struct{} {
+	names := make(map[string]struct{}, len(added))
 	for key, name := range added {
 		if !lists.hasRepo(key.typ, key.repo) {
 			delete(added, key)
 			continue
 		}
-		occupied[name] = struct{}{}
+		names[name] = struct{}{}
 	}
+	return names
 }
 
 // loadStagedRepos 读取五个 stage/*.json，返回每个类型已入库的仓库（键为小写）。
@@ -84,7 +86,7 @@ func loadStagedRepos(root string) (map[rules.PackageType]map[string]util.StagedR
 //
 // 不能直接用索引里的全部 name：已下架、索引尚未重建的条目仍留在 stage/*.json 里，
 // 它们的名字不属于任何在架包。算进占用集会让新包的合法名字被判为「已被占用」，
-// 从而误转人工。
+// 从而触发不必要的复检。
 func occupiedPackageNames(lists *listSnapshot, staged map[rules.PackageType]map[string]util.StagedRepoEntry) map[string]struct{} {
 	occupied := make(map[string]struct{})
 	if lists == nil || staged == nil {

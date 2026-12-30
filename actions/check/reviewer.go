@@ -34,7 +34,7 @@ var (
 // 每 30 分钟重试，直到合并、被拒转人工，或 PR head 变更。
 //
 // 因此产物保留期不可短于 Stage 窗口：窗口期内 add 会被暂态跳过且不转人工，
-// 若产物先过期，这类 PR 就既不再合并也不再复检（定时复检只挑非 ci-passed）。
+// 若产物先过期，这类 PR 就既不再合并也不再复检（常规复检跳过未带 Check 的 ci-passed PR）。
 func automergeWillHandle() bool {
 	if !util.IsTruthy(AUTOMERGE_ENABLED) {
 		return false

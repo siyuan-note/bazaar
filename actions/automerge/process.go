@@ -37,8 +37,8 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 			return false
 		}
 		headSHA := pr.GetHead().GetSHA()
-		intent := pickIntent(intents, headSHA)
-		if intent == nil {
+		candidate := pickIntent(intents, headSHA)
+		if candidate == nil {
 			logger.Infof("PR #%d: no merge intent for head %s; waiting for the next check", number, headSHA)
 			return false
 		}
@@ -51,14 +51,14 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 		// 占用集与 Stage 窗口都只在 add 时需要：delist 不依赖 package.name。
 		occupied := make(map[string]struct{})
 		opts := decideOptions{}
-		if intent.Kind == util.MergeIntentAddKind {
+		if candidate.Kind == util.MergeIntentAddKind {
 			staged, err := loadStagedRepos(s.root)
 			if err != nil {
 				logger.Errorf("PR #%d: load staged repos failed: %s", number, err)
 				return false
 			}
 			occupied = occupiedPackageNames(lists, staged)
-			s.added.reserveNames(lists, occupied)
+			opts.reservedNames = s.added.reservedNames(lists)
 			recent, err := stagingInFlight(githubContext, s.root, lists, staged, s.added, time.Now())
 			if err != nil {
 				logger.Errorf("PR #%d: detect staging window failed: %s", number, err)
@@ -76,25 +76,27 @@ func (s *session) process(number int, intents []*util.MergeIntent) bool {
 		}
 		opts.deprecated = deprecated
 
-		ok, verdict := decide(intent, pr, lists, occupied, opts)
-		if !ok {
-			// 推送成功但收尾前中断时，PR 会停在「内容已在 main、状态仍 open」。
-			// 此时不再重复写入，只补上审计评论与关闭，避免 PR 永久挂起。
-			if verdict.recoverable() && alreadyApplied(intent, lists) {
-				if s.dryRun {
-					logger.Infof("PR #%d: dry-run would close an already-applied PR", number)
-					return false
-				}
-				logger.Infof("PR #%d: intent already reflected in main; closing without a new commit", number)
-				s.finish(pr, intent, "", reasonAlreadyApplied)
+		verdict, intent := decide(candidate, pr, lists, occupied, opts)
+		if verdict.action == actionClose {
+			if s.dryRun {
+				logger.Infof("PR #%d: dry-run would close an already-applied PR", number)
 				return false
 			}
+			logger.Infof("PR #%d: intent already reflected in main; closing without a new commit", number)
+			s.finish(pr, intent, "", verdict)
+			return false
+		}
+		if verdict.action != actionMerge {
 			logger.Infof("PR #%d: skip automerge (%s)", number, verdict)
-			if verdict.escalates() {
-				if s.dryRun {
-					logger.Infof("PR #%d: dry-run would escalate to reviewers", number)
-				} else {
-					s.escalate(pr, verdict)
+			if s.dryRun {
+				return false
+			}
+			switch verdict.action {
+			case actionReview:
+				s.escalate(pr, verdict)
+			case actionRecheck:
+				if err := addPRLabel(githubContext, s.client, s.owner, s.repo, number, util.CheckLabel, checkLabelColor); err != nil {
+					logger.Errorf("PR #%d: request recheck failed: %s", number, err)
 				}
 			}
 			return false
@@ -150,7 +152,7 @@ func (s *session) finish(pr *github.PullRequest, intent *util.MergeIntent, sha s
 	s.audit(pr, intent, sha, verdict, false)
 	s.thank(pr, sha)
 	// 自动合并的 PR 是 closed 但不是 merged，列表里与人工关闭无法区分；打标后才能筛出来复核。
-	if err := addAutoMergeLabel(githubContext, s.client, s.owner, s.repo, number); err != nil {
+	if err := addPRLabel(githubContext, s.client, s.owner, s.repo, number, autoMergeLabel, autoMergeLabelColor); err != nil {
 		logger.Errorf("PR #%d: add %s label failed: %s", number, autoMergeLabel, err)
 	}
 

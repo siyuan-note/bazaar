@@ -22,7 +22,6 @@ import (
 const (
 	labelCIFailed = "ci-failed"
 	labelCIPassed = "ci-passed"
-	labelCheck    = "Check"
 )
 
 // labelColors 仓库尚无该标签时创建用的默认颜色。
@@ -143,7 +142,7 @@ func buildPRLabelsAfterSync(current []string, expectedTypes Set, ciPassed bool) 
 		if _, ok := managed[name]; ok {
 			continue
 		}
-		if name == labelCheck {
+		if name == util.CheckLabel {
 			continue
 		}
 		next = append(next, name)

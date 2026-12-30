@@ -42,7 +42,7 @@ const (
 	//
 	// 它决定「检查通过后最久多久内仍会被自动合并」：Stage 窗口（staging.go 的 stagingWindow）
 	// 期间 add 会被暂态跳过，不评论也不转人工；若产物比窗口先过期，这类 PR 就会既不再被合并，
-	// 也不会被重新检查（PR Check 的定时复检只挑非 ci-passed）。head SHA 绑定已经保证旧意图
+	// 也不会被重新检查（常规复检跳过未带 Check 的 ci-passed PR）。head SHA 绑定已经保证旧意图
 	// 不会被误用，因此放宽回看只多花一点下载配额，不降低安全性。
 	artifactMaxAge = 7 * 24 * time.Hour
 	// maxMergeCandidates 单次运行最多保留的候选 PR 数（每个 PR 只取最新产物），

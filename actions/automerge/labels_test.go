@@ -42,8 +42,8 @@ func TestAddAutoMergeLabel(t *testing.T) {
 			added = true
 			githubtest.WriteJSON(t, w, http.StatusOK, []any{map[string]any{"name": autoMergeLabel}})
 		})
-		if err := addAutoMergeLabel(ctx, githubtest.NewClient(t, mux), "o", "r", 7); err != nil {
-			t.Fatalf("addAutoMergeLabel: %v", err)
+		if err := addPRLabel(ctx, githubtest.NewClient(t, mux), "o", "r", 7, autoMergeLabel, autoMergeLabelColor); err != nil {
+			t.Fatalf("addPRLabel: %v", err)
 		}
 		if !added {
 			t.Fatal("label was not posted")
@@ -73,8 +73,8 @@ func TestAddAutoMergeLabel(t *testing.T) {
 			created = true
 			githubtest.WriteJSON(t, w, http.StatusCreated, map[string]any{"name": autoMergeLabel})
 		})
-		if err := addAutoMergeLabel(ctx, githubtest.NewClient(t, mux), "o", "r", 7); err != nil {
-			t.Fatalf("addAutoMergeLabel: %v", err)
+		if err := addPRLabel(ctx, githubtest.NewClient(t, mux), "o", "r", 7, autoMergeLabel, autoMergeLabelColor); err != nil {
+			t.Fatalf("addPRLabel: %v", err)
 		}
 		if !created || !added {
 			t.Fatalf("created=%v added=%v", created, added)
@@ -102,8 +102,8 @@ func TestAddAutoMergeLabel(t *testing.T) {
 		mux.HandleFunc("/api/v3/repos/o/r/labels/"+autoMergeLabel, func(w http.ResponseWriter, r *http.Request) {
 			githubtest.WriteJSON(t, w, http.StatusOK, map[string]any{"name": autoMergeLabel})
 		})
-		if err := addAutoMergeLabel(ctx, githubtest.NewClient(t, mux), "o", "r", 7); err != nil {
-			t.Fatalf("addAutoMergeLabel: %v", err)
+		if err := addPRLabel(ctx, githubtest.NewClient(t, mux), "o", "r", 7, autoMergeLabel, autoMergeLabelColor); err != nil {
+			t.Fatalf("addPRLabel: %v", err)
 		}
 		if posts != 2 {
 			t.Fatalf("want a retry after creating the label, posts=%d", posts)
@@ -122,7 +122,7 @@ func TestAddAutoMergeLabel(t *testing.T) {
 			created = true
 			githubtest.WriteJSON(t, w, http.StatusCreated, map[string]any{"name": autoMergeLabel})
 		})
-		if err := addAutoMergeLabel(ctx, githubtest.NewClient(t, mux), "o", "r", 7); err == nil {
+		if err := addPRLabel(ctx, githubtest.NewClient(t, mux), "o", "r", 7, autoMergeLabel, autoMergeLabelColor); err == nil {
 			t.Fatal("expected error")
 		}
 		if created {

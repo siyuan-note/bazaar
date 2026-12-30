@@ -71,23 +71,27 @@ func TestBatchAddsBeforeStage(t *testing.T) {
 	for i := range maxMergesPerActor {
 		intent := addIntent(fmt.Sprintf("Alice/repo-%d", i), fmt.Sprintf("Pkg-%d", i))
 		occupied := occupiedPackageNames(lists, staged)
-		added.reserveNames(lists, occupied)
+		opts := decideOptions{reservedNames: added.reservedNames(lists)}
 		pending, err := stagingInFlight(t.Context(), root, lists, staged, added, time.Now())
 		if err != nil || len(pending) != 0 {
 			t.Fatalf("add %d blocked by own batch: pending=%v err=%v", i, pending, err)
 		}
-		if ok, reason := decide(intent, testPR(100, "alice", testHeadSHA), lists, occupied, decideOptions{}); !ok {
-			t.Fatalf("add %d rejected: %s", i, reason)
+		if verdict, _ := decide(intent, testPR(100, "alice", testHeadSHA), lists, occupied, opts); verdict != reasonAdd {
+			t.Fatalf("add %d rejected: %s", i, verdict)
 		}
 		lists.repos[rules.TypePlugin] = append(lists.repos[rules.TypePlugin], intent.Entries[0].Repo)
 		added.recordPush(intent)
 	}
 	occupied := occupiedPackageNames(lists, staged)
-	added.reserveNames(lists, occupied)
+	opts := decideOptions{reservedNames: added.reservedNames(lists)}
 	for _, name := range []string{"LIVE", "pkg-0", "PKG-9"} {
-		ok, reason := decide(addIntent("alice/other", name), testPR(100, "alice", testHeadSHA), lists, occupied, decideOptions{})
-		if ok || reason != reasonAddNameOccupied {
-			t.Fatalf("name %s must be reserved, got %v %s", name, ok, reason)
+		verdict, _ := decide(addIntent("alice/other", name), testPR(100, "alice", testHeadSHA), lists, occupied, opts)
+		want := reasonAddStagePending
+		if name == "LIVE" {
+			want = reasonAddNameOccupied
+		}
+		if verdict != want {
+			t.Fatalf("name %s: want %s, got %s", name, want, verdict)
 		}
 	}
 	if pending := pendingStagedRepos(lists, staged, nil); len(pending) != maxMergesPerActor {
@@ -117,8 +121,7 @@ func TestBatchDoesNotExemptOtherChanges(t *testing.T) {
 		t.Fatalf("delisted repo still reserved: %v", added)
 	}
 	added.recordPush(addIntent("alice/first", "First"))
-	occupied := map[string]struct{}{}
-	added.reserveNames(otherType, occupied)
+	occupied := added.reservedNames(otherType)
 	if len(added) != 0 || len(occupied) != 0 {
 		t.Fatalf("external removal left stale entries: %v %v", added, occupied)
 	}

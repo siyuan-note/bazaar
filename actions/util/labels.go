@@ -18,6 +18,8 @@ import (
 	"github.com/google/go-github/v89/github"
 )
 
+const CheckLabel = "Check"
+
 // HasLabel 判断标签集合里是否有 name。GitHub 标签名大小写不敏感，比较时忽略大小写。
 func HasLabel(labels []*github.Label, name string) bool {
 	for _, label := range labels {
