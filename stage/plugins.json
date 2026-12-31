@@ -1,6 +1,55 @@
 {
   "repos": [
     {
+      "created": "2026-09-17T13:23:04Z",
+      "installSize": 11644892,
+      "openIssues": 0,
+      "package": {
+        "author": "heiney",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Bidirectional WYSIWYG editor for Mermaid code blocks: drag nodes on canvas, edit text, and sync back to native markdown. Powered by Visimer.",
+          "zh_CN": "思源笔记 Mermaid 代码块双向可视化编辑：画布拖拽节点、双击改字，写回原生 Markdown 块，存储零失真。基于 Visimer。"
+        },
+        "displayName": {
+          "default": "Mermaid WYSIWYG Editor",
+          "zh_CN": "Mermaid 双向可视化编辑"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "siyuan",
+          "mermaid",
+          "wysiwyg",
+          "visual-editor",
+          "visimer"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-mermaid-wysiwyg-editor",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.en.md",
+          "zh_CN": "README.md"
+        },
+        "url": "https://github.com/heineiy/siyuan-mermaid-wysiwyg-editor",
+        "version": "0.5.2"
+      },
+      "packageZipAssetId": 975078634,
+      "packageZipSha256": "2b164ba0459ded09ead9696a8d3adb9f86789d495fc3d2773ed02e50cdef5d4c",
+      "repoRef": "v0.5.2",
+      "size": 2893649,
+      "stars": 0,
+      "updated": "2026-12-31T00:55:36Z",
+      "url": "heineiy/siyuan-mermaid-wysiwyg-editor@2b164ba"
+    },
+    {
       "created": "2026-11-07T07:20:52Z",
       "installSize": 4914584,
       "openIssues": 0,
@@ -1456,6 +1505,52 @@
       "stars": 0,
       "updated": "2026-12-30T09:50:33Z",
       "url": "automatio-co/automatio-siyuan@f75f014"
+    },
+    {
+      "created": "2026-12-23T09:04:01Z",
+      "installSize": 892173,
+      "openIssues": 0,
+      "package": {
+        "author": "flytliu",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "支持周报月报、分类时间轴、待办汇总、历史补记、日记模板与图标，含农历节假日、悬浮预览及置顶倒计时。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "轻记日历"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "日历",
+          "轻手帐",
+          "日记",
+          "图标",
+          "轻记",
+          "农历",
+          "倒计时"
+        ],
+        "minAppVersion": "3.9.0",
+        "name": "siyuan-journal-calendar",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/flytliu/siyuan-journal-calendar",
+        "version": "1.3.0"
+      },
+      "packageZipAssetId": 974990391,
+      "packageZipSha256": "f2c6574f2894392fd1ee4ffefd6f39d0930177984cb67f87be150671b0d0cd84",
+      "repoRef": "v1.3.0",
+      "size": 611452,
+      "stars": 0,
+      "updated": "2026-12-30T09:29:11Z",
+      "url": "flytliu/siyuan-journal-calendar@f2c6574"
     },
     {
       "created": "2026-12-21T16:52:28Z",
@@ -4564,60 +4659,6 @@
       "url": "jiangeeeeee/siyuan-native-workspace@32d0113"
     },
     {
-      "created": "2026-11-15T09:20:05Z",
-      "installSize": 4938179,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record audio, import subtitles and proofread as you listen. Save terms and review each correction. Lite does not bundle speech models.",
-          "zh-CN": "点顶栏的声波图标录音或导入音频，配上字幕就能边听边校对。Lite 带专业词库，不含离线语音模型。",
-          "zh_CN": "点顶栏的声波图标录音或导入音频，配上字幕就能边听边校对。Lite 带专业词库，不含离线语音模型。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Lite",
-          "zh-CN": "思源语音 Lite",
-          "zh_CN": "思源语音 Lite"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes-lite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
-        "version": "0.9.6"
-      },
-      "packageZipAssetId": 946281444,
-      "packageZipSha256": "d599f27e9aba25fe6e60caedd4c502014add5dc09fa4d65f0f4294432121f02a",
-      "repoRef": "v0.9.6",
-      "size": 3909761,
-      "stars": 0,
-      "updated": "2026-12-26T12:18:37Z",
-      "url": "jiangeeeeee/siyuan-voice-notes-lite@d599f27"
-    },
-    {
       "created": "2026-11-14T15:22:56Z",
       "installSize": 326014128,
       "openIssues": 0,
@@ -4670,6 +4711,60 @@
       "stars": 1,
       "updated": "2026-12-26T12:18:37Z",
       "url": "jiangeeeeee/siyuan-voice-notes@48c37da"
+    },
+    {
+      "created": "2026-11-15T09:20:05Z",
+      "installSize": 4938179,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record audio, import subtitles and proofread as you listen. Save terms and review each correction. Lite does not bundle speech models.",
+          "zh-CN": "点顶栏的声波图标录音或导入音频，配上字幕就能边听边校对。Lite 带专业词库，不含离线语音模型。",
+          "zh_CN": "点顶栏的声波图标录音或导入音频，配上字幕就能边听边校对。Lite 带专业词库，不含离线语音模型。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Lite",
+          "zh-CN": "思源语音 Lite",
+          "zh_CN": "思源语音 Lite"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes-lite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes-lite",
+        "version": "0.9.6"
+      },
+      "packageZipAssetId": 946281444,
+      "packageZipSha256": "d599f27e9aba25fe6e60caedd4c502014add5dc09fa4d65f0f4294432121f02a",
+      "repoRef": "v0.9.6",
+      "size": 3909761,
+      "stars": 0,
+      "updated": "2026-12-26T12:18:37Z",
+      "url": "jiangeeeeee/siyuan-voice-notes-lite@d599f27"
     },
     {
       "created": "2026-12-26T10:01:49Z",
@@ -6178,52 +6273,6 @@
       "url": "HaoCeans/siyuan-toolbar-customizer@ec77aa5"
     },
     {
-      "created": "2026-12-23T09:04:01Z",
-      "installSize": 891867,
-      "openIssues": 0,
-      "package": {
-        "author": "flytliu",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "农历节气、放假调休、自定义倒计时与四套配色，支持悬浮预览、分类随记、昨日任务带入和日记图标。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "轻记日历"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "日历",
-          "轻手帐",
-          "日记",
-          "图标",
-          "轻记",
-          "农历",
-          "倒计时"
-        ],
-        "minAppVersion": "3.9.0",
-        "name": "siyuan-journal-calendar",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/flytliu/siyuan-journal-calendar",
-        "version": "1.2.0"
-      },
-      "packageZipAssetId": 926351333,
-      "packageZipSha256": "72eb822d5e569aed52462b7d43c5afac0986b0e317e60a28e03d222501b1d793",
-      "repoRef": "v1.2.0",
-      "size": 631980,
-      "stars": 0,
-      "updated": "2026-12-23T09:04:01Z",
-      "url": "flytliu/siyuan-journal-calendar@72eb822"
-    },
-    {
       "created": "2026-08-15T14:38:42Z",
       "installSize": 331609,
       "openIssues": 0,
@@ -6443,6 +6492,46 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -6487,48 +6576,8 @@
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
     },
     {
-      "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
-      },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
-      "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
-    },
-    {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 147897,
+      "installSize": 141812,
       "openIssues": 0,
       "package": {
         "author": "enneaa",
@@ -6536,44 +6585,50 @@
           "all"
         ],
         "description": {
-          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
-          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
+          "default": "Merge a whole document into another document with block-ID-preserving move, sub-document relocation and reference rewriting; split headings/list items into new documents keeping block references; merge a document reference back into the current document (content moves in, references retargeted). Fully undoable.",
+          "zh-CN": "合并拆分工具：整篇文档合并到另一文档（块 ID 不变、引用自动改写、子文档随迁为目标的子文档、原文档进回收站，可一键撤销）；标题/列表项拆分为新文档并留引用；文档引用可并回当前文档（原文档内容搬回引用位置、引用改写指向该位置、原文档进回收站）；删除确认框可选择把引用转为纯文本、清理仅被这些文档引用的附件（选择会记住）。"
         },
+        "disabledInPublish": true,
         "displayName": {
-          "default": "Kosync",
-          "zh_CN": "书籍标注同步"
+          "default": "Merge Split",
+          "zh-CN": "合并拆分"
         },
         "frontends": [
           "desktop",
           "desktop-window",
-          "browser-desktop",
           "mobile",
+          "browser-desktop",
           "browser-mobile"
         ],
         "icon": "icon.png",
-        "keywords": [
-          "koreader",
-          "webdav",
-          "highlights",
-          "reading",
-          "kosync"
+        "kernels": [
+          "all"
         ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-plugin-koreader-sync",
+        "keywords": [
+          "merge",
+          "split",
+          "合并",
+          "拆分",
+          "块",
+          "文档",
+          "undo"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-merge-split",
         "preview": "",
         "readme": {
           "default": "README.md"
         },
-        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
-        "version": "0.11.24"
+        "url": "https://github.com/enneaa/siyuan-plugin-merge-split",
+        "version": "0.9.3"
       },
-      "packageZipAssetId": 920806047,
-      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
-      "repoRef": "0.11.24",
-      "size": 37017,
+      "packageZipAssetId": 920806298,
+      "packageZipSha256": "84d437a206e0cf2880330e92a4949a23c897f4c85d47243da9df0a1890ab0e36",
+      "repoRef": "0.9.3",
+      "size": 39634,
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
+      "url": "enneaa/siyuan-plugin-merge-split@84d437a"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -6632,7 +6687,7 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 141812,
+      "installSize": 147897,
       "openIssues": 0,
       "package": {
         "author": "enneaa",
@@ -6640,50 +6695,44 @@
           "all"
         ],
         "description": {
-          "default": "Merge a whole document into another document with block-ID-preserving move, sub-document relocation and reference rewriting; split headings/list items into new documents keeping block references; merge a document reference back into the current document (content moves in, references retargeted). Fully undoable.",
-          "zh-CN": "合并拆分工具：整篇文档合并到另一文档（块 ID 不变、引用自动改写、子文档随迁为目标的子文档、原文档进回收站，可一键撤销）；标题/列表项拆分为新文档并留引用；文档引用可并回当前文档（原文档内容搬回引用位置、引用改写指向该位置、原文档进回收站）；删除确认框可选择把引用转为纯文本、清理仅被这些文档引用的附件（选择会记住）。"
+          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
+          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
         },
-        "disabledInPublish": true,
         "displayName": {
-          "default": "Merge Split",
-          "zh-CN": "合并拆分"
+          "default": "Kosync",
+          "zh_CN": "书籍标注同步"
         },
         "frontends": [
           "desktop",
           "desktop-window",
-          "mobile",
           "browser-desktop",
+          "mobile",
           "browser-mobile"
         ],
         "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
         "keywords": [
-          "merge",
-          "split",
-          "合并",
-          "拆分",
-          "块",
-          "文档",
-          "undo"
+          "koreader",
+          "webdav",
+          "highlights",
+          "reading",
+          "kosync"
         ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-merge-split",
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-plugin-koreader-sync",
         "preview": "",
         "readme": {
           "default": "README.md"
         },
-        "url": "https://github.com/enneaa/siyuan-plugin-merge-split",
-        "version": "0.9.3"
+        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
+        "version": "0.11.24"
       },
-      "packageZipAssetId": 920806298,
-      "packageZipSha256": "84d437a206e0cf2880330e92a4949a23c897f4c85d47243da9df0a1890ab0e36",
-      "repoRef": "0.9.3",
-      "size": 39634,
+      "packageZipAssetId": 920806047,
+      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
+      "repoRef": "0.11.24",
+      "size": 37017,
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-merge-split@84d437a"
+      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -12226,55 +12275,6 @@
       "stars": 0,
       "updated": "2026-12-01T08:40:40Z",
       "url": "5deWorld/siyuan-classic-titleimg@d22fcca"
-    },
-    {
-      "created": "2026-09-17T13:23:04Z",
-      "installSize": 11616092,
-      "openIssues": 0,
-      "package": {
-        "author": "heiney",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Bidirectional WYSIWYG editor for Mermaid code blocks: drag nodes on canvas, edit text, and sync back to native markdown. Powered by Visimer.",
-          "zh_CN": "思源笔记 Mermaid 代码块双向可视化编辑：画布拖拽节点、双击改字，写回原生 Markdown 块，存储零失真。基于 Visimer。"
-        },
-        "displayName": {
-          "default": "Mermaid WYSIWYG Editor",
-          "zh_CN": "Mermaid 双向可视化编辑"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "siyuan",
-          "mermaid",
-          "wysiwyg",
-          "visual-editor",
-          "visimer"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-mermaid-wysiwyg-editor",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.en.md",
-          "zh_CN": "README.md"
-        },
-        "url": "https://github.com/heineiy/siyuan-mermaid-wysiwyg-editor",
-        "version": "0.5.1"
-      },
-      "packageZipAssetId": 816119581,
-      "packageZipSha256": "b8662509663580f9fe3c4d97c9b5febfbea7faf960f159d5647794c6967c29b5",
-      "repoRef": "v0.5.1",
-      "size": 2885474,
-      "stars": 0,
-      "updated": "2026-12-01T06:35:29Z",
-      "url": "heineiy/siyuan-mermaid-wysiwyg-editor@b866250"
     },
     {
       "created": "2026-11-29T14:41:39Z",
