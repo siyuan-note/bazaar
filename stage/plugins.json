@@ -1,6 +1,168 @@
 {
   "repos": [
     {
+      "created": "2026-11-06T10:54:51Z",
+      "installSize": 95223712,
+      "openIssues": 3,
+      "package": {
+        "author": "jiangeeeeee",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "android",
+          "ios",
+          "harmony"
+        ],
+        "description": {
+          "default": "Write in notes, PDFs and whiteboards. Keep the original column width across screens, add room in the right margin and save your favorite pens for one-tap switching.",
+          "zh-CN": "在思源正文、PDF 和白板上手写。正文记住批注时的宽度，右侧可以留白，常用的笔装进笔盒，点一下就能换。",
+          "zh_CN": "在思源正文、PDF 和白板上手写。正文记住批注时的宽度，右侧可以留白，常用的笔装进笔盒，点一下就能换。"
+        },
+        "displayName": {
+          "default": "源生笔迹"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.4",
+        "name": "siyuan-native-handwriting",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
+        "version": "0.20.2"
+      },
+      "packageZipAssetId": 976787720,
+      "packageZipSha256": "a0cea6a4eaa43f755b20841b7edd52431df423a3c604828140b9a7f49a3f831c",
+      "repoRef": "v0.20.2",
+      "size": 63069727,
+      "stars": 1,
+      "updated": "2026-12-31T08:07:55Z",
+      "url": "jiangeeeeee/siyuan-native-handwriting@a0cea6a"
+    },
+    {
+      "created": "2026-08-24T07:18:51Z",
+      "installSize": 3609130,
+      "openIssues": 0,
+      "package": {
+        "author": "verygoodwu",
+        "backends": [
+          "windows",
+          "linux",
+          "docker",
+          "darwin"
+        ],
+        "description": {
+          "default": "Create, edit, preview, and export documents, text files, spreadsheets, mind maps, and whiteboards in SiYuan.",
+          "zh-CN": "在思源中创建、编辑、预览和导出文档、纯文本文件、表格、脑图与白板。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Cloud Document Suite",
+          "zh-CN": "云文档套件"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "windows",
+          "linux",
+          "docker",
+          "darwin"
+        ],
+        "keywords": [
+          "document",
+          "text",
+          "html",
+          "office",
+          "excel",
+          "word",
+          "pdf",
+          "mindmap",
+          "whiteboard",
+          "云文档",
+          "办公套件",
+          "文本编辑器",
+          "白板",
+          "拖放"
+        ],
+        "minAppVersion": "3.7.4",
+        "name": "siyuan-cloud-document-suite",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/verygoodwu/siyuan-cloud-document-suite",
+        "version": "2.3.12"
+      },
+      "packageZipAssetId": 976586772,
+      "packageZipSha256": "74fbd96aef32d02b03885e72dcbdaec642bd42dbcd431b045bc1a3fe92b71a2c",
+      "repoRef": "v2.3.12",
+      "size": 1064171,
+      "stars": 1,
+      "updated": "2026-12-31T07:16:02Z",
+      "url": "verygoodwu/siyuan-cloud-document-suite@74fbd96"
+    },
+    {
+      "created": "2026-11-11T11:23:12Z",
+      "installSize": 232726,
+      "openIssues": 0,
+      "package": {
+        "author": "wujiaqi &amp; Forge",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Browse notebooks and find documents.",
+          "zh_CN": "知识库导航、文档搜索与快捷访问"
+        },
+        "displayName": {
+          "default": "Cloud Docs Home",
+          "zh_CN": "云文档"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "首页",
+          "云文档",
+          "飞书",
+          "homepage",
+          "卡片"
+        ],
+        "minAppVersion": "3.8.2",
+        "name": "cloud-docs-home",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/verygoodwu/cloud-docs-home",
+        "version": "0.13.9"
+      },
+      "packageZipAssetId": 976585517,
+      "packageZipSha256": "eae93d47daea1058bfa75566a6cf0fecb7f1844e46946b0c73274c6209d3f798",
+      "repoRef": "v0.13.9",
+      "size": 90719,
+      "stars": 0,
+      "updated": "2026-12-31T07:15:45Z",
+      "url": "verygoodwu/cloud-docs-home@eae93d4"
+    },
+    {
       "created": "2026-12-31T02:50:28Z",
       "installSize": 109389,
       "openIssues": 0,
@@ -1355,53 +1517,6 @@
       "stars": 35,
       "updated": "2026-12-30T14:54:47Z",
       "url": "mm-o/siyuan-sireader@31a5d30"
-    },
-    {
-      "created": "2026-11-06T10:54:51Z",
-      "installSize": 95222245,
-      "openIssues": 3,
-      "package": {
-        "author": "jiangeeeeee",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "Write in notes, PDFs and whiteboards. Keep the original column width across screens, add room in the right margin and save your favorite pens for one-tap switching.",
-          "zh-CN": "在思源正文、PDF 和白板上手写。正文记住批注时的宽度，右侧可以留白，常用的笔装进笔盒，点一下就能换。",
-          "zh_CN": "在思源正文、PDF 和白板上手写。正文记住批注时的宽度，右侧可以留白，常用的笔装进笔盒，点一下就能换。"
-        },
-        "displayName": {
-          "default": "源生笔迹"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.4",
-        "name": "siyuan-native-handwriting",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/jiangeeeeee/siyuan-native-handwriting",
-        "version": "0.20.1"
-      },
-      "packageZipAssetId": 972272048,
-      "packageZipSha256": "a9da1a407b78d89df64fba0a2253af50eb8c825c2e029b8adbfe1ec7dd659c1b",
-      "repoRef": "v0.20.1",
-      "size": 63069080,
-      "stars": 1,
-      "updated": "2026-12-30T14:54:29Z",
-      "url": "jiangeeeeee/siyuan-native-handwriting@a9da1a4"
     },
     {
       "created": "2026-12-29T10:52:09Z",
@@ -4754,60 +4869,6 @@
       "url": "jiangeeeeee/siyuan-native-workspace@32d0113"
     },
     {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 326014128,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record and transcribe audio offline, identify speakers and follow the transcript in SiYuan. Save terms and preview corrections before applying them.",
-          "zh-CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。",
-          "zh_CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full",
-          "zh_CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.6"
-      },
-      "packageZipAssetId": 946284178,
-      "packageZipSha256": "48c37daa627722e3a164f3021d703f64d314a25e7a8c18996328eeeead5359f9",
-      "repoRef": "v0.9.6",
-      "size": 216397951,
-      "stars": 1,
-      "updated": "2026-12-26T12:18:37Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@48c37da"
-    },
-    {
       "created": "2026-11-15T09:20:05Z",
       "installSize": 4938179,
       "openIssues": 0,
@@ -4860,6 +4921,60 @@
       "stars": 0,
       "updated": "2026-12-26T12:18:37Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@d599f27"
+    },
+    {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 326014128,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record and transcribe audio offline, identify speakers and follow the transcript in SiYuan. Save terms and preview corrections before applying them.",
+          "zh-CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。",
+          "zh_CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full",
+          "zh_CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.6"
+      },
+      "packageZipAssetId": 946284178,
+      "packageZipSha256": "48c37daa627722e3a164f3021d703f64d314a25e7a8c18996328eeeead5359f9",
+      "repoRef": "v0.9.6",
+      "size": 216397951,
+      "stars": 1,
+      "updated": "2026-12-26T12:18:37Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@48c37da"
     },
     {
       "created": "2026-12-26T10:01:49Z",
@@ -6587,46 +6702,6 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
-      },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
-      "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
-    },
-    {
-      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -6669,6 +6744,46 @@
       "stars": 0,
       "updated": "2026-12-22T23:50:57Z",
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -6727,6 +6842,55 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
+      "installSize": 147897,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
+          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
+        },
+        "displayName": {
+          "default": "Kosync",
+          "zh_CN": "书籍标注同步"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "koreader",
+          "webdav",
+          "highlights",
+          "reading",
+          "kosync"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-plugin-koreader-sync",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
+        "version": "0.11.24"
+      },
+      "packageZipAssetId": 920806047,
+      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
+      "repoRef": "0.11.24",
+      "size": 37017,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
       "installSize": 141812,
       "openIssues": 0,
       "package": {
@@ -6779,55 +6943,6 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 147897,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
-          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
-        },
-        "displayName": {
-          "default": "Kosync",
-          "zh_CN": "书籍标注同步"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "koreader",
-          "webdav",
-          "highlights",
-          "reading",
-          "kosync"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-plugin-koreader-sync",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
-        "version": "0.11.24"
-      },
-      "packageZipAssetId": 920806047,
-      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
-      "repoRef": "0.11.24",
-      "size": 37017,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -9647,74 +9762,6 @@
       "stars": 30,
       "updated": "2026-12-15T09:28:11Z",
       "url": "Glaube-TY/siyuan-douban@fa76eaa"
-    },
-    {
-      "created": "2026-08-24T07:18:51Z",
-      "installSize": 3599576,
-      "openIssues": 0,
-      "package": {
-        "author": "verygoodwu",
-        "backends": [
-          "windows",
-          "linux",
-          "docker",
-          "darwin"
-        ],
-        "description": {
-          "default": "Create, edit, preview, and export documents, text files, spreadsheets, mind maps, and whiteboards in SiYuan.",
-          "zh-CN": "在思源中创建、编辑、预览和导出文档、纯文本文件、表格、脑图与白板。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Cloud Document Suite",
-          "zh-CN": "云文档套件"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "windows",
-          "linux",
-          "docker",
-          "darwin"
-        ],
-        "keywords": [
-          "document",
-          "text",
-          "html",
-          "office",
-          "excel",
-          "word",
-          "pdf",
-          "mindmap",
-          "whiteboard",
-          "云文档",
-          "办公套件",
-          "文本编辑器",
-          "白板",
-          "拖放"
-        ],
-        "minAppVersion": "3.7.4",
-        "name": "siyuan-cloud-document-suite",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/verygoodwu/siyuan-cloud-document-suite",
-        "version": "2.3.11"
-      },
-      "packageZipAssetId": 884225134,
-      "packageZipSha256": "e3f920ea20c02c21264d3f8de3e9a8555301cd6f97338a8dad85ba2d2d48fd2b",
-      "repoRef": "v2.3.11",
-      "size": 1061113,
-      "stars": 1,
-      "updated": "2026-12-15T08:59:26Z",
-      "url": "verygoodwu/siyuan-cloud-document-suite@e3f920e"
     },
     {
       "created": "2026-12-08T10:40:20Z",
@@ -13250,53 +13297,6 @@
       "stars": 0,
       "updated": "2026-11-27T09:52:51Z",
       "url": "JUDESTRAHM/siyuan-doc-stats@0e5206b"
-    },
-    {
-      "created": "2026-11-11T11:23:12Z",
-      "installSize": 224142,
-      "openIssues": 0,
-      "package": {
-        "author": "wujiaqi &amp; Forge",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Browse notebooks and find documents.",
-          "zh_CN": "知识库导航、文档搜索与快捷访问"
-        },
-        "displayName": {
-          "default": "Cloud Docs Home",
-          "zh_CN": "云文档"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "首页",
-          "云文档",
-          "飞书",
-          "homepage",
-          "卡片"
-        ],
-        "minAppVersion": "3.8.2",
-        "name": "cloud-docs-home",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/verygoodwu/cloud-docs-home",
-        "version": "0.13.8"
-      },
-      "packageZipAssetId": 799721935,
-      "packageZipSha256": "42d163a417e1c95ce2d06870581df6086f847f6e15bfe7107abd2155aaaf897b",
-      "repoRef": "v0.13.8",
-      "size": 87824,
-      "stars": 0,
-      "updated": "2026-11-27T08:55:15Z",
-      "url": "verygoodwu/cloud-docs-home@42d163a"
     },
     {
       "created": "2024-09-04T12:29:03Z",
