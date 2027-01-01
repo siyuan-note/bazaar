@@ -1,6 +1,75 @@
 {
   "repos": [
     {
+      "created": "2026-11-09T10:26:54Z",
+      "installSize": 438602,
+      "openIssues": 0,
+      "package": {
+        "author": "ttChen",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin"
+        ],
+        "description": {
+          "default": "Auto-number SiYuan child documents and body headings, plus built-in document merge/split. Set a scope once; renumber on create/delete/drag/rename. Custom seven-level document-tree templates, exclusions and undo. Split/merge strips existing numbers and renumbers only affected documents; plugin numbers live in block attributes, isolated from your text. Tree-numbering events never touch body headings; body numbering only affects the current document. Titles only — IDs, body and backlinks untouched.",
+          "zh_CN": "给文档树的子文档标题和文档内标题块一套联动编号，并内置文档合并与拆分。右键设好范围后新建、删除、拖动、改名自动重排；文档树七级模板可自定义，支持排除、撤销。拆合前统一剔除编号、拆合后只给相关文档补编号；插件编号写入块属性，与用户正文严格隔离。树编号事件不碰正文，正文编号只作用当前文档。只改标题，文档 ID、正文与反链不动。"
+        },
+        "displayName": {
+          "default": "tree-doc numbering",
+          "zh_CN": "树文联动编号"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "子文档",
+          "编号",
+          "文档树",
+          "第1部",
+          "第1章",
+          "第1.1节",
+          "parentN",
+          "按上上级重排",
+          "笔记本",
+          "排除",
+          "自定义排序",
+          "自定义格式",
+          "层级",
+          "计数方式",
+          "正文标题编号",
+          "Ctrl+Alt",
+          "savedoc",
+          "自动化",
+          "numbering",
+          "document tree",
+          "文档合并",
+          "文档拆分",
+          "树文拆合管理",
+          "编号隔离",
+          "批量写入"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "tree-doc-numbering",
+        "preview": "",
+        "readme": {
+          "default": "README_en.md",
+          "zh_CN": "README.md"
+        },
+        "url": "https://github.com/taotaochen86/tree-doc-numbering",
+        "version": "1.2.9"
+      },
+      "packageZipAssetId": 983506791,
+      "packageZipSha256": "949964e1487f93a0e1095753aa402d0703d606c7d6780141f6134d5f79f35f08",
+      "repoRef": "v1.2.9",
+      "size": 143579,
+      "stars": 1,
+      "updated": "2027-01-01T11:57:54Z",
+      "url": "taotaochen86/tree-doc-numbering@949964e"
+    },
+    {
       "created": "2027-01-01T11:43:29Z",
       "installSize": 50595,
       "openIssues": 0,
@@ -47,6 +116,55 @@
       "stars": 1,
       "updated": "2027-01-01T11:43:29Z",
       "url": "tze-river/siyuan-mobile-privacy-veil@6b58d8f"
+    },
+    {
+      "created": "2026-08-10T05:11:18Z",
+      "installSize": 1189390,
+      "openIssues": 2,
+      "package": {
+        "author": "kx1356",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Floating ball review for Flashcard V2 (SiYuan 3.9+), opened in a right-side split so your document stays open; Alt+F current doc; dock filter entry; review-set management (create / rename / batch move cards); flashcard manager (search / filter / batch suspend-bury-delete / add to review set); blur cloze; card notes with timeline and a note summary list; document / tag filter; built-in card check-in stats with doc path; real undo of last rating; workspace switcher in the top bar (focus an already-open window instantly; relaunch-switch in the current window; open in a new window; Alt+W palette).",
+          "zh-CN": "面向思源 3.9 新版闪卡（Flashcard V2）的复习助手：悬浮球复习，默认在窗口右侧分屏打开、左边文档不动；Alt+F 复习当前文档；Dock 栏筛选入口；复习集管理（新建 / 改名 / 批量移卡）；闪卡管理面板（搜索 / 状态筛选 / 按来源分组 / 批量暂停埋藏删除 / 加入复习集）；模糊答案遮挡；卡片点评（多条想法按时间线累积 + 汇总列表）；按文档 / 标签筛选；内置卡片打卡统计（复习/遗忘/上次时间/文档路径）；评分可真正撤销；工作空间切换（顶栏 ⇄ 入口：已打开的空间一键聚焦窗口，另有当前窗口重启式切换与新窗口打开；Alt+W 命令面板）。"
+        },
+        "displayName": {
+          "default": "Flashcard Assistant",
+          "zh-CN": "闪卡小助手（ZY）"
+        },
+        "frontends": [
+          "all"
+        ],
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "flashcard",
+          "review",
+          "notebook",
+          "statistics",
+          "manage",
+          "batch"
+        ],
+        "minAppVersion": "3.9.0-alpha.6",
+        "name": "siyuan-flashcard-zy",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/kx1356/siyuan-flashcard-zy",
+        "version": "30.10.9"
+      },
+      "packageZipAssetId": 983399810,
+      "packageZipSha256": "6afc087c55576f7cd9e7439af2b2044a2c032510fd9b87070f8483af1a546ae8",
+      "repoRef": "30.10.9",
+      "size": 496415,
+      "stars": 1,
+      "updated": "2027-01-01T11:31:26Z",
+      "url": "kx1356/siyuan-flashcard-zy@6afc087"
     },
     {
       "created": "2026-12-29T10:52:09Z",
@@ -2203,55 +2321,6 @@
       "stars": 0,
       "updated": "2026-12-31T12:21:49Z",
       "url": "walkongrass/ddd-drawio@0a99034"
-    },
-    {
-      "created": "2026-08-10T05:11:18Z",
-      "installSize": 1182979,
-      "openIssues": 1,
-      "package": {
-        "author": "kx1356",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Floating ball review for Flashcard V2 (SiYuan 3.9+), opened in a right-side split so your document stays open; Alt+F current doc; dock filter entry; review-set management (create / rename / batch move cards); flashcard manager (search / filter / batch suspend-bury-delete / add to review set); blur cloze; card notes with timeline and a note summary list; document / tag filter; built-in card check-in stats with doc path; real undo of last rating; workspace switcher in the top bar (focus an already-open window instantly; relaunch-switch in the current window; open in a new window; Alt+W palette).",
-          "zh-CN": "面向思源 3.9 新版闪卡（Flashcard V2）的复习助手：悬浮球复习，默认在窗口右侧分屏打开、左边文档不动；Alt+F 复习当前文档；Dock 栏筛选入口；复习集管理（新建 / 改名 / 批量移卡）；闪卡管理面板（搜索 / 状态筛选 / 按来源分组 / 批量暂停埋藏删除 / 加入复习集）；模糊答案遮挡；卡片点评（多条想法按时间线累积 + 汇总列表）；按文档 / 标签筛选；内置卡片打卡统计（复习/遗忘/上次时间/文档路径）；评分可真正撤销；工作空间切换（顶栏 ⇄ 入口：已打开的空间一键聚焦窗口，另有当前窗口重启式切换与新窗口打开；Alt+W 命令面板）。"
-        },
-        "displayName": {
-          "default": "Flashcard Assistant",
-          "zh-CN": "闪卡小助手（ZY）"
-        },
-        "frontends": [
-          "all"
-        ],
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "flashcard",
-          "review",
-          "notebook",
-          "statistics",
-          "manage",
-          "batch"
-        ],
-        "minAppVersion": "3.9.0-alpha.6",
-        "name": "siyuan-flashcard-zy",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/kx1356/siyuan-flashcard-zy",
-        "version": "30.10.6"
-      },
-      "packageZipAssetId": 977077106,
-      "packageZipSha256": "fd837b80255740ef1944d1793e91155cb780f7d57fbd235321be7fe4fa0ee610",
-      "repoRef": "30.10.6",
-      "size": 494270,
-      "stars": 1,
-      "updated": "2026-12-31T09:15:38Z",
-      "url": "kx1356/siyuan-flashcard-zy@fd837b8"
     },
     {
       "created": "2026-12-11T02:59:32Z",
@@ -5756,60 +5825,6 @@
       "url": "jiangeeeeee/siyuan-native-workspace@32d0113"
     },
     {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 326014128,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record and transcribe audio offline, identify speakers and follow the transcript in SiYuan. Save terms and preview corrections before applying them.",
-          "zh-CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。",
-          "zh_CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full",
-          "zh_CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.6"
-      },
-      "packageZipAssetId": 946284178,
-      "packageZipSha256": "48c37daa627722e3a164f3021d703f64d314a25e7a8c18996328eeeead5359f9",
-      "repoRef": "v0.9.6",
-      "size": 216397951,
-      "stars": 1,
-      "updated": "2026-12-26T12:18:37Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@48c37da"
-    },
-    {
       "created": "2026-11-15T09:20:05Z",
       "installSize": 4938179,
       "openIssues": 0,
@@ -5862,6 +5877,60 @@
       "stars": 0,
       "updated": "2026-12-26T12:18:37Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@d599f27"
+    },
+    {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 326014128,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record and transcribe audio offline, identify speakers and follow the transcript in SiYuan. Save terms and preview corrections before applying them.",
+          "zh-CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。",
+          "zh_CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full",
+          "zh_CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.6"
+      },
+      "packageZipAssetId": 946284178,
+      "packageZipSha256": "48c37daa627722e3a164f3021d703f64d314a25e7a8c18996328eeeead5359f9",
+      "repoRef": "v0.9.6",
+      "size": 216397951,
+      "stars": 1,
+      "updated": "2026-12-26T12:18:37Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@48c37da"
     },
     {
       "created": "2026-12-26T06:34:13Z",
@@ -7400,51 +7469,6 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 640864,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
-          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
-        },
-        "displayName": {
-          "default": "Jiumu Reader",
-          "zh_CN": "九木阅读"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "rss",
-          "atom",
-          "feed",
-          "reader",
-          "news"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "rss-reader",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/rss-reader",
-        "version": "0.11.15"
-      },
-      "packageZipAssetId": 920805422,
-      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
-      "repoRef": "0.11.15",
-      "size": 177940,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/rss-reader@a31a9ad"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
       "installSize": 147531,
       "openIssues": 0,
       "package": {
@@ -7500,55 +7524,6 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 147897,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
-          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
-        },
-        "displayName": {
-          "default": "Kosync",
-          "zh_CN": "书籍标注同步"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "koreader",
-          "webdav",
-          "highlights",
-          "reading",
-          "kosync"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-plugin-koreader-sync",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
-        "version": "0.11.24"
-      },
-      "packageZipAssetId": 920806047,
-      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
-      "repoRef": "0.11.24",
-      "size": 37017,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
       "installSize": 141812,
       "openIssues": 0,
       "package": {
@@ -7601,6 +7576,100 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 147897,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
+          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
+        },
+        "displayName": {
+          "default": "Kosync",
+          "zh_CN": "书籍标注同步"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "koreader",
+          "webdav",
+          "highlights",
+          "reading",
+          "kosync"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-plugin-koreader-sync",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
+        "version": "0.11.24"
+      },
+      "packageZipAssetId": 920806047,
+      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
+      "repoRef": "0.11.24",
+      "size": 37017,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 640864,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Read RSS/Atom feeds in a dock panel and save articles as notes.",
+          "zh_CN": "在侧栏中阅读 RSS/Atom 订阅，一键把文章保存为笔记文档。"
+        },
+        "displayName": {
+          "default": "Jiumu Reader",
+          "zh_CN": "九木阅读"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "rss",
+          "atom",
+          "feed",
+          "reader",
+          "news"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "rss-reader",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/rss-reader",
+        "version": "0.11.15"
+      },
+      "packageZipAssetId": 920805422,
+      "packageZipSha256": "a31a9add23774d650c00f8d543dd5a2b405fe581d5b06ce5a309079ea5879672",
+      "repoRef": "0.11.15",
+      "size": 177940,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/rss-reader@a31a9ad"
     },
     {
       "created": "2026-12-22T11:14:20Z",
@@ -15292,75 +15361,6 @@
       "stars": 0,
       "updated": "2026-11-19T10:41:04Z",
       "url": "lsqingfeng/siyuan-metrix@1d8a570"
-    },
-    {
-      "created": "2026-11-09T10:26:54Z",
-      "installSize": 423977,
-      "openIssues": 0,
-      "package": {
-        "author": "ttChen",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin"
-        ],
-        "description": {
-          "default": "Auto-number SiYuan child documents and body headings, plus built-in document merge/split. Set a scope once; renumber on create/delete/drag/rename. Custom seven-level document-tree templates, exclusions and undo. Split/merge strips existing numbers and renumbers only affected documents; plugin numbers live in block attributes, isolated from your text. Tree-numbering events never touch body headings; body numbering only affects the current document. Titles only — IDs, body and backlinks untouched.",
-          "zh_CN": "给文档树的子文档标题和文档内标题块一套联动编号，并内置文档合并与拆分。右键设好范围后新建、删除、拖动、改名自动重排；文档树七级模板可自定义，支持排除、撤销。拆合前统一剔除编号、拆合后只给相关文档补编号；插件编号写入块属性，与用户正文严格隔离。树编号事件不碰正文，正文编号只作用当前文档。只改标题，文档 ID、正文与反链不动。"
-        },
-        "displayName": {
-          "default": "tree-doc numbering",
-          "zh_CN": "树文联动编号"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "子文档",
-          "编号",
-          "文档树",
-          "第1部",
-          "第1章",
-          "第1.1节",
-          "parentN",
-          "按上上级重排",
-          "笔记本",
-          "排除",
-          "自定义排序",
-          "自定义格式",
-          "层级",
-          "计数方式",
-          "正文标题编号",
-          "Ctrl+Alt",
-          "savedoc",
-          "自动化",
-          "numbering",
-          "document tree",
-          "文档合并",
-          "文档拆分",
-          "树文拆合管理",
-          "编号隔离",
-          "批量写入"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "tree-doc-numbering",
-        "preview": "",
-        "readme": {
-          "default": "README_en.md",
-          "zh_CN": "README.md"
-        },
-        "url": "https://github.com/taotaochen86/tree-doc-numbering",
-        "version": "1.2.6"
-      },
-      "packageZipAssetId": 767084416,
-      "packageZipSha256": "9616820b1fdac2b1202157417f8988d592d46b5d7845077955675fa8bfa127d9",
-      "repoRef": "v1.2.6",
-      "size": 138858,
-      "stars": 1,
-      "updated": "2026-11-19T09:39:24Z",
-      "url": "taotaochen86/tree-doc-numbering@9616820"
     },
     {
       "created": "2026-11-18T09:11:34Z",
