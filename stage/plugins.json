@@ -1,6 +1,55 @@
 {
   "repos": [
     {
+      "created": "2026-12-29T10:52:09Z",
+      "installSize": 174861,
+      "openIssues": 0,
+      "package": {
+        "author": "wquanoo",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin"
+        ],
+        "description": {
+          "default": "Track edits inline, add comments and accept or reject changes in SiYuan. Chinese interface.",
+          "zh-CN": "在思源正文中实时显示增删痕迹，手动添加批注，逐条接受或拒绝修订。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Review",
+          "zh-CN": "审阅与修订"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "审阅",
+          "修订",
+          "批注",
+          "track changes",
+          "comments"
+        ],
+        "minAppVersion": "3.9.1",
+        "name": "siyuan-review",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/wquanoo/siyuan-review",
+        "version": "1.0.4"
+      },
+      "packageZipAssetId": 983204657,
+      "packageZipSha256": "b4f50916ea9e5d2240486710edc731cc706f548cbb4c30f6a79ddb64f4775a58",
+      "repoRef": "v1.0.4",
+      "size": 110624,
+      "stars": 1,
+      "updated": "2027-01-01T10:44:26Z",
+      "url": "wquanoo/siyuan-review@b4f5091"
+    },
+    {
       "created": "2026-09-04T04:34:58Z",
       "installSize": 4251726,
       "openIssues": 0,
@@ -2839,55 +2888,6 @@
       "stars": 35,
       "updated": "2026-12-30T14:54:47Z",
       "url": "mm-o/siyuan-sireader@31a5d30"
-    },
-    {
-      "created": "2026-12-29T10:52:09Z",
-      "installSize": 167850,
-      "openIssues": 0,
-      "package": {
-        "author": "wquanoo",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin"
-        ],
-        "description": {
-          "default": "Track edits inline, add comments and accept or reject changes in SiYuan. Chinese interface.",
-          "zh-CN": "在思源正文中实时显示增删痕迹，手动添加批注，逐条接受或拒绝修订。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Review",
-          "zh-CN": "审阅与修订"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "审阅",
-          "修订",
-          "批注",
-          "track changes",
-          "comments"
-        ],
-        "minAppVersion": "3.9.1",
-        "name": "siyuan-review",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/wquanoo/siyuan-review",
-        "version": "1.0.3"
-      },
-      "packageZipAssetId": 971850208,
-      "packageZipSha256": "169708af1e6176fcd935315a4b7945913999dc90af95aae1d760d57c7b176584",
-      "repoRef": "v1.0.3",
-      "size": 108547,
-      "stars": 1,
-      "updated": "2026-12-30T13:26:49Z",
-      "url": "wquanoo/siyuan-review@169708a"
     },
     {
       "created": "2026-05-17T04:53:38Z",
@@ -7267,46 +7267,6 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
-      },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
-      "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
-    },
-    {
-      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -7349,6 +7309,101 @@
       "stars": 0,
       "updated": "2026-12-22T23:50:57Z",
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 147531,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
+          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Block Publish",
+          "zh-CN": "块发布"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "publish",
+          "post",
+          "share",
+          "weibo",
+          "jike",
+          "发布",
+          "微博",
+          "即刻",
+          "块",
+          "动态"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-block-share",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
+        "version": "0.3.0"
+      },
+      "packageZipAssetId": 920805858,
+      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
+      "repoRef": "0.3.0",
+      "size": 45954,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -7453,61 +7508,6 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
-      "installSize": 147531,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
-          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Block Publish",
-          "zh-CN": "块发布"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "publish",
-          "post",
-          "share",
-          "weibo",
-          "jike",
-          "发布",
-          "微博",
-          "即刻",
-          "块",
-          "动态"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-block-share",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
-        "version": "0.3.0"
-      },
-      "packageZipAssetId": 920805858,
-      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
-      "repoRef": "0.3.0",
-      "size": 45954,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:21Z",
