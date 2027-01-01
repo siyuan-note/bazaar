@@ -1,6 +1,123 @@
 {
   "repos": [
     {
+      "created": "2026-11-15T10:31:38Z",
+      "installSize": 257805,
+      "openIssues": 1,
+      "package": {
+        "author": "wmy2981",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "View storage, object count, traffic and request usage of object storage buckets in SiYuan.",
+          "zh-CN": "在思源中查看对象存储桶的存储量、对象数、流量与请求数。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "S3 Bucket Usage",
+          "zh-CN": "S3 桶用量"
+        },
+        "frontends": [
+          "all"
+        ],
+        "funding": {
+          "custom": [
+            "https://afdian.com/a/wmy2981"
+          ]
+        },
+        "icon": "icon.png",
+        "keywords": [
+          "s3",
+          "bucket",
+          "usage",
+          "object storage",
+          "oss",
+          "cos",
+          "obs",
+          "tos",
+          "qiniu",
+          "minio",
+          "r2",
+          "aws",
+          "存储用量",
+          "桶用量",
+          "对象存储",
+          "存储容量",
+          "云存储"
+        ],
+        "minAppVersion": "3.1.20",
+        "name": "s3-usage-siyuan",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/wmy2981/s3-usage-siyuan",
+        "version": "1.0.9"
+      },
+      "packageZipAssetId": 982177752,
+      "packageZipSha256": "7aaf4dea139e9cdb5f6d882bfe7ca5af2b8568cac19f16ad390f36e9e56bcadb",
+      "repoRef": "v1.0.9",
+      "size": 108299,
+      "stars": 1,
+      "updated": "2027-01-01T06:13:41Z",
+      "url": "wmy2981/s3-usage-siyuan@7aaf4de"
+    },
+    {
+      "created": "2026-10-01T13:41:59Z",
+      "installSize": 1055804,
+      "openIssues": 4,
+      "package": {
+        "author": "wmy2981",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Insert native SiYuan buttons into documents, with a link, a SiYuan command, an agent prompt or a JavaScript action. It is friendly to AI agents.",
+          "zh-CN": "在文档中插入思源原生样式的按钮块，支持链接跳转、思源命令、智能体提示词或 JavaScript 操作。对 AI Agent 操作友好。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Button Block",
+          "zh-CN": "按钮块"
+        },
+        "frontends": [
+          "all"
+        ],
+        "funding": {
+          "custom": [
+            "https://afdian.com/a/wmy2981"
+          ]
+        },
+        "icon": "icon.png",
+        "keywords": [
+          "按钮",
+          "button",
+          "自定义块",
+          "custom block",
+          "快捷操作",
+          "JavaScript"
+        ],
+        "minAppVersion": "3.8.6",
+        "name": "button-in-siyuan",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/wmy2981/button-in-siyuan",
+        "version": "0.5.1"
+      },
+      "packageZipAssetId": 982155071,
+      "packageZipSha256": "1c8128fadf059523c003f99888852acc3057c5820f1ce6ca0917131714a9c73b",
+      "repoRef": "v0.5.1",
+      "size": 390290,
+      "stars": 2,
+      "updated": "2027-01-01T06:07:09Z",
+      "url": "wmy2981/button-in-siyuan@1c8128f"
+    },
+    {
       "created": "2026-09-04T04:34:58Z",
       "installSize": 4248759,
       "openIssues": 1,
@@ -7070,55 +7187,6 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 147897,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
-          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
-        },
-        "displayName": {
-          "default": "Kosync",
-          "zh_CN": "书籍标注同步"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "koreader",
-          "webdav",
-          "highlights",
-          "reading",
-          "kosync"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-plugin-koreader-sync",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
-        "version": "0.11.24"
-      },
-      "packageZipAssetId": 920806047,
-      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
-      "repoRef": "0.11.24",
-      "size": 37017,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
       "installSize": 141812,
       "openIssues": 0,
       "package": {
@@ -7171,6 +7239,55 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 147897,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Pull KOReader book highlights from a WebDAV folder (e.g. Nutstore) into SiYuan documents.",
+          "zh_CN": "把坚果云等 WebDAV 上 KOReader 的书籍标注单向下拉同步为思源文档。"
+        },
+        "displayName": {
+          "default": "Kosync",
+          "zh_CN": "书籍标注同步"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "koreader",
+          "webdav",
+          "highlights",
+          "reading",
+          "kosync"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-plugin-koreader-sync",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-koreader-sync",
+        "version": "0.11.24"
+      },
+      "packageZipAssetId": 920806047,
+      "packageZipSha256": "a1869e26376ff1d71f6587a9b41abf147b7af267969bb16de8c5209b0a830bb2",
+      "repoRef": "0.11.24",
+      "size": 37017,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-koreader-sync@a1869e2"
     },
     {
       "created": "2026-12-22T11:14:21Z",
@@ -8758,59 +8875,6 @@
       "url": "LongDarkroom/siyuan-plugin-reader@08247c2"
     },
     {
-      "created": "2026-10-01T13:41:59Z",
-      "installSize": 1019731,
-      "openIssues": 4,
-      "package": {
-        "author": "wmy2981",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Insert native SiYuan buttons into documents, with a link, a SiYuan command, an agent prompt or a JavaScript action. It is friendly to AI agents.",
-          "zh-CN": "在文档中插入思源原生样式的按钮块，支持链接跳转、思源命令、智能体提示词或 JavaScript 操作。对 AI Agent 操作友好。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Button Block",
-          "zh-CN": "按钮块"
-        },
-        "frontends": [
-          "all"
-        ],
-        "funding": {
-          "custom": [
-            "https://afdian.com/a/wmy2981"
-          ]
-        },
-        "icon": "icon.png",
-        "keywords": [
-          "按钮",
-          "button",
-          "自定义块",
-          "custom block",
-          "快捷操作",
-          "JavaScript"
-        ],
-        "minAppVersion": "3.8.6",
-        "name": "button-in-siyuan",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/wmy2981/button-in-siyuan",
-        "version": "0.5.0"
-      },
-      "packageZipAssetId": 899853049,
-      "packageZipSha256": "7f120210f86c81d6fee46c551f83f7fa4b952ebed2c430713b69a8ab0ce8512a",
-      "repoRef": "v0.5.0",
-      "size": 377170,
-      "stars": 2,
-      "updated": "2026-12-18T07:11:33Z",
-      "url": "wmy2981/button-in-siyuan@7f12021"
-    },
-    {
       "created": "2026-10-24T07:15:28Z",
       "installSize": 1175440,
       "openIssues": 0,
@@ -9690,70 +9754,6 @@
       "stars": 2,
       "updated": "2026-12-15T17:08:29Z",
       "url": "wmy2981/ref-crumbs-siyuan@752ef1e"
-    },
-    {
-      "created": "2026-11-15T10:31:38Z",
-      "installSize": 257493,
-      "openIssues": 1,
-      "package": {
-        "author": "wmy2981",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "View storage, object count, traffic and request usage of object storage buckets in SiYuan.",
-          "zh-CN": "在思源中查看对象存储桶的存储量、对象数、流量与请求数。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "S3 Bucket Usage",
-          "zh-CN": "S3 桶用量"
-        },
-        "frontends": [
-          "all"
-        ],
-        "funding": {
-          "custom": [
-            "https://afdian.com/a/wmy2981"
-          ]
-        },
-        "icon": "icon.png",
-        "keywords": [
-          "s3",
-          "bucket",
-          "usage",
-          "object storage",
-          "oss",
-          "cos",
-          "obs",
-          "tos",
-          "qiniu",
-          "minio",
-          "r2",
-          "aws",
-          "存储用量",
-          "桶用量",
-          "对象存储",
-          "存储容量",
-          "云存储"
-        ],
-        "minAppVersion": "3.1.20",
-        "name": "s3-usage-siyuan",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/wmy2981/s3-usage-siyuan",
-        "version": "1.0.8"
-      },
-      "packageZipAssetId": 886207385,
-      "packageZipSha256": "537633c8a50513f949dba9c3591a078787deab1180fcec03b1b25418bfecfe9a",
-      "repoRef": "v1.0.8",
-      "size": 108000,
-      "stars": 1,
-      "updated": "2026-12-15T17:08:00Z",
-      "url": "wmy2981/s3-usage-siyuan@537633c"
     },
     {
       "created": "2026-11-26T11:19:04Z",
