@@ -1,6 +1,122 @@
 {
   "repos": [
     {
+      "created": "2026-12-30T09:51:12Z",
+      "installSize": 209447,
+      "openIssues": 1,
+      "package": {
+        "author": "zhuzhu12777",
+        "backends": [
+          "windows",
+          "linux",
+          "darwin",
+          "docker",
+          "android",
+          "ios",
+          "harmony"
+        ],
+        "description": {
+          "default": "Execute Python (Local + Pyodide WASM, Matplotlib plots, live input) and multi-language code blocks (JS/TS, Shell, C/C++, Go, Rust, Java, Ruby, PHP, Lua, Perl, R, plus custom commands) directly in SiYuan Note with persistent in-place outputs.",
+          "zh_CN": "在思源笔记中直接运行 Python（桌面本机 + 网页 Pyodide、Matplotlib 嵌图、实时交互）及多语言代码块（JS/TS、Shell、C/C++、Go、Rust、Java、Ruby、PHP、Lua、Perl、R 与自定义命令），支持下方结果块原地更新与原生 Markdown 渲染。"
+        },
+        "displayName": {
+          "default": "Python &amp; Code Runner",
+          "zh_CN": "Python / 多语言代码运行器"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "browser-desktop",
+          "browser-mobile",
+          "mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "python",
+          "code",
+          "runner",
+          "pyodide",
+          "matplotlib",
+          "javascript",
+          "c",
+          "cpp",
+          "go",
+          "shell"
+        ],
+        "minAppVersion": "2.9.0",
+        "name": "siyuan-python-runner",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/zhuzhu12777/siyuan-python-runner",
+        "version": "1.4.0"
+      },
+      "packageZipAssetId": 988178144,
+      "packageZipSha256": "84d8015393502f45709578fdb31dc3de6c39b35e221cf2005394a7c9213c1fd0",
+      "repoRef": "v1.4.0",
+      "size": 50103,
+      "stars": 0,
+      "updated": "2027-01-02T06:57:30Z",
+      "url": "zhuzhu12777/siyuan-python-runner@84d8015"
+    },
+    {
+      "created": "2026-11-22T14:21:23Z",
+      "installSize": 710791,
+      "openIssues": 0,
+      "package": {
+        "author": "zx2021210538",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "An Aurora Glassmorphism personal home tab for SiYuan with an auto-collapsing top capsule, single-screen Today overview &amp; stat badges, flex-fill gridless glass calendar linked with habits &amp; tasks, full SiYuan emoji picker, note navigator, and 10 independent light/dark themes (neutral monochrome default).",
+          "zh-CN": "弥散光毛玻璃极简风思源个人主页：顶部自动折叠灵动胶囊、单屏行动优先总览与右上角统计微徽章、自适应无格线单屏毛玻璃月历（联动日记/打卡/任务）、思源全量 Emoji 选择器、笔记浏览、习惯归档恢复、轻量任务与 10 套独立主题（默认中性素白极简）。",
+          "zh_CN": "弥散光毛玻璃极简风思源个人主页：顶部自动折叠灵动胶囊、单屏行动优先总览与右上角统计微徽章、自适应无格线单屏毛玻璃月历（联动日记/打卡/任务）、思源全量 Emoji 选择器、笔记浏览、习惯归档恢复、轻量任务与 10 套独立主题（默认中性素白极简）。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Personal Home",
+          "zh-CN": "个人主页",
+          "zh_CN": "个人主页"
+        },
+        "frontends": [
+          "desktop",
+          "browser-desktop",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "home",
+          "dashboard",
+          "calendar",
+          "habit",
+          "task",
+          "个人主页",
+          "习惯打卡",
+          "日历"
+        ],
+        "minAppVersion": "3.1.0",
+        "name": "siyuan-personal-home",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md",
+          "zh_CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/zx2021210538/siyuan-personal-home",
+        "version": "0.3.0"
+      },
+      "packageZipAssetId": 988091986,
+      "packageZipSha256": "69ad13e16b751bbe3e0be0ad2e1b83cff737f72f7cc6bb3b7612505a1ba4f393",
+      "repoRef": "v0.3.0",
+      "size": 343531,
+      "stars": 0,
+      "updated": "2027-01-02T06:34:40Z",
+      "url": "zx2021210538/siyuan-personal-home@69ad13e"
+    },
+    {
       "created": "2027-01-01T11:43:29Z",
       "installSize": 51152,
       "openIssues": 0,
@@ -1151,61 +1267,6 @@
       "stars": 0,
       "updated": "2027-01-01T15:36:22Z",
       "url": "StarryXDream/siyuan-plugin-mode-switcher@75ea772"
-    },
-    {
-      "created": "2026-11-22T14:21:23Z",
-      "installSize": 643793,
-      "openIssues": 0,
-      "package": {
-        "author": "zx2021210538",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "A calm soft-neumorphic personal home tab for SiYuan with adaptive widescreen layout, note stats &amp; heatmap, full-width daily-note calendar linked with habits &amp; tasks, full SiYuan emoji picker, note navigator, and independent themes.",
-          "zh-CN": "轻盈通透的思源个人主页：自适应宽屏与轻拟物视觉，集统计热力图、全宽单屏大月历（联动日记/打卡/任务）、思源全量 Emoji 选择器、笔记浏览、习惯归档恢复、轻量任务与独立主题工坊于一体。",
-          "zh_CN": "轻盈通透的思源个人主页：自适应宽屏与轻拟物视觉，集统计热力图、全宽单屏大月历（联动日记/打卡/任务）、思源全量 Emoji 选择器、笔记浏览、习惯归档恢复、轻量任务与独立主题工坊于一体。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Personal Home",
-          "zh-CN": "个人主页",
-          "zh_CN": "个人主页"
-        },
-        "frontends": [
-          "desktop",
-          "browser-desktop",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "home",
-          "dashboard",
-          "calendar",
-          "habit",
-          "task",
-          "个人主页",
-          "习惯打卡",
-          "日历"
-        ],
-        "minAppVersion": "3.1.0",
-        "name": "siyuan-personal-home",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md",
-          "zh_CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/zx2021210538/siyuan-personal-home",
-        "version": "0.2.1"
-      },
-      "packageZipAssetId": 984132007,
-      "packageZipSha256": "0e9dae39c05aee90ecc171dd281622465885a6ba0242496faef0b34029f9b5e3",
-      "repoRef": "v0.2.1",
-      "size": 287230,
-      "stars": 0,
-      "updated": "2027-01-01T14:21:14Z",
-      "url": "zx2021210538/siyuan-personal-home@0e9dae3"
     },
     {
       "created": "2026-11-07T07:20:52Z",
@@ -3403,62 +3464,6 @@
       "stars": 17,
       "updated": "2026-12-30T10:37:25Z",
       "url": "QYLexpired/Neo-Plus@0f202cd"
-    },
-    {
-      "created": "2026-12-30T09:51:12Z",
-      "installSize": 161591,
-      "openIssues": 0,
-      "package": {
-        "author": "zhuzhu12777",
-        "backends": [
-          "windows",
-          "linux",
-          "darwin",
-          "docker",
-          "android",
-          "ios",
-          "harmony"
-        ],
-        "description": {
-          "default": "Execute Python code blocks directly in SiYuan Note (Local Python on Desktop + Pyodide WASM fallback on Web/Docker) with in-place output block updates and Matplotlib plot capture.",
-          "zh_CN": "在思源笔记中直接运行 Python 代码块：桌面端调用本机 Python，浏览器/Docker 端自动回退 Pyodide；支持下方结果块原地覆盖更新与 Matplotlib 图表自动保存插入。"
-        },
-        "displayName": {
-          "default": "Python Runner",
-          "zh_CN": "Python 代码运行器"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "browser-desktop",
-          "browser-mobile",
-          "mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "python",
-          "code",
-          "runner",
-          "pyodide",
-          "matplotlib"
-        ],
-        "minAppVersion": "2.9.0",
-        "name": "siyuan-python-runner",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/zhuzhu12777/siyuan-python-runner",
-        "version": "1.2.0"
-      },
-      "packageZipAssetId": 970159923,
-      "packageZipSha256": "f8c3cdc7ae1f6d734a3b1766c61e4654062355d4b281790fd870128677d45588",
-      "repoRef": "v1.2.0",
-      "size": 39857,
-      "stars": 0,
-      "updated": "2026-12-30T09:51:12Z",
-      "url": "zhuzhu12777/siyuan-python-runner@f8c3cdc"
     },
     {
       "created": "2026-12-23T09:04:01Z",
@@ -7522,6 +7527,46 @@
     },
     {
       "created": "2026-12-22T23:50:57Z",
+      "installSize": 174662,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "description": {
+          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
+          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Fomo",
+          "zh-CN": "浮墨"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "minAppVersion": "3.8.10",
+        "name": "fomo",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/fomo",
+        "version": "0.6.3"
+      },
+      "packageZipAssetId": 924620320,
+      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
+      "repoRef": "0.6.3",
+      "size": 45392,
+      "stars": 0,
+      "updated": "2026-12-22T23:50:57Z",
+      "url": "enneaa/fomo@404b17d"
+    },
+    {
+      "created": "2026-12-22T23:50:57Z",
       "installSize": 82949,
       "openIssues": 0,
       "package": {
@@ -7564,46 +7609,6 @@
       "stars": 0,
       "updated": "2026-12-22T23:50:57Z",
       "url": "enneaa/mobile-breadcrumb-bar@fd4de53"
-    },
-    {
-      "created": "2026-12-22T23:50:57Z",
-      "installSize": 174662,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "description": {
-          "default": "Quickly append notes to your floating-notes document: opens it, creates today&#39;s yyyy-MM-dd heading and an unordered list, and lets you write the note in an embedded SiYuan editor.",
-          "zh-CN": "快速向「浮墨」文档追加记录：打开文档，创建当天的 yyyy-MM-dd 标题与无序列表，并在内嵌的思源编辑器中书写记录。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Fomo",
-          "zh-CN": "浮墨"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "minAppVersion": "3.8.10",
-        "name": "fomo",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/fomo",
-        "version": "0.6.3"
-      },
-      "packageZipAssetId": 924620320,
-      "packageZipSha256": "404b17dbb9409c26f7565d57e3c696d1be76a9f6bc1b07f0a8840bdb69592d66",
-      "repoRef": "0.6.3",
-      "size": 45392,
-      "stars": 0,
-      "updated": "2026-12-22T23:50:57Z",
-      "url": "enneaa/fomo@404b17d"
     },
     {
       "created": "2026-12-22T11:14:21Z",
