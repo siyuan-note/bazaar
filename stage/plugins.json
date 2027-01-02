@@ -1,6 +1,54 @@
 {
   "repos": [
     {
+      "created": "2027-01-01T11:43:29Z",
+      "installSize": 51152,
+      "openIssues": 0,
+      "package": {
+        "author": "tze-river",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Mobile privacy mask over editor body with a configurable fog slit following the cursor line.",
+          "zh-CN": "移动端书写防斜视遮罩，正文纯色高遮挡并在光标行保留可调雾缝隙。",
+          "zh_CN": "移动端书写防斜视遮罩，正文纯色高遮挡并在光标行保留可调雾缝隙。"
+        },
+        "displayName": {
+          "default": "Privacy Veil",
+          "zh-CN": "隐私遮罩",
+          "zh_CN": "隐私遮罩"
+        },
+        "frontends": [
+          "mobile",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "mobile",
+          "privacy",
+          "mask"
+        ],
+        "minAppVersion": "3.0.0",
+        "name": "siyuan-mobile-privacy-veil",
+        "preview": "",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README.zh-CN.md",
+          "zh_CN": "README.zh-CN.md"
+        },
+        "url": "https://github.com/tze-river/siyuan-mobile-privacy-veil",
+        "version": "0.1.1"
+      },
+      "packageZipAssetId": 987773387,
+      "packageZipSha256": "23aa810ca92e88bf14ad7e5bd08b81978f271aff5664451d612fd7ad67b67d34",
+      "repoRef": "v0.1.1",
+      "size": 32118,
+      "stars": 1,
+      "updated": "2027-01-02T05:11:06Z",
+      "url": "tze-river/siyuan-mobile-privacy-veil@23aa810"
+    },
+    {
       "created": "2026-09-04T04:34:58Z",
       "installSize": 4247853,
       "openIssues": 0,
@@ -1403,54 +1451,6 @@
       "stars": 1,
       "updated": "2027-01-01T11:57:54Z",
       "url": "taotaochen86/tree-doc-numbering@949964e"
-    },
-    {
-      "created": "2027-01-01T11:43:29Z",
-      "installSize": 50595,
-      "openIssues": 0,
-      "package": {
-        "author": "tze-river",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Mobile privacy mask over editor body with a low-fog slit following the cursor line.",
-          "zh-CN": "移动端书写防斜视遮罩，正文纯色高遮挡并在光标行保留可调雾缝隙。",
-          "zh_CN": "移动端书写防斜视遮罩，正文纯色高遮挡并在光标行保留可调雾缝隙。"
-        },
-        "displayName": {
-          "default": "Privacy Veil",
-          "zh-CN": "隐私遮罩",
-          "zh_CN": "隐私遮罩"
-        },
-        "frontends": [
-          "mobile",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "mobile",
-          "privacy",
-          "mask"
-        ],
-        "minAppVersion": "3.0.0",
-        "name": "siyuan-mobile-privacy-veil",
-        "preview": "",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README.zh-CN.md",
-          "zh_CN": "README.zh-CN.md"
-        },
-        "url": "https://github.com/tze-river/siyuan-mobile-privacy-veil",
-        "version": "0.1.0"
-      },
-      "packageZipAssetId": 983063446,
-      "packageZipSha256": "6b58d8f7f24e474c84170723cfc0e64e50cf32e5287519dde941b5ad7defae8a",
-      "repoRef": "v0.1.0",
-      "size": 31986,
-      "stars": 1,
-      "updated": "2027-01-01T11:43:29Z",
-      "url": "tze-river/siyuan-mobile-privacy-veil@6b58d8f"
     },
     {
       "created": "2026-08-10T05:11:18Z",
@@ -7656,61 +7656,6 @@
     },
     {
       "created": "2026-12-22T11:14:21Z",
-      "installSize": 147531,
-      "openIssues": 0,
-      "package": {
-        "author": "enneaa",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
-          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "Block Publish",
-          "zh-CN": "块发布"
-        },
-        "frontends": [
-          "desktop",
-          "desktop-window",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "publish",
-          "post",
-          "share",
-          "weibo",
-          "jike",
-          "发布",
-          "微博",
-          "即刻",
-          "块",
-          "动态"
-        ],
-        "minAppVersion": "3.8.0",
-        "name": "siyuan-plugin-block-share",
-        "preview": "",
-        "readme": {
-          "default": "README.md"
-        },
-        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
-        "version": "0.3.0"
-      },
-      "packageZipAssetId": 920805858,
-      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
-      "repoRef": "0.3.0",
-      "size": 45954,
-      "stars": 0,
-      "updated": "2026-12-22T11:14:21Z",
-      "url": "enneaa/siyuan-plugin-block-share@5092a35"
-    },
-    {
-      "created": "2026-12-22T11:14:21Z",
       "installSize": 141812,
       "openIssues": 0,
       "package": {
@@ -7763,6 +7708,61 @@
       "stars": 0,
       "updated": "2026-12-22T11:14:21Z",
       "url": "enneaa/siyuan-plugin-merge-split@84d437a"
+    },
+    {
+      "created": "2026-12-22T11:14:21Z",
+      "installSize": 147531,
+      "openIssues": 0,
+      "package": {
+        "author": "enneaa",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Publish a block (with its children, or a whole document) as a post to Weibo and Jike from the block menu, with text formatting, images, mobile support and browser/Docker support.",
+          "zh-CN": "块发布：在块标菜单里把块（含子块，支持文档块）作为短动态发布到微博、即刻，支持文本排版转换、图片上传、移动端与浏览器（Docker 部署）端发布。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "Block Publish",
+          "zh-CN": "块发布"
+        },
+        "frontends": [
+          "desktop",
+          "desktop-window",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "publish",
+          "post",
+          "share",
+          "weibo",
+          "jike",
+          "发布",
+          "微博",
+          "即刻",
+          "块",
+          "动态"
+        ],
+        "minAppVersion": "3.8.0",
+        "name": "siyuan-plugin-block-share",
+        "preview": "",
+        "readme": {
+          "default": "README.md"
+        },
+        "url": "https://github.com/enneaa/siyuan-plugin-block-share",
+        "version": "0.3.0"
+      },
+      "packageZipAssetId": 920805858,
+      "packageZipSha256": "5092a35962fe24f49d8291915d011dc70220bee24192a627847aa78de6257629",
+      "repoRef": "0.3.0",
+      "size": 45954,
+      "stars": 0,
+      "updated": "2026-12-22T11:14:21Z",
+      "url": "enneaa/siyuan-plugin-block-share@5092a35"
     },
     {
       "created": "2026-12-22T11:14:21Z",
