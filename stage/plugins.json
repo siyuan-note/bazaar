@@ -1,6 +1,87 @@
 {
   "repos": [
     {
+      "created": "2025-11-26T14:43:52Z",
+      "installSize": 19105364,
+      "openIssues": 4,
+      "package": {
+        "author": "mm-o",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "专业电子书阅读器，支持 EPUB/PDF/MOBI/TXT/在线小说；PDF 支持高亮、墨迹、形状、表单、印章、签名、图片、截图、搜索、打印、导出和回链，并提供标注笔记、划词闪卡、渐进阅读、词典、翻译、主题与书架管理",
+          "en_US": "Professional eBook reader for EPUB/PDF/MOBI/TXT/online novels. PDFs support highlights, ink, shapes, forms, stamps, signatures, images, screenshots, search, printing, export, and backlinks, with annotation notes, selection flashcards, incremental reading, dictionary, translation, themes, and bookshelf management."
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiReader",
+          "zh_CN": "思阅-思源 EPUB/PDF 阅读器"
+        },
+        "frontends": [
+          "all"
+        ],
+        "funding": {
+          "custom": [
+            "https://745201.xyz/pay.jpg"
+          ]
+        },
+        "icon": "icon.png",
+        "kernels": [
+          "all"
+        ],
+        "keywords": [
+          "阅读",
+          "reading",
+          "电子书",
+          "ebook",
+          "pdf",
+          "epub",
+          "mobi",
+          "txt",
+          "azw3",
+          "fb2",
+          "cbz",
+          "sireader",
+          "思阅",
+          "标注",
+          "annotation",
+          "笔记",
+          "note",
+          "书签",
+          "bookmark",
+          "闪卡",
+          "flashcard",
+          "渐进阅读",
+          "incremental reading",
+          "词典",
+          "dictionary",
+          "书源",
+          "book source",
+          "在线小说",
+          "online novel",
+          "主题",
+          "theme"
+        ],
+        "minAppVersion": "3.6.5",
+        "name": "siyuan-sireader",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "url": "https://github.com/mm-o/siyuan-sireader",
+        "version": "3.3.4"
+      },
+      "packageZipAssetId": 988716302,
+      "packageZipSha256": "b1bcb73ba2f461efb9384095e51caf2c38fa714005cf8cdbe3a1eb593c230b70",
+      "repoRef": "v3.3.4",
+      "size": 7351444,
+      "stars": 35,
+      "updated": "2027-01-02T09:15:18Z",
+      "url": "mm-o/siyuan-sireader@b1bcb73"
+    },
+    {
       "created": "2026-12-07T13:49:05Z",
       "installSize": 1749422,
       "openIssues": 0,
@@ -1404,60 +1485,6 @@
       "url": "jiangeeeeee/siyuan-native-handwriting@61b22ac"
     },
     {
-      "created": "2026-11-14T15:22:56Z",
-      "installSize": 326021980,
-      "openIssues": 0,
-      "package": {
-        "author": "Voice Notes contributors",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "Record and transcribe audio offline, identify speakers and follow the transcript in SiYuan. Save terms and preview corrections before applying them.",
-          "zh-CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。",
-          "zh_CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。"
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiYuan Voice Notes Full",
-          "zh-CN": "思源语音 Full",
-          "zh_CN": "思源语音 Full"
-        },
-        "frontends": [
-          "desktop",
-          "mobile",
-          "browser-desktop",
-          "browser-mobile",
-          "desktop-window"
-        ],
-        "icon": "icon.png",
-        "keywords": [
-          "audio",
-          "transcript",
-          "语音",
-          "字幕"
-        ],
-        "minAppVersion": "3.8.9",
-        "name": "siyuan-voice-notes",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh-CN": "README_zh_CN.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "settingsWindow": true,
-        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
-        "version": "0.9.7"
-      },
-      "packageZipAssetId": 984654691,
-      "packageZipSha256": "3da7ec45d4e7bf2ed274b5568e204c820246fdfb0d70e6b22bf4be59bd3bd673",
-      "repoRef": "v0.9.7",
-      "size": 216400813,
-      "stars": 1,
-      "updated": "2027-01-01T16:22:55Z",
-      "url": "jiangeeeeee/siyuan-voice-notes@3da7ec4"
-    },
-    {
       "created": "2026-11-15T09:20:05Z",
       "installSize": 4944460,
       "openIssues": 0,
@@ -1510,6 +1537,60 @@
       "stars": 0,
       "updated": "2027-01-01T16:22:55Z",
       "url": "jiangeeeeee/siyuan-voice-notes-lite@ddf5e57"
+    },
+    {
+      "created": "2026-11-14T15:22:56Z",
+      "installSize": 326021980,
+      "openIssues": 0,
+      "package": {
+        "author": "Voice Notes contributors",
+        "backends": [
+          "all"
+        ],
+        "description": {
+          "default": "Record and transcribe audio offline, identify speakers and follow the transcript in SiYuan. Save terms and preview corrections before applying them.",
+          "zh-CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。",
+          "zh_CN": "点顶栏的声波图标录音或导入音频。完整版自带离线转写和发言人识别模型，逐字稿里的专业词可以存进词库。"
+        },
+        "disabledInPublish": true,
+        "displayName": {
+          "default": "SiYuan Voice Notes Full",
+          "zh-CN": "思源语音 Full",
+          "zh_CN": "思源语音 Full"
+        },
+        "frontends": [
+          "desktop",
+          "mobile",
+          "browser-desktop",
+          "browser-mobile",
+          "desktop-window"
+        ],
+        "icon": "icon.png",
+        "keywords": [
+          "audio",
+          "transcript",
+          "语音",
+          "字幕"
+        ],
+        "minAppVersion": "3.8.9",
+        "name": "siyuan-voice-notes",
+        "preview": "preview.png",
+        "readme": {
+          "default": "README.md",
+          "zh-CN": "README_zh_CN.md",
+          "zh_CN": "README_zh_CN.md"
+        },
+        "settingsWindow": true,
+        "url": "https://github.com/jiangeeeeee/siyuan-voice-notes",
+        "version": "0.9.7"
+      },
+      "packageZipAssetId": 984654691,
+      "packageZipSha256": "3da7ec45d4e7bf2ed274b5568e204c820246fdfb0d70e6b22bf4be59bd3bd673",
+      "repoRef": "v0.9.7",
+      "size": 216400813,
+      "stars": 1,
+      "updated": "2027-01-01T16:22:55Z",
+      "url": "jiangeeeeee/siyuan-voice-notes@3da7ec4"
     },
     {
       "created": "2026-09-14T13:32:00Z",
@@ -3434,87 +3515,6 @@
       "stars": 0,
       "updated": "2026-12-30T18:05:00Z",
       "url": "TIYU54/swc-icon-unify@cf53e3b"
-    },
-    {
-      "created": "2025-11-26T14:43:52Z",
-      "installSize": 19096352,
-      "openIssues": 4,
-      "package": {
-        "author": "mm-o",
-        "backends": [
-          "all"
-        ],
-        "description": {
-          "default": "专业电子书阅读器，支持 EPUB/PDF/MOBI/TXT/在线小说；PDF 支持高亮、墨迹、形状、表单、印章、签名、图片、截图、搜索、打印、导出和回链，并提供标注笔记、划词闪卡、渐进阅读、词典、翻译、主题与书架管理",
-          "en_US": "Professional eBook reader for EPUB/PDF/MOBI/TXT/online novels. PDFs support highlights, ink, shapes, forms, stamps, signatures, images, screenshots, search, printing, export, and backlinks, with annotation notes, selection flashcards, incremental reading, dictionary, translation, themes, and bookshelf management."
-        },
-        "disabledInPublish": true,
-        "displayName": {
-          "default": "SiReader",
-          "zh_CN": "思阅-思源 EPUB/PDF 阅读器"
-        },
-        "frontends": [
-          "all"
-        ],
-        "funding": {
-          "custom": [
-            "https://745201.xyz/pay.jpg"
-          ]
-        },
-        "icon": "icon.png",
-        "kernels": [
-          "all"
-        ],
-        "keywords": [
-          "阅读",
-          "reading",
-          "电子书",
-          "ebook",
-          "pdf",
-          "epub",
-          "mobi",
-          "txt",
-          "azw3",
-          "fb2",
-          "cbz",
-          "sireader",
-          "思阅",
-          "标注",
-          "annotation",
-          "笔记",
-          "note",
-          "书签",
-          "bookmark",
-          "闪卡",
-          "flashcard",
-          "渐进阅读",
-          "incremental reading",
-          "词典",
-          "dictionary",
-          "书源",
-          "book source",
-          "在线小说",
-          "online novel",
-          "主题",
-          "theme"
-        ],
-        "minAppVersion": "3.6.5",
-        "name": "siyuan-sireader",
-        "preview": "preview.png",
-        "readme": {
-          "default": "README.md",
-          "zh_CN": "README_zh_CN.md"
-        },
-        "url": "https://github.com/mm-o/siyuan-sireader",
-        "version": "3.3.3"
-      },
-      "packageZipAssetId": 972291785,
-      "packageZipSha256": "31a5d30f875a26512f0fc02a3fadc363a99070c318e6af90dfccaced984799fa",
-      "repoRef": "v3.3.3",
-      "size": 7347191,
-      "stars": 35,
-      "updated": "2026-12-30T14:54:47Z",
-      "url": "mm-o/siyuan-sireader@31a5d30"
     },
     {
       "created": "2026-12-23T09:04:01Z",
